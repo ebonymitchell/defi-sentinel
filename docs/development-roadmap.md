@@ -24,7 +24,7 @@ documentation where appropriate, and version control.
 - [x] Document project scope
 - [x] Document application requirements
 - [x] Establish development roadmap
-- [ ] Design application architecture
+- [x] Design application architecture
 - [ ] Design database schemas and relationships
 - [ ] Document REST API endpoints
 - [ ] Create UI wireframes
