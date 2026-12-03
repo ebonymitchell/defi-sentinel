@@ -1,5 +1,34 @@
-**Project Name:** DeFi Sentinel
+# DeFi Sentinel
 
-**Description:** A full-stack MERN application for managing DeFi token research projects and tasks. The application will build upon the core functionality of Pro-Tasker while integrating the GeckoTerminal API to provide users with token prices, liquidity, and trading volume. Web3 wallet authentication may be implemented as a stretch goal if time permits.
+## Project Overview
 
-**GitHub Repository:** https://github.com/ebonymitchell/defi-sentinel
+DeFi Sentinel is a full-stack MERN application designed to help users manage decentralized finance (DeFi) token research projects and tasks.
+
+The application builds upon the core functionality of Pro-Tasker while integrating the GeckoTerminal API to provide users with token prices, liquidity, and trading volume.
+
+## Planned Features
+
+- Secure user registration and authentication
+- Personal research dashboard
+- Research project and task management
+- Token search and market data integration
+- Ownership-based authorization
+- Responsive user interface
+
+## Technologies
+
+- MongoDB
+- Express.js
+- React
+- Node.js
+- GeckoTerminal API
+- JWT and bcrypt
+- Render
+
+## Stretch Goal
+
+- Web3 wallet authentication using Sign-In with Ethereum (SIWE)
+
+## Project Status
+
+Pending instructor approval.
