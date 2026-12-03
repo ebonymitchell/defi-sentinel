@@ -26,7 +26,7 @@ documentation where appropriate, and version control.
 - [x] Establish development roadmap
 - [x] Design application architecture
 - [x] Design database schemas and relationships
-- [ ] Document REST API endpoints
+- [x] Document REST API endpoints
 - [ ] Create UI wireframes
 
 ## Phase 3 — Backend Development
