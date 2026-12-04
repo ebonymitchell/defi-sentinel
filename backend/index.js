@@ -1,6 +1,7 @@
 // Import dependencies
 const express = require('express');
 const dotenv = require('dotenv');
+const connectDB = require('./config/db');
 
 // Load environment variables
 dotenv.config();
@@ -21,7 +22,14 @@ app.get('/', (req, res) => {
     });
 });
 
-// Start the Express server
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+// Connect to MongoDB before starting the server
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+};
+
+// Start the application
+startServer();
