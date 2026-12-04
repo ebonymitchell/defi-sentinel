@@ -61,6 +61,15 @@ New tasks will default to To Do.
 - Authenticated users must be able to access their dashboard
 - Navigation must support desktop and mobile devices
 
+### FR-08: Theme Management
+
+- Users must be able to switch between light and dark mode
+- The selected theme must apply throughout the application
+- Theme preferences must persist across browser sessions
+- The initial theme must respect the user's system preference
+- Both themes must maintain accessible color contrast
+- Application functionality must remain consistent across themes
+
 ## Non-Functional Requirements
 
 ### NFR-01: Security
