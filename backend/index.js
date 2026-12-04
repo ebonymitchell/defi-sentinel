@@ -1,7 +1,12 @@
 // Import dependencies
 const express = require('express');
 const dotenv = require('dotenv');
+const cors = require('cors');
 const connectDB = require('./config/db');
+const {
+    notFound,
+    errorHandler
+} = require('./middleware/errorMiddleware');
 
 // Load environment variables
 dotenv.config();
@@ -10,7 +15,12 @@ dotenv.config();
 const app = express();
 
 // Configure server port
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
+
+// Configure cross-origin resource sharing
+app.use(cors({
+    origin: process.env.FRONTEND_URL
+}));
 
 // Parse incoming JSON request bodies
 app.use(express.json());
@@ -21,6 +31,12 @@ app.get('/', (req, res) => {
         message: 'DeFi Sentinel API is running'
     });
 });
+
+// Handle nonexistent routes
+app.use(notFound);
+
+// Handle application errors
+app.use(errorHandler);
 
 // Connect to MongoDB before starting the server
 const startServer = async () => {
