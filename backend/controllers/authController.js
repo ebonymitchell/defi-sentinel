@@ -1,5 +1,15 @@
-// Import the User model
+// Import dependencies
+const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+
+// Generate a JSON Web Token
+const generateToken = (userId) => {
+    return jwt.sign(
+        { id: userId },
+        process.env.JWT_SECRET,
+        { expiresIn: '1d', algorithm: 'HS256' }
+    );
+};
 
 // Register a new user
 const registerUser = async (req, res, next) => {
@@ -79,7 +89,63 @@ const registerUser = async (req, res, next) => {
     }
 };
 
+// Authenticate an existing user
+const loginUser = async (req, res, next) => {
+    try {
+        const { email, password } = req.body || {};
+
+        // Validate required fields
+        if (
+            typeof email !== 'string' ||
+            typeof password !== 'string' ||
+            !email.trim() ||
+            !password
+        ) {
+            return res.status(400).json({
+                message: 'Email and password are required'
+            });
+        }
+
+        // Prevent bcrypt password truncation
+        if (Buffer.byteLength(password, 'utf8') > 72) {
+            return res.status(401).json({
+                message: 'Invalid email or password'
+            });
+        }
+
+        // Retrieve the user and password hash
+        const user = await User.findOne({
+            email: email.trim().toLowerCase()
+        }).select('+password');
+
+        // Verify user credentials
+        if (!user || !(await user.comparePassword(password))) {
+            return res.status(401).json({
+                message: 'Invalid email or password'
+            });
+        }
+
+        // Generate an authentication token
+        const token = generateToken(user._id.toString());
+
+        // Return the token and safe user information
+        res.status(200).json({
+            message: 'Login successful',
+            token,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email
+            }
+        });
+    } catch (error) {
+        // Forward unexpected errors to centralized middleware
+        next(error);
+    }
+};
+
 // Export authentication controllers
 module.exports = {
-    registerUser
+    registerUser,
+    loginUser
 };
