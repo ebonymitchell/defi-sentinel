@@ -3,6 +3,7 @@ const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
 const {
     notFound,
     errorHandler
@@ -31,6 +32,9 @@ app.get('/', (req, res) => {
         message: 'DeFi Sentinel API is running'
     });
 });
+
+// Mount authentication routes
+app.use('/api/auth', authRoutes);
 
 // Handle nonexistent routes
 app.use(notFound);
