@@ -3,7 +3,9 @@ const express = require('express');
 const {
     createTask,
     getTasks,
-    getTaskById
+    getTaskById,
+    updateTask,
+    deleteTask
 } = require('../controllers/taskController');
 
 // Initialize the nested task router
@@ -18,7 +20,9 @@ router.route('/')
 
 // Define individual task routes
 router.route('/:taskId')
-    .get(getTaskById);
+    .get(getTaskById)
+    .patch(updateTask)
+    .delete(deleteTask);
 
 // Export the task router
 module.exports = router;

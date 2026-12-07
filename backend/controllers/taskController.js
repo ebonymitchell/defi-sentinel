@@ -182,9 +182,194 @@ const getTaskById = async (req, res, next) => {
     }
 };
 
+// Update a research task
+const updateTask = async (req, res, next) => {
+    try {
+        const { projectId, taskId } = req.params;
+
+        // Validate the project identifier
+        if (!mongoose.isObjectIdOrHexString(projectId)) {
+            return res.status(400).json({
+                message: 'Invalid project ID'
+            });
+        }
+
+        // Validate the task identifier
+        if (!mongoose.isObjectIdOrHexString(taskId)) {
+            return res.status(400).json({
+                message: 'Invalid task ID'
+            });
+        }
+
+        // Verify project ownership
+        const project = await findOwnedProject(
+            projectId,
+            req.user._id
+        );
+
+        if (!project) {
+            return res.status(404).json({
+                message: 'Project not found'
+            });
+        }
+
+        // Retrieve the task and verify its project relationship
+        const task = await Task.findOne({
+            _id: taskId,
+            project: project._id
+        });
+
+        if (!task) {
+            return res.status(404).json({
+                message: 'Task not found'
+            });
+        }
+
+        // Define fields that users are permitted to update
+        const allowedFields = [
+            'title',
+            'description',
+            'status'
+        ];
+
+        const updates = req.body || {};
+
+        // Validate the request body
+        if (
+            typeof updates !== 'object' ||
+            Array.isArray(updates)
+        ) {
+            return res.status(400).json({
+                message: 'Invalid request body'
+            });
+        }
+
+        // Identify the submitted update fields
+        const updateFields = Object.keys(updates);
+
+        // Reject empty update requests
+        if (updateFields.length === 0) {
+            return res.status(400).json({
+                message: 'At least one task field is required'
+            });
+        }
+
+        // Reject fields that are not permitted to be updated
+        if (updateFields.some(field => !allowedFields.includes(field))) {
+            return res.status(400).json({
+                message: 'Invalid task update fields'
+            });
+        }
+
+        // Validate submitted field types
+        if (updateFields.some(field => typeof updates[field] !== 'string')) {
+            return res.status(400).json({
+                message: 'Task fields must be strings'
+            });
+        }
+
+        // Prevent an empty task title
+        if (
+            updateFields.includes('title') &&
+            !updates.title.trim()
+        ) {
+            return res.status(400).json({
+                message: 'Task title is required'
+            });
+        }
+
+        // Validate the submitted task status
+        if (
+            updateFields.includes('status') &&
+            !allowedStatuses.includes(updates.status)
+        ) {
+            return res.status(400).json({
+                message: 'Invalid task status'
+            });
+        }
+
+        // Apply only the submitted task updates
+        updateFields.forEach(field => {
+            task[field] = updates[field];
+        });
+
+        // Save the updated task and apply schema validation
+        await task.save();
+
+        // Return the updated research task
+        res.status(200).json(task);
+    } catch (error) {
+        // Handle schema validation errors
+        if (error.name === 'ValidationError') {
+            return res.status(400).json({
+                message: error.message
+            });
+        }
+
+        // Forward unexpected errors to centralized middleware
+        next(error);
+    }
+};
+
+// Delete a research task
+const deleteTask = async (req, res, next) => {
+    try {
+        const { projectId, taskId } = req.params;
+
+        // Validate the project identifier
+        if (!mongoose.isObjectIdOrHexString(projectId)) {
+            return res.status(400).json({
+                message: 'Invalid project ID'
+            });
+        }
+
+        // Validate the task identifier
+        if (!mongoose.isObjectIdOrHexString(taskId)) {
+            return res.status(400).json({
+                message: 'Invalid task ID'
+            });
+        }
+
+        // Verify project ownership
+        const project = await findOwnedProject(
+            projectId,
+            req.user._id
+        );
+
+        if (!project) {
+            return res.status(404).json({
+                message: 'Project not found'
+            });
+        }
+
+        // Retrieve the task and verify its project relationship
+        const task = await Task.findOne({
+            _id: taskId,
+            project: project._id
+        });
+
+        if (!task) {
+            return res.status(404).json({
+                message: 'Task not found'
+            });
+        }
+
+        // Delete the research task
+        await task.deleteOne();
+
+        // Return a successful response without a body
+        res.status(204).send();
+    } catch (error) {
+        // Forward unexpected errors to centralized middleware
+        next(error);
+    }
+};
+
 // Export task controllers
 module.exports = {
     createTask,
     getTasks,
-    getTaskById
+    getTaskById,
+    updateTask,
+    deleteTask
 };
