@@ -3,8 +3,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 
-// Import the authentication provider
+// Import application providers
 import AuthProvider from './context/AuthProvider';
+import ThemeProvider from './context/ThemeProvider';
 
 // Import the root application component
 import App from './App';
@@ -16,9 +17,11 @@ import './index.css';
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <BrowserRouter>
-            <AuthProvider>
-                <App />
-            </AuthProvider>
+            <ThemeProvider>
+                <AuthProvider>
+                    <App />
+                </AuthProvider>
+            </ThemeProvider>
         </BrowserRouter>
     </StrictMode>
 );

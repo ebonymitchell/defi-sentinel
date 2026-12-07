@@ -1,19 +1,95 @@
+/* Define the default light theme */
+:root {
+    color-scheme: light;
+
+    --color-background: #F8FAFC;
+    --color-sidebar: #F1F5F9;
+    --color-surface: #FFFFFF;
+    --color-border: #DCE2E8;
+    --color-accent: #4D7C0F;
+    --color-text: #0F172A;
+    --color-text-muted: #475569;
+    --color-active: #E7EFD9;
+    --color-button-text: #FFFFFF;
+    --color-success: #15803D;
+    --color-warning: #B45309;
+    --color-error: #B91C1C;
+}
+
+/* Define the dark theme */
+:root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-background: #0B1017;
+    --color-sidebar: #101720;
+    --color-surface: #151D28;
+    --color-border: #27313D;
+    --color-accent: #A3E635;
+    --color-text: #F1F5F9;
+    --color-text-muted: #94A3B8;
+    --color-active: #23351D;
+    --color-button-text: #0B1017;
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-error: #F87171;
+}
+
+/* Apply global box sizing */
 * {
     box-sizing: border-box;
 }
 
+/* Apply global page styling */
 body {
     margin: 0;
     padding: 24px;
+    min-height: 100vh;
     font-family: Arial, sans-serif;
-    background-color: #0b1017;
-    color: #f1f5f9;
+    background-color: var(--color-background);
+    color: var(--color-text);
 }
 
+/* Apply theme colors to links */
 a {
-    color: #a3e635;
+    color: var(--color-accent);
 }
 
+/* Apply temporary navigation styling */
 nav {
     margin-bottom: 32px;
+}
+
+/* Apply theme colors to form controls */
+input {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    padding: 8px;
+}
+
+/* Apply theme colors to buttons */
+button {
+    background-color: var(--color-accent);
+    color: var(--color-button-text);
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+/* Style disabled buttons */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Provide visible keyboard focus */
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* Apply theme colors to error messages */
+[role='alert'] {
+    color: var(--color-error);
 }

@@ -6,6 +6,9 @@ import {
     Link
 } from 'react-router-dom';
 
+// Import the theme custom hook
+import useTheme from './hooks/useTheme';
+
 // Import application pages
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -16,9 +19,12 @@ import NotFound from './pages/NotFound';
 
 // Define the root application component
 const App = () => {
+    // Retrieve global theme state
+    const { theme, toggleTheme } = useTheme();
+
     return (
         <>
-            {/* Temporary navigation for routing verification */}
+            {/* Temporary navigation for application testing */}
             <nav>
                 <Link to="/dashboard">Dashboard</Link>
                 {' | '}
@@ -27,6 +33,11 @@ const App = () => {
                 <Link to="/login">Login</Link>
                 {' | '}
                 <Link to="/register">Register</Link>
+                {' | '}
+
+                <button type="button" onClick={toggleTheme}>
+                    {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+                </button>
             </nav>
 
             {/* Define application routes */}
