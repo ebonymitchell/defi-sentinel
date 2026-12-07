@@ -10,12 +10,16 @@ const {
 const {
     protect
 } = require('../middleware/authMiddleware');
+const taskRoutes = require('./taskRoutes');
 
 // Initialize the project router
 const router = express.Router();
 
 // Require authentication for all project routes
 router.use(protect);
+
+// Mount nested task routes
+router.use('/:projectId/tasks', taskRoutes);
 
 // Define project collection routes
 router.route('/')
