@@ -3,7 +3,9 @@ const express = require('express');
 const {
     createProject,
     getProjects,
-    getProjectById
+    getProjectById,
+    updateProject,
+    deleteProject
 } = require('../controllers/projectController');
 const {
     protect
@@ -15,13 +17,16 @@ const router = express.Router();
 // Require authentication for all project routes
 router.use(protect);
 
-// Define project routes
+// Define project collection routes
 router.route('/')
     .post(createProject)
     .get(getProjects);
 
+// Define individual project routes
 router.route('/:projectId')
-    .get(getProjectById);
+    .get(getProjectById)
+    .patch(updateProject)
+    .delete(deleteProject);
 
 // Export the project router
 module.exports = router;
