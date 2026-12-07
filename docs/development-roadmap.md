@@ -45,12 +45,12 @@ documentation where appropriate, and version control.
 - [x] Implement user registration
 - [x] Implement user login and JWT generation
 - [x] Implement authentication middleware
-- [ ] Implement project creation and retrieval
-- [ ] Implement project updates and deletion
-- [ ] Implement task creation and retrieval
-- [ ] Implement task updates and deletion
-- [ ] Verify ownership-based authorization
-- [ ] Test backend endpoints
+- [x] Implement project creation and retrieval
+- [x] Implement project updates and deletion
+- [x] Implement task creation and retrieval
+- [x] Implement task updates and deletion
+- [x] Verify ownership-based authorization
+- [x] Test backend endpoints
 
 ## Phase 4 — Frontend Development
 
