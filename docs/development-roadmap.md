@@ -27,19 +27,24 @@ documentation where appropriate, and version control.
 - [x] Design application architecture
 - [x] Design database schemas and relationships
 - [x] Document REST API endpoints
-- [ ] Create UI wireframes
+- [x] Document visual design references
+- [x] Create UI wireframes
+- [x] Create desktop and mobile UI mockups
+- [x] Document application design system
 
 ## Phase 3 — Backend Development
 
-- [ ] Initialize Express server
-- [ ] Configure environment variables
-- [ ] Establish MongoDB Atlas connection
-- [ ] Implement User model
-- [ ] Implement Project model
-- [ ] Implement Task model
-- [ ] Implement user registration
-- [ ] Implement user login and JWT generation
-- [ ] Implement authentication middleware
+- [x] Initialize Express server
+- [x] Configure environment variables
+- [x] Establish MongoDB Atlas connection
+- [x] Configure CORS
+- [x] Implement centralized error handling
+- [x] Implement User model
+- [x] Implement Project model
+- [x] Implement Task model
+- [x] Implement user registration
+- [x] Implement user login and JWT generation
+- [x] Implement authentication middleware
 - [ ] Implement project creation and retrieval
 - [ ] Implement project updates and deletion
 - [ ] Implement task creation and retrieval
@@ -52,6 +57,9 @@ documentation where appropriate, and version control.
 - [ ] Configure application routing
 - [ ] Configure Axios API client
 - [ ] Implement authentication context
+- [ ] Implement theme context
+- [ ] Implement light and dark mode
+- [ ] Implement theme preference persistence
 - [ ] Build registration page
 - [ ] Build login page
 - [ ] Implement protected routes and logout
@@ -73,6 +81,8 @@ documentation where appropriate, and version control.
 - [ ] Test authentication and authorization
 - [ ] Test data validation
 - [ ] Test responsive design
+- [ ] Test light and dark mode functionality
+- [ ] Verify accessibility and color contrast
 - [ ] Run frontend lint and build checks
 - [ ] Review dependency vulnerabilities
 - [ ] Deploy backend to Render
@@ -122,6 +132,7 @@ Complete only if development time permits.
 - Maintain a minimum of 30 meaningful commits
 - Use concise, descriptive commit messages
 - Test functionality before committing
+- Update the development roadmap as milestones are completed
 - Push completed milestones to GitHub
 - Exclude sensitive credentials and generated files
 
@@ -131,10 +142,11 @@ Complete only if development time permits.
 2. Implement
 3. Test
 4. Document
-5. Commit
-6. Push
+5. Update development roadmap
+6. Commit
+7. Push
 
 ## Priority
 
-Core requirements take precedence over additional functionality and stretch goals. 
+Core requirements take precedence over additional functionality and stretch goals.
 The roadmap may be adjusted based on development progress, technical constraints, and available time.

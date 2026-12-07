@@ -12,7 +12,7 @@ The API will use JSON for request and response bodies.
 
 Local development:
 
-http://localhost:3000/api
+http://localhost:3001/api
 
 Production:
 
@@ -28,7 +28,8 @@ Authorization: Bearer <token>
 ```
 
 The backend will verify the token before processing
-protected requests.
+protected requests. Tokens are signed using HS256 and expire
+after 24 hours.
 
 Authentication establishes user identity. Authorization
 determines whether the authenticated user has permission
@@ -42,6 +43,7 @@ to access a requested resource.
 | --- | --- | --- | --- |
 | POST | /api/auth/register | No | Register a user |
 | POST | /api/auth/login | No | Authenticate a user |
+| GET | /api/auth/me | Yes | Retrieve authenticated user profile |
 
 ### Projects
 
@@ -104,9 +106,10 @@ Successful response: 200 OK
 
 ```json
 {
+    "message": "Login successful",
     "token": "<jwt>",
     "user": {
-        "_id": "<userId>",
+        "id": "<userId>",
         "name": "Demo User",
         "email": "demo@example.com"
     }
@@ -114,6 +117,28 @@ Successful response: 200 OK
 ```
 
 Password hashes must never be returned in API responses.
+
+### Retrieve the Authenticated User
+
+GET /api/auth/me
+
+Authentication: Required
+
+Request body: None
+
+Successful response: 200 OK
+
+```json
+{
+    "user": {
+        "id": "<userId>",
+        "name": "Demo User",
+        "email": "demo@example.com"
+    }
+}
+```
+
+Missing or invalid authentication returns 401 Unauthorized.
 
 ### Create a Research Project
 

@@ -144,8 +144,20 @@ const loginUser = async (req, res, next) => {
     }
 };
 
+// Retrieve the authenticated user's profile
+const getCurrentUser = (req, res) => {
+    res.status(200).json({
+        user: {
+            id: req.user._id,
+            name: req.user.name,
+            email: req.user.email
+        }
+    });
+};
+
 // Export authentication controllers
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    getCurrentUser
 };
