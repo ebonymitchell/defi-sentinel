@@ -4,6 +4,7 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const projectRoutes = require('./routes/projectRoutes');
 const {
     notFound,
     errorHandler
@@ -35,6 +36,9 @@ app.get('/', (req, res) => {
 
 // Mount authentication routes
 app.use('/api/auth', authRoutes);
+
+// Mount project routes
+app.use('/api/projects', projectRoutes);
 
 // Handle nonexistent routes
 app.use(notFound);
