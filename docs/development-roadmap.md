@@ -74,18 +74,18 @@ documentation where appropriate, and version control.
 - [x] Implement task status management
 - [x] Implement loading, error, and empty states
 - [x] Implement responsive styling
-- [ ] Test frontend functionality
+- [x] Test frontend functionality
 
 ## Phase 5 — Deployment and Testing
 
-- [ ] Verify core application requirements
-- [ ] Test authentication and authorization
-- [ ] Test data validation
-- [ ] Test responsive design
-- [ ] Test light and dark mode functionality
-- [ ] Verify accessibility and color contrast
-- [ ] Run frontend lint and build checks
-- [ ] Review dependency vulnerabilities
+- [x] Verify core application requirements
+- [x] Test authentication and authorization
+- [x] Test data validation
+- [x] Test responsive design
+- [x] Test light and dark mode functionality
+- [x] Verify accessibility and color contrast
+- [x] Run frontend lint and build checks
+- [x] Review dependency vulnerabilities
 - [ ] Deploy backend to Render
 - [ ] Deploy frontend to Render
 - [ ] Configure production environment variables
@@ -123,7 +123,7 @@ Complete only if development time permits.
 - [ ] Verify wireframes and diagrams are included
 - [ ] Finalize development references
 - [ ] Include production deployment URLs
-- [ ] Verify minimum 30 meaningful commits
+- [x] Verify minimum 30 meaningful commits
 - [ ] Prepare presentation
 - [ ] Rehearse live application demonstration
 - [ ] Submit capstone project
