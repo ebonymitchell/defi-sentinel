@@ -1,10 +1,13 @@
-// Import dependencies
 const express = require('express');
 const dotenv = require('dotenv');
 const cors = require('cors');
+
 const connectDB = require('./config/db');
+
 const authRoutes = require('./routes/authRoutes');
 const projectRoutes = require('./routes/projectRoutes');
+const tokenRoutes = require('./routes/tokenRoutes');
+
 const {
     notFound,
     errorHandler
@@ -13,10 +16,7 @@ const {
 // Load environment variables
 dotenv.config();
 
-// Initialize Express application
 const app = express();
-
-// Configure server port
 const PORT = process.env.PORT || 3001;
 
 // Configure cross-origin resource sharing
@@ -27,23 +27,20 @@ app.use(cors({
 // Parse incoming JSON request bodies
 app.use(express.json());
 
-// Define root route
+// Provide an API health endpoint
 app.get('/', (req, res) => {
     res.status(200).json({
         message: 'DeFi Sentinel API is running'
     });
 });
 
-// Mount authentication routes
+// Mount application routes
 app.use('/api/auth', authRoutes);
-
-// Mount project routes
 app.use('/api/projects', projectRoutes);
+app.use('/api/tokens', tokenRoutes);
 
-// Handle nonexistent routes
+// Handle unknown routes and application errors
 app.use(notFound);
-
-// Handle application errors
 app.use(errorHandler);
 
 // Connect to MongoDB before starting the server
@@ -55,5 +52,4 @@ const startServer = async () => {
     });
 };
 
-// Start the application
 startServer();
