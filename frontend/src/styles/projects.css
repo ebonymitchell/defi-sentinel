@@ -1,0 +1,240 @@
+/* Configure workspace page headers */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.page-header > div {
+    min-width: 0;
+}
+
+.page-header h1 {
+    margin-bottom: var(--space-2);
+}
+
+.page-header p {
+    margin-bottom: 0;
+}
+
+/* Configure dashboard metric cards */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.metric-label {
+    margin: var(--space-3) 0 var(--space-2);
+    color: var(--color-text-muted);
+}
+
+.project-icon {
+    color: var(--color-accent);
+}
+
+/* Configure dashboard research overview */
+.overview-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.overview-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+    border-top: 1px solid var(--color-border);
+}
+
+.overview-project-name {
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+    overflow-wrap: anywhere;
+}
+
+.overview-project p,
+.overview-progress p {
+    margin: var(--space-2) 0 0;
+}
+
+/* Configure research project cards */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: var(--space-3);
+}
+
+.project-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.project-card h2 {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.project-description {
+    margin: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.project-tag {
+    max-width: 100%;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    overflow-wrap: anywhere;
+}
+
+.project-progress {
+    margin-top: auto;
+}
+
+.project-progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+}
+
+.project-progress p {
+    margin: var(--space-2) 0 0;
+}
+
+/* Configure icon-only buttons */
+.icon-button {
+    flex-shrink: 0;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+}
+
+/* Configure empty states */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    text-align: center;
+}
+
+.empty-state h2,
+.empty-state h3,
+.empty-state p {
+    margin: 0;
+}
+
+/* Configure workspace feedback */
+.workspace-success {
+    margin-bottom: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-success);
+    border-radius: var(--radius-sm);
+    color: var(--color-success);
+    overflow-wrap: anywhere;
+}
+
+/* Configure reusable modal dialogs */
+.modal {
+    width: min(540px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: var(--space-4);
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+}
+
+.modal::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+/* Configure responsive form fields */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+/* Configure tablet layouts */
+@media (min-width: 1440px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Configure mobile layouts */
+@media (max-width: 767px) {
+    .metrics-grid,
+    .projects-grid,
+    .overview-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .overview-row {
+        gap: var(--space-3);
+    }
+
+    .page-header > button,
+    .page-header > .btn {
+        width: 100%;
+    }
+
+    .modal {
+        padding: var(--space-3);
+    }
+
+    .modal input,
+    .modal textarea,
+    .modal select {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}

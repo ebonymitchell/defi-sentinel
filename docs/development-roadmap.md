@@ -65,10 +65,10 @@ documentation where appropriate, and version control.
 - [x] Build login page
 - [x] Implement protected routes and logout
 - [x] Build application navigation
-- [ ] Build research dashboard
-- [ ] Implement project creation
+- [x] Build research dashboard
+- [x] Implement project creation
 - [ ] Build project details page
-- [ ] Implement project editing and deletion
+- [x] Implement project editing and deletion
 - [ ] Implement task creation
 - [ ] Implement task editing and deletion
 - [ ] Implement task status management
