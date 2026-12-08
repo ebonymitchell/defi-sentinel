@@ -1,0 +1,160 @@
+/* Configure token discovery */
+
+.token-search {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-background);
+}
+
+.token-search-heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.token-search-heading label {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+.token-search-description,
+.token-search-message,
+.token-search-source {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+/* Configure search controls */
+
+.token-search-controls {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-2);
+}
+
+.token-search-controls input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    font-size: var(--font-size-sm);
+}
+
+.token-search-button,
+.token-search-clear {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+.token-search-button:hover:not(:disabled),
+.token-search-clear:hover:not(:disabled),
+.token-result:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background-color: var(--color-active);
+}
+
+/* Configure search feedback */
+
+.token-search-error {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-error);
+}
+
+/* Configure token search results */
+
+.token-search-results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.token-result-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-height: 260px;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: var(--space-1);
+}
+
+.token-result {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-1);
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--color-input-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    text-align: left;
+}
+
+.token-result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+}
+
+.token-network {
+    padding: 3px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.token-result-symbol {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.token-result-address {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.token-search-source {
+    text-align: right;
+}
+
+/* Configure mobile token discovery */
+
+@media (max-width: 480px) {
+    .token-search {
+        padding: 12px;
+    }
+
+    .token-search-controls {
+        flex-wrap: wrap;
+    }
+
+    .token-search-controls input {
+        flex-basis: 100%;
+    }
+
+    .token-search-button {
+        flex: 1;
+    }
+}

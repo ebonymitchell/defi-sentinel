@@ -1,8 +1,9 @@
 // Import React hooks
 import { useState } from 'react';
 
-// Import the reusable modal component
+// Import reusable components
 import Modal from '../ui/Modal';
+import TokenSearch from '../tokens/TokenSearch';
 
 // Define the reusable project form
 const ProjectForm = ({
@@ -33,6 +34,16 @@ const ProjectForm = ({
         }));
 
         setError('');
+    };
+
+    // Populate token identifiers from search results
+    const handleTokenSelect = (token) => {
+        setFormData((current) => ({
+            ...current,
+            tokenSymbol: token.symbol || '',
+            tokenAddress: token.address || '',
+            network: token.network || ''
+        }));
     };
 
     // Validate and submit project data
@@ -116,6 +127,13 @@ const ProjectForm = ({
                         value={formData.description}
                         onChange={handleChange}
                         placeholder="Describe your research objectives"
+                        disabled={submitting}
+                    />
+                </div>
+
+                <div className="form-group">
+                    <TokenSearch
+                        onSelect={handleTokenSelect}
                         disabled={submitting}
                     />
                 </div>
