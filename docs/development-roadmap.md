@@ -97,7 +97,7 @@ Complete only after core application requirements are satisfied.
 
 - [x] Review GeckoTerminal API documentation
 - [x] Document GeckoTerminal integration design
-- [ ] Implement GeckoTerminal API service
+- [x] Implement GeckoTerminal API service
 - [ ] Implement token search
 - [ ] Implement token market data retrieval
 - [ ] Display token market data
