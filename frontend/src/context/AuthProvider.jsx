@@ -15,6 +15,18 @@ const AuthProvider = ({ children }) => {
     useEffect(() => {
         let active = true;
 
+        // Clear authentication state when the session is rejected
+        const handleUnauthorized = () => {
+            if (active) {
+                setUser(null);
+            }
+        };
+
+        window.addEventListener(
+            'auth:unauthorized',
+            handleUnauthorized
+        );
+
         const restoreSession = async () => {
             const token = localStorage.getItem('token');
 
@@ -29,12 +41,18 @@ const AuthProvider = ({ children }) => {
             try {
                 const response = await api.get('/auth/me');
 
-                if (active) {
+                if (
+                    active &&
+                    localStorage.getItem('token') === token
+                ) {
                     setUser(response.data.user);
                 }
             } catch (error) {
                 if (active) {
-                    if (error.response?.status === 401) {
+                    if (
+                        error.response?.status === 401 &&
+                        localStorage.getItem('token') === token
+                    ) {
                         localStorage.removeItem('token');
                     }
 
@@ -49,24 +67,38 @@ const AuthProvider = ({ children }) => {
 
         restoreSession();
 
-        // Prevent outdated requests from updating authentication state
+        // Clean up authentication listeners and outdated requests
         return () => {
             active = false;
+
+            window.removeEventListener(
+                'auth:unauthorized',
+                handleUnauthorized
+            );
         };
     }, []);
 
     // Register a new user account
     const register = async (userData) => {
-        const response = await api.post('/auth/register', userData);
+        const response = await api.post(
+            '/auth/register',
+            userData
+        );
 
         return response.data;
     };
 
     // Authenticate a user and establish a session
     const login = async (credentials) => {
-        const response = await api.post('/auth/login', credentials);
+        const response = await api.post(
+            '/auth/login',
+            credentials
+        );
 
-        const { token, user: authenticatedUser } = response.data;
+        const {
+            token,
+            user: authenticatedUser
+        } = response.data;
 
         localStorage.setItem('token', token);
 

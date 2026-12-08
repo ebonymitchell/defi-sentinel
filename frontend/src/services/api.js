@@ -26,5 +26,38 @@ api.interceptors.request.use(
     }
 );
 
+// Handle unauthorized API responses
+api.interceptors.response.use(
+    (response) => {
+        return response;
+    },
+    (error) => {
+        const currentToken = localStorage.getItem('token');
+
+        const requestToken =
+            error.config?.headers?.Authorization;
+
+        const isAuthenticationRequest =
+            error.config?.url === '/auth/login' ||
+            error.config?.url === '/auth/register';
+
+        // Clear the session when the current token is rejected
+        if (
+            error.response?.status === 401 &&
+            !isAuthenticationRequest &&
+            currentToken &&
+            requestToken === `Bearer ${currentToken}`
+        ) {
+            localStorage.removeItem('token');
+
+            window.dispatchEvent(
+                new Event('auth:unauthorized')
+            );
+        }
+
+        return Promise.reject(error);
+    }
+);
+
 // Export the configured API client
 export default api;

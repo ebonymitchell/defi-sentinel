@@ -63,7 +63,7 @@ documentation where appropriate, and version control.
 - [x] Establish application design system and global styles
 - [x] Build registration page
 - [x] Build login page
-- [ ] Implement protected routes and logout
+- [x] Implement protected routes and logout
 - [ ] Build application navigation
 - [ ] Build research dashboard
 - [ ] Implement project creation
