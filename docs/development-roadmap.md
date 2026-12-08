@@ -62,7 +62,7 @@ documentation where appropriate, and version control.
 - [x] Implement theme preference persistence
 - [x] Establish application design system and global styles
 - [x] Build registration page
-- [ ] Build login page
+- [x] Build login page
 - [ ] Implement protected routes and logout
 - [ ] Build application navigation
 - [ ] Build research dashboard

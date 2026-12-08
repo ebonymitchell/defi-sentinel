@@ -109,14 +109,24 @@
     color: var(--color-text-muted);
 }
 
-/* Configure server error messages */
-.auth-error {
+/* Configure authentication feedback messages */
+.auth-error,
+.auth-success {
     margin-bottom: var(--space-3);
     padding: var(--space-3);
-    border: 1px solid var(--color-error);
+    border: 1px solid;
     border-radius: var(--radius-sm);
-    color: var(--color-error);
     overflow-wrap: anywhere;
+}
+
+.auth-error {
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+.auth-success {
+    border-color: var(--color-success);
+    color: var(--color-success);
 }
 
 /* Configure authentication navigation links */

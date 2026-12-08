@@ -29,15 +29,20 @@ const App = () => {
     // Retrieve the current application location
     const location = useLocation();
 
-    // Identify the registration page
-    const isRegistrationPage =
-        location.pathname.replace(/\/+$/, '').toLowerCase()
-        === '/register';
+    // Normalize the current application path
+    const currentPath = location.pathname
+        .replace(/\/+$/, '')
+        .toLowerCase();
+
+    // Identify authentication pages
+    const isAuthPage =
+        currentPath === '/login' ||
+        currentPath === '/register';
 
     return (
-        <div className={isRegistrationPage ? undefined : 'container'}>
-            {/* Retain temporary navigation outside registration */}
-            {!isRegistrationPage && (
+        <div className={isAuthPage ? undefined : 'container'}>
+            {/* Retain temporary navigation outside authentication pages */}
+            {!isAuthPage && (
                 <nav className="test-navigation">
                     <Link to="/dashboard">Dashboard</Link>
                     <Link to="/projects">Projects</Link>
