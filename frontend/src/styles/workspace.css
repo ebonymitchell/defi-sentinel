@@ -1,0 +1,221 @@
+/* Configure the shared workspace layout */
+.workspace-layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* Configure the desktop sidebar container */
+.workspace-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    background: var(--color-sidebar);
+    border-right: 1px solid var(--color-border);
+}
+
+/* Configure the sidebar structure */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: var(--space-4) var(--space-3);
+}
+
+/* Configure application branding */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    padding-inline: var(--space-2);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.04em;
+}
+
+.sidebar-brand-icon {
+    flex-shrink: 0;
+    color: var(--color-accent);
+}
+
+/* Configure sidebar navigation */
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+/* Configure sidebar section labels */
+.sidebar-section-label {
+    margin: 0 0 var(--space-2);
+    padding-inline: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Configure navigation links and account controls */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    text-align: left;
+    text-decoration: none;
+}
+
+.sidebar-link svg {
+    flex-shrink: 0;
+}
+
+.sidebar-link:hover {
+    background: var(--color-active);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.sidebar-link.active {
+    background: var(--color-active);
+    color: var(--color-accent);
+}
+
+/* Configure account controls */
+.sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+/* Configure authenticated user information */
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: var(--space-2);
+    padding: var(--space-2);
+}
+
+.sidebar-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background: var(--color-active);
+    color: var(--color-accent);
+    font-weight: var(--font-weight-semibold);
+}
+
+.sidebar-user-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sidebar-user-name {
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Configure the workspace content area */
+.workspace-content {
+    width: 100%;
+    min-width: 0;
+    max-width: var(--content-max-width);
+    margin-inline: auto;
+    padding: var(--space-5);
+}
+
+/* Hide mobile navigation controls on desktop */
+.workspace-mobile-header {
+    display: none;
+}
+
+/* Configure tablet and mobile layouts */
+@media (max-width: 1023px) {
+    .workspace-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .workspace-mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        padding: var(--space-3);
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-sidebar);
+    }
+
+    .workspace-mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    .workspace-menu-toggle {
+        width: 44px;
+        padding: 0;
+    }
+
+    .workspace-sidebar {
+        display: none;
+        position: static;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .workspace-sidebar.open {
+        display: block;
+    }
+
+    .sidebar {
+        min-height: auto;
+        padding: var(--space-3);
+    }
+
+    .sidebar-brand {
+        display: none;
+    }
+
+    .sidebar-footer {
+        margin-top: var(--space-4);
+        padding-top: var(--space-3);
+    }
+
+    .workspace-content {
+        flex: 1;
+        padding: var(--space-4);
+    }
+}
+
+/* Configure small mobile layouts */
+@media (max-width: 767px) {
+    .workspace-content {
+        padding: var(--space-3);
+    }
+}

@@ -64,7 +64,7 @@ documentation where appropriate, and version control.
 - [x] Build registration page
 - [x] Build login page
 - [x] Implement protected routes and logout
-- [ ] Build application navigation
+- [x] Build application navigation
 - [ ] Build research dashboard
 - [ ] Implement project creation
 - [ ] Build project details page

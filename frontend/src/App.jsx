@@ -2,21 +2,15 @@
 import {
     Routes,
     Route,
-    Navigate,
-    Outlet,
-    Link
+    Navigate
 } from 'react-router-dom';
-
-// Import interface icons
-import { Sun, Moon, LogOut } from 'lucide-react';
-
-// Import application custom hooks
-import useTheme from './hooks/useTheme';
-import useAuth from './hooks/useAuth';
 
 // Import route protection components
 import ProtectedRoute from './components/routes/ProtectedRoute';
 import PublicRoute from './components/routes/PublicRoute';
+
+// Import application layouts
+import WorkspaceLayout from './components/layout/WorkspaceLayout';
 
 // Import application pages
 import Login from './pages/Login';
@@ -25,51 +19,6 @@ import Dashboard from './pages/Dashboard';
 import Projects from './pages/Projects';
 import ProjectDetails from './pages/ProjectDetails';
 import NotFound from './pages/NotFound';
-
-// Define the temporary workspace layout
-const WorkspaceLayout = () => {
-    // Retrieve global theme and authentication state
-    const { theme, toggleTheme } = useTheme();
-    const { logout } = useAuth();
-
-    return (
-        <div className="container">
-            {/* Provide temporary authenticated navigation */}
-            <nav className="test-navigation">
-                <Link to="/dashboard">Dashboard</Link>
-                <Link to="/projects">Projects</Link>
-
-                <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={toggleTheme}
-                >
-                    {theme === 'dark' ? (
-                        <Sun size={18} aria-hidden="true" />
-                    ) : (
-                        <Moon size={18} aria-hidden="true" />
-                    )}
-
-                    {theme === 'dark'
-                        ? 'Light Mode'
-                        : 'Dark Mode'}
-                </button>
-
-                <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={logout}
-                >
-                    <LogOut size={18} aria-hidden="true" />
-                    Logout
-                </button>
-            </nav>
-
-            {/* Render the current workspace page */}
-            <Outlet />
-        </div>
-    );
-};
 
 // Define the root application component
 const App = () => {
