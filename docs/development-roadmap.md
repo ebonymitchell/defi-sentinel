@@ -61,7 +61,7 @@ documentation where appropriate, and version control.
 - [x] Implement light and dark mode
 - [x] Implement theme preference persistence
 - [x] Establish application design system and global styles
-- [ ] Build registration page
+- [x] Build registration page
 - [ ] Build login page
 - [ ] Implement protected routes and logout
 - [ ] Build application navigation

@@ -1,0 +1,164 @@
+/* Configure the authentication page layout */
+.auth-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: var(--space-4);
+}
+
+/* Configure the authentication header */
+.auth-header {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Configure the theme toggle */
+.auth-theme-toggle {
+    width: 44px;
+    padding: 0;
+}
+
+/* Center the authentication content */
+.auth-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5);
+    padding-block: var(--space-5);
+}
+
+/* Configure application branding */
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    text-align: center;
+}
+
+.auth-brand-icon {
+    color: var(--color-accent);
+}
+
+.auth-brand-name {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.04em;
+}
+
+.auth-brand-description {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+/* Configure the authentication card */
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: var(--space-5);
+}
+
+.auth-card-header {
+    margin-bottom: var(--space-4);
+}
+
+.auth-card-header h1 {
+    margin-bottom: var(--space-2);
+}
+
+.auth-card-header p {
+    margin-bottom: 0;
+}
+
+/* Configure password visibility controls */
+.password-input {
+    position: relative;
+}
+
+.password-input input {
+    min-height: 44px;
+    padding-right: 48px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 2px;
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    transform: translateY(-50%);
+}
+
+/* Configure field validation messages */
+.field-error,
+.field-hint {
+    margin: var(--space-2) 0 0;
+    font-size: var(--font-size-xs);
+}
+
+.field-error {
+    color: var(--color-error);
+}
+
+.field-hint {
+    color: var(--color-text-muted);
+}
+
+/* Configure server error messages */
+.auth-error {
+    margin-bottom: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-sm);
+    color: var(--color-error);
+    overflow-wrap: anywhere;
+}
+
+/* Configure authentication navigation links */
+.auth-switch {
+    margin: var(--space-4) 0 0;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.auth-switch a {
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Configure the authentication footer */
+.auth-footer {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    text-align: center;
+}
+
+/* Configure mobile authentication layouts */
+@media (max-width: 767px) {
+    .auth-layout {
+        padding: var(--space-3);
+    }
+
+    .auth-content {
+        gap: var(--space-4);
+        padding-block: var(--space-4);
+    }
+
+    .auth-card {
+        padding: var(--space-4);
+    }
+
+    .auth-brand-name {
+        font-size: 1.5rem;
+    }
+
+    .auth-card input {
+        font-size: 1rem;
+    }
+}

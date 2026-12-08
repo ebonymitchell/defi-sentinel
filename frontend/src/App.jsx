@@ -3,7 +3,8 @@ import {
     Routes,
     Route,
     Navigate,
-    Link
+    Link,
+    useLocation
 } from 'react-router-dom';
 
 // Import interface icons
@@ -25,29 +26,41 @@ const App = () => {
     // Retrieve global theme state
     const { theme, toggleTheme } = useTheme();
 
+    // Retrieve the current application location
+    const location = useLocation();
+
+    // Identify the registration page
+    const isRegistrationPage =
+        location.pathname.replace(/\/+$/, '').toLowerCase()
+        === '/register';
+
     return (
-        <div className="container">
-            {/* Temporary navigation for application testing */}
-            <nav className="test-navigation">
-                <Link to="/dashboard">Dashboard</Link>
-                <Link to="/projects">Projects</Link>
-                <Link to="/login">Login</Link>
-                <Link to="/register">Register</Link>
+        <div className={isRegistrationPage ? undefined : 'container'}>
+            {/* Retain temporary navigation outside registration */}
+            {!isRegistrationPage && (
+                <nav className="test-navigation">
+                    <Link to="/dashboard">Dashboard</Link>
+                    <Link to="/projects">Projects</Link>
+                    <Link to="/login">Login</Link>
+                    <Link to="/register">Register</Link>
 
-                <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={toggleTheme}
-                >
-                    {theme === 'dark' ? (
-                        <Sun size={18} aria-hidden="true" />
-                    ) : (
-                        <Moon size={18} aria-hidden="true" />
-                    )}
+                    <button
+                        type="button"
+                        className="btn-secondary"
+                        onClick={toggleTheme}
+                    >
+                        {theme === 'dark' ? (
+                            <Sun size={18} aria-hidden="true" />
+                        ) : (
+                            <Moon size={18} aria-hidden="true" />
+                        )}
 
-                    {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-                </button>
-            </nav>
+                        {theme === 'dark'
+                            ? 'Light Mode'
+                            : 'Dark Mode'}
+                    </button>
+                </nav>
+            )}
 
             {/* Define application routes */}
             <Routes>
