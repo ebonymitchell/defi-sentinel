@@ -6,6 +6,9 @@ import {
     Link
 } from 'react-router-dom';
 
+// Import interface icons
+import { Sun, Moon } from 'lucide-react';
+
 // Import the theme custom hook
 import useTheme from './hooks/useTheme';
 
@@ -23,19 +26,25 @@ const App = () => {
     const { theme, toggleTheme } = useTheme();
 
     return (
-        <>
+        <div className="container">
             {/* Temporary navigation for application testing */}
-            <nav>
+            <nav className="test-navigation">
                 <Link to="/dashboard">Dashboard</Link>
-                {' | '}
                 <Link to="/projects">Projects</Link>
-                {' | '}
                 <Link to="/login">Login</Link>
-                {' | '}
                 <Link to="/register">Register</Link>
-                {' | '}
 
-                <button type="button" onClick={toggleTheme}>
+                <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={toggleTheme}
+                >
+                    {theme === 'dark' ? (
+                        <Sun size={18} aria-hidden="true" />
+                    ) : (
+                        <Moon size={18} aria-hidden="true" />
+                    )}
+
                     {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
                 </button>
             </nav>
@@ -77,7 +86,7 @@ const App = () => {
                     element={<NotFound />}
                 />
             </Routes>
-        </>
+        </div>
     );
 };
 

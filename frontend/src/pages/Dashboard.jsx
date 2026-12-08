@@ -54,10 +54,13 @@ const Dashboard = () => {
     return (
         <main>
             <h1>Research Dashboard</h1>
-            <p>Monitor your research projects and task progress</p>
+
+            <p className="text-muted">
+                Monitor your research projects and task progress
+            </p>
 
             {/* Temporary authentication context verification */}
-            <section>
+            <section className="card">
                 <h2>Authentication Test</h2>
 
                 <p>
@@ -73,17 +76,23 @@ const Dashboard = () => {
                         <p>Name: {user.name}</p>
                         <p>Email: {user.email}</p>
 
-                        <button type="button" onClick={logout}>
+                        <button
+                            type="button"
+                            className="btn-secondary"
+                            onClick={logout}
+                        >
                             Logout
                         </button>
                     </>
                 ) : (
                     <form onSubmit={handleLogin}>
-                        <div>
+                        <div className="form-group">
                             <label htmlFor="email">Email</label>
+
                             <input
                                 id="email"
                                 type="email"
+                                autoComplete="email"
                                 value={email}
                                 onChange={(event) =>
                                     setEmail(event.target.value)
@@ -92,11 +101,15 @@ const Dashboard = () => {
                             />
                         </div>
 
-                        <div>
-                            <label htmlFor="password">Password</label>
+                        <div className="form-group">
+                            <label htmlFor="password">
+                                Password
+                            </label>
+
                             <input
                                 id="password"
                                 type="password"
+                                autoComplete="current-password"
                                 value={password}
                                 onChange={(event) =>
                                     setPassword(event.target.value)
@@ -107,8 +120,13 @@ const Dashboard = () => {
 
                         {error && <p role="alert">{error}</p>}
 
-                        <button type="submit" disabled={submitting}>
-                            {submitting ? 'Signing in...' : 'Test Login'}
+                        <button
+                            type="submit"
+                            disabled={submitting}
+                        >
+                            {submitting
+                                ? 'Signing in...'
+                                : 'Test Login'}
                         </button>
                     </form>
                 )}

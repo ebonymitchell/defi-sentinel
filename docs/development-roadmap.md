@@ -57,9 +57,10 @@ documentation where appropriate, and version control.
 - [x] Configure application routing
 - [x] Configure Axios API client
 - [x] Implement authentication context
-- [ ] Implement theme context
-- [ ] Implement light and dark mode
-- [ ] Implement theme preference persistence
+- [x] Implement theme context
+- [x] Implement light and dark mode
+- [x] Implement theme preference persistence
+- [x] Establish application design system and global styles
 - [ ] Build registration page
 - [ ] Build login page
 - [ ] Implement protected routes and logout
