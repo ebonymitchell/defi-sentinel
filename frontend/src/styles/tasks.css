@@ -1,0 +1,250 @@
+/* Configure project navigation */
+.project-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Configure project details header */
+.project-details-header h1,
+.project-details-header p {
+    overflow-wrap: anywhere;
+}
+
+.project-details-header p {
+    white-space: pre-wrap;
+}
+
+/* Configure project summary cards */
+.project-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.project-summary-grid > .card {
+    min-width: 0;
+}
+
+/* Configure token metadata */
+.project-metadata {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+}
+
+.project-metadata dt {
+    margin-bottom: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+.project-metadata dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Configure research progress */
+.project-detail-metric {
+    margin-bottom: var(--space-3);
+    color: var(--color-accent);
+}
+
+.progress-description {
+    margin: var(--space-2) 0 var(--space-3);
+}
+
+.task-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Configure task section header */
+.task-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.task-section-header h2 {
+    margin-bottom: var(--space-2);
+}
+
+.task-section-header p {
+    margin-bottom: 0;
+}
+
+/* Configure the research task board */
+.task-board {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space-3);
+}
+
+/* Configure individual task columns */
+.task-column {
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-sidebar);
+}
+
+.task-column-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.task-column-header h3 {
+    margin: 0;
+    font-size: var(--font-size-sm);
+}
+
+.task-count {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+/* Configure semantic status indicators */
+.status-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+}
+
+.status-todo {
+    background: var(--color-text-muted);
+}
+
+.status-progress {
+    background: var(--color-warning);
+}
+
+.status-done {
+    background: var(--color-success);
+}
+
+/* Configure task column content */
+.task-column-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.task-column-empty {
+    margin: 0;
+    padding: var(--space-4) var(--space-2);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-size: var(--font-size-sm);
+}
+
+/* Configure research task cards */
+.task-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+    padding: var(--space-3);
+}
+
+.task-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.task-card-header h3 {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+}
+
+.task-card-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.task-description {
+    margin: 0;
+    font-size: var(--font-size-xs);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.task-card select {
+    min-height: 44px;
+    margin-top: var(--space-2);
+}
+
+/* Configure task feedback */
+.task-empty-state {
+    margin-bottom: var(--space-3);
+}
+
+.workspace-error {
+    margin-bottom: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-sm);
+    color: var(--color-error);
+    overflow-wrap: anywhere;
+}
+
+/* Configure tablet task layouts */
+@media (max-width: 1279px) {
+    .task-board {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .task-column-content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .task-column-empty {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Configure mobile project and task layouts */
+@media (max-width: 767px) {
+    .project-summary-grid,
+    .task-column-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .task-section-header > button {
+        width: 100%;
+    }
+
+    .project-details-header > .cluster {
+        width: 100%;
+    }
+
+    .project-details-header > .cluster > button {
+        flex: 1;
+    }
+
+    .task-card select {
+        font-size: 1rem;
+    }
+}
