@@ -1,13 +1,16 @@
+// Import CoinGecko on-chain market data services
 const {
     searchPools,
     getToken,
     getTokenPools
 } = require('../services/geckoTerminalService');
 
+// Import DefiLlama protocol TVL service
 const {
     getProtocolTvl
 } = require('../services/defiLlamaService');
 
+// Import token metadata and research resource service
 const {
     getTokenMetadata
 } = require('../services/tokenMetadataService');

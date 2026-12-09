@@ -1,3 +1,4 @@
+// Import CoinGecko token lookup and metadata retrieval services
 const {
     getToken,
     getCoinMetadata
@@ -47,6 +48,7 @@ const normalizeArray = (value) => {
 
 // Decode common HTML entities and numeric character references
 const decodeHtmlEntities = (value) => {
+    // Map supported named HTML entities to plain text characters
     const entities = {
         amp: '&',
         lt: '<',
@@ -63,6 +65,7 @@ const decodeHtmlEntities = (value) => {
         hellip: '…'
     };
 
+    // Replace supported HTML entities with their decoded characters
     return value.replace(
         /&(#x[0-9a-f]+|#\d+|[a-z]+);/gi,
         (match, entity) => {
@@ -71,6 +74,7 @@ const decodeHtmlEntities = (value) => {
                 const hexadecimal =
                     entity[1]?.toLowerCase() === 'x';
 
+                // Convert hexadecimal or decimal references into code points
                 const codePoint = hexadecimal
                     ? parseInt(entity.slice(2), 16)
                     : parseInt(entity.slice(1), 10);
@@ -100,6 +104,7 @@ const decodeHtmlEntities = (value) => {
 const normalizeDescription = (value) => {
     const description = normalizeString(value);
 
+    // Preserve missing descriptions as null values
     if (!description) {
         return null;
     }
@@ -119,6 +124,7 @@ const normalizeDescription = (value) => {
         .replace(/\n{3,}/g, '\n\n')
         .trim();
 
+    // Return normalized text or null when no usable content remains
     return normalized || null;
 };
 
@@ -137,6 +143,7 @@ const normalizeUrl = (value) => {
     }
 
     try {
+        // Parse the candidate using the standard URL constructor
         const url = new URL(candidate);
 
         // Reject unsupported protocols and embedded credentials
@@ -149,8 +156,10 @@ const normalizeUrl = (value) => {
             return null;
         }
 
+        // Return the normalized URL for consistent resource storage
         return url.href;
     } catch {
+        // Exclude URLs that cannot be parsed
         return null;
     }
 };
@@ -165,6 +174,7 @@ const matchesDomain = (hostname, domain) => {
 
 // Classify resources using provider fields and recognizable URLs
 const classifyResource = (url, fallbackType) => {
+    // Extract normalized hostname and path values for classification
     const parsedUrl = new URL(url);
     const hostname = parsedUrl.hostname.toLowerCase();
     const pathname = parsedUrl.pathname.toLowerCase();
@@ -271,17 +281,21 @@ const classifyResource = (url, fallbackType) => {
 
 // Construct profile URLs from validated provider identifiers
 const createProfileUrl = (baseUrl, identifier, pattern) => {
+    // Normalize the identifier and remove a leading @ symbol
     const handle = normalizeString(identifier).replace(/^@/, '');
 
+    // Reject identifiers that do not match platform requirements
     if (!handle || !pattern.test(handle)) {
         return null;
     }
 
+    // Encode the validated identifier for safe URL construction
     return `${baseUrl}${encodeURIComponent(handle)}`;
 };
 
 // Normalize provider-supplied research and community resources
 const normalizeResources = (links) => {
+    // Store unique resources using normalized URLs as keys
     const resources = new Map();
 
     // Validate and classify individual resources
@@ -293,8 +307,10 @@ const normalizeResources = (links) => {
             return;
         }
 
+        // Determine the resource category using its normalized URL
         const type = classifyResource(url, fallbackType);
 
+        // Store the classified resource with a descriptive label
         resources.set(url, {
             type,
             label: RESOURCE_LABELS[type] || 'Research Resource',
@@ -429,6 +445,7 @@ const getTokenMetadata = async (network, tokenAddress) => {
     const tokenResult = await getToken(network, tokenAddress);
     const token = tokenResult.data?.attributes;
 
+    // Reject requests when the selected token cannot be resolved
     if (!token) {
         throw createServiceError(
             'Token information was not found.',
@@ -453,6 +470,7 @@ const getTokenMetadata = async (network, tokenAddress) => {
         );
     }
 
+    // Initialize storage for the descriptive metadata response
     let result;
 
     try {
