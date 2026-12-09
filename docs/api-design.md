@@ -1,39 +1,66 @@
-# DeFi Sentinel — REST API Design
+# DeFi Sentinel — REST API Documentation
 
 ## Overview
 
-The DeFi Sentinel backend will expose a RESTful API using
-Express.js. The frontend will communicate with the API
-through HTTP requests using Axios.
+The DeFi Sentinel backend exposes a RESTful API using
+Express.js.
 
-The API will use JSON for request and response bodies.
+The frontend communicates with the API through HTTP
+requests using Axios.
 
-## Base URL
+The API uses JSON for request and response bodies,
+except for successful responses that do not contain
+a response body.
 
-Local development:
+The API supports authentication, research project
+management, research task management, token discovery,
+and expanded market intelligence.
+
+## Base URLs
+
+### Local Development
 
 http://localhost:3001/api
 
-Production:
+### Production
 
-To be established during deployment.
+https://defi-sentinel-backend.onrender.com/api
 
-## Authentication
+Endpoint paths in this document include the `/api` prefix.
 
-Protected endpoints will require a valid JSON Web Token
-(JWT) in the Authorization header.
+When using an API client configured with either base URL,
+append only the portion of the endpoint following `/api`.
+
+## Request Headers
+
+Requests containing JSON bodies should include:
+
+```http
+Content-Type: application/json
+```
+
+Protected endpoints require:
 
 ```http
 Authorization: Bearer <token>
 ```
 
-The backend will verify the token before processing
-protected requests. Tokens are signed using HS256 and expire
-after 24 hours.
+## Authentication
+
+Protected endpoints require a valid JSON Web Token (JWT)
+in the Authorization header.
+
+The backend verifies the token before processing protected
+requests.
+
+Tokens are signed using HS256 and expire after 24 hours.
 
 Authentication establishes user identity. Authorization
 determines whether the authenticated user has permission
 to access a requested resource.
+
+Missing, invalid, or expired authentication tokens result
+in a 401 Unauthorized response.
 
 ## API Endpoints
 
@@ -65,11 +92,20 @@ to access a requested resource.
 | PATCH | /api/projects/:projectId/tasks/:taskId | Yes | Update a task |
 | DELETE | /api/projects/:projectId/tasks/:taskId | Yes | Delete a task |
 
-## Request and Response Examples
+### Token Discovery and Market Intelligence
+
+| Method | Endpoint | Protected | Description |
+| --- | --- | --- | --- |
+| GET | /api/tokens/search?query=:query | Yes | Search for digital assets |
+| GET | /api/tokens/:network/:tokenAddress | Yes | Retrieve expanded market intelligence |
+
+## Authentication Endpoints
 
 ### Register a User
 
 POST /api/auth/register
+
+Authentication: Not required
 
 Request body:
 
@@ -89,9 +125,27 @@ Successful response: 201 Created
 }
 ```
 
+Registration requirements:
+
+- Name is required
+- Email address must be valid
+- Email addresses must be unique
+- Password must contain at least eight characters
+- Password must not exceed 72 bytes
+
+Email addresses are normalized before storage.
+
+Passwords are hashed using bcrypt before being stored
+in the database.
+
+Duplicate email addresses result in a 409 Conflict
+response.
+
 ### Log In
 
 POST /api/auth/login
+
+Authentication: Not required
 
 Request body:
 
@@ -116,7 +170,13 @@ Successful response: 200 OK
 }
 ```
 
-Password hashes must never be returned in API responses.
+The returned JWT is used to authenticate subsequent
+protected API requests.
+
+Invalid credentials result in a 401 Unauthorized
+response.
+
+Password hashes are not returned in API responses.
 
 ### Retrieve the Authenticated User
 
@@ -138,7 +198,17 @@ Successful response: 200 OK
 }
 ```
 
-Missing or invalid authentication returns 401 Unauthorized.
+This endpoint supports restoration of the frontend
+authentication state when the application is reopened
+or refreshed.
+
+## Research Project Endpoints
+
+All project endpoints require authentication.
+
+Project responses below are abbreviated for readability.
+Stored documents also include database-generated metadata,
+such as timestamps.
 
 ### Create a Research Project
 
@@ -170,28 +240,64 @@ Successful response: 201 Created
 }
 ```
 
-Project ownership will be assigned by the backend using
+Project ownership is assigned by the backend using
 the authenticated user's identity.
+
+The project name is required.
+
+Description, token symbol, token address, and network
+are optional fields.
+
+Projects can be created without associating a digital
+asset.
 
 ### Retrieve Research Projects
 
 GET /api/projects
+
+Request body: None
 
 Successful response: 200 OK
 
 Returns an array of projects belonging to the authenticated
 user.
 
-An empty array will be returned when the user has no projects.
+Projects are returned in descending creation order.
+
+An empty array is returned when the user has no projects.
+
+Example response:
+
+```json
+[
+    {
+        "_id": "<projectId>",
+        "owner": "<userId>",
+        "name": "Chainlink Research",
+        "description": "Evaluate Chainlink token fundamentals",
+        "tokenSymbol": "LINK",
+        "tokenAddress": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+        "network": "eth"
+    }
+]
+```
 
 ### Retrieve a Research Project
 
 GET /api/projects/:projectId
 
+Request body: None
+
 Successful response: 200 OK
 
 Returns the requested project if it belongs to the
 authenticated user.
+
+Invalid project identifiers result in a 400 Bad Request
+response.
+
+Missing or inaccessible projects result in a 404 Not Found
+response.
 
 ### Update a Research Project
 
@@ -209,15 +315,40 @@ Successful response: 200 OK
 
 Returns the updated project.
 
+Permitted update fields:
+
+- name
+- description
+- tokenSymbol
+- tokenAddress
+- network
+
 Project ownership cannot be modified through this endpoint.
+
+Empty updates, unsupported update fields, and invalid
+field values are rejected.
 
 ### Delete a Research Project
 
 DELETE /api/projects/:projectId
 
+Request body: None
+
 Successful response: 204 No Content
 
-Deleting a project will also remove its associated tasks.
+Deleting a project also removes its associated tasks.
+
+The deletion response does not contain a JSON body.
+
+Project and task deletion operations are not implemented
+as a single database transaction.
+
+## Research Task Endpoints
+
+All task endpoints require authentication and ownership
+of the associated research project.
+
+Task responses below are abbreviated for readability.
 
 ### Create a Research Task
 
@@ -245,23 +376,47 @@ Successful response: 201 Created
 }
 ```
 
-The project reference will be assigned by the backend
-using the project identifier in the request URL.
+The project reference is assigned by the backend using
+the project identifier in the request URL.
+
+The task title is required.
+
+The description is optional.
+
+The default task status is `To Do`.
 
 ### Retrieve Research Tasks
 
 GET /api/projects/:projectId/tasks
+
+Request body: None
 
 Successful response: 200 OK
 
 Returns an array of tasks associated with the requested
 project.
 
-An empty array will be returned when the project has no tasks.
+An empty array is returned when the project has no tasks.
+
+Example response:
+
+```json
+[
+    {
+        "_id": "<taskId>",
+        "project": "<projectId>",
+        "title": "Review tokenomics",
+        "description": "Evaluate token supply and distribution",
+        "status": "To Do"
+    }
+]
+```
 
 ### Retrieve a Research Task
 
 GET /api/projects/:projectId/tasks/:taskId
+
+Request body: None
 
 Successful response: 200 OK
 
@@ -284,19 +439,340 @@ Successful response: 200 OK
 
 Returns the updated task.
 
+Permitted update fields:
+
+- title
+- description
+- status
+
 Allowed status values:
 
 - To Do
 - In Progress
 - Done
 
-The associated project cannot be modified through this endpoint.
+The associated project cannot be modified through
+this endpoint.
+
+Empty updates, unsupported update fields, and invalid
+field values are rejected.
 
 ### Delete a Research Task
 
 DELETE /api/projects/:projectId/tasks/:taskId
 
+Request body: None
+
 Successful response: 204 No Content
+
+The deletion response does not contain a JSON body.
+
+## Token Discovery Endpoints
+
+Token discovery and market intelligence endpoints require
+authentication.
+
+These endpoints retrieve external financial data rather
+than user-owned database resources.
+
+### Search for Digital Assets
+
+GET /api/tokens/search?query=LINK
+
+Request body: None
+
+Query parameters:
+
+| Parameter | Required | Description |
+| --- | --- | --- |
+| query | Yes | Token name, symbol, or contract address |
+
+The search query must contain between 2 and 100 characters
+after surrounding whitespace is removed.
+
+The backend retrieves matching liquidity pools from
+CoinGecko and extracts associated token information.
+
+Results are filtered against the requested search term
+and deduplicated using the network and token address.
+
+Exact matches are prioritized over partial matches.
+
+A maximum of 20 token results is returned.
+
+Successful response: 200 OK
+
+Illustrative response:
+
+```json
+{
+    "tokens": [
+        {
+            "name": "Chainlink",
+            "symbol": "LINK",
+            "address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+            "network": "eth",
+            "imageUrl": null
+        }
+    ]
+}
+```
+
+Token names and image URLs depend on provider data.
+
+When no matching tokens are found, the endpoint returns:
+
+```json
+{
+    "tokens": []
+}
+```
+
+An empty search result is a successful response rather
+than an application error.
+
+### Retrieve Expanded Market Intelligence
+
+GET /api/tokens/:network/:tokenAddress
+
+Request body: None
+
+Path parameters:
+
+| Parameter | Required | Description |
+| --- | --- | --- |
+| network | Yes | CoinGecko network identifier |
+| tokenAddress | Yes | Network-specific token address |
+
+Example request:
+
+```http
+GET /api/tokens/eth/0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9
+```
+
+The backend retrieves token and liquidity pool information
+from CoinGecko.
+
+The backend also attempts to associate the token with a
+DefiLlama protocol using the CoinGecko coin identifier.
+
+When a protocol association is available, protocol-wide
+total value locked is retrieved from DefiLlama.
+
+Successful response: 200 OK
+
+The following example represents an authenticated Aave
+market intelligence response captured during local
+verification on December 9, 2026.
+
+Financial values are historical examples and do not
+represent current market conditions.
+
+```json
+{
+    "token": {
+        "name": "Aave Token",
+        "symbol": "AAVE",
+        "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "network": "eth",
+        "imageUrl": "https://coin-images.coingecko.com/coins/images/12645/large/aave-token-round.png?1720472354",
+        "coinGeckoId": "aave"
+    },
+    "marketData": {
+        "priceUsd": 88.8458809283,
+        "priceChange24h": -4.72,
+        "marketCapUsd": 1372311511.99368,
+        "fdvUsd": 1421534067.00816,
+        "protocolTvlUsd": 13886921943.397654,
+        "poolLiquidityUsd": 4075019.1488,
+        "poolVolume24hUsd": 1503729.03595576,
+        "marketCapToTvl": 0.09882042381941426,
+        "poolName": "AAVE / WETH 0.3%",
+        "poolAddress": "0x5ab53ee1d50eef2c1dd3d5402789cd27bb52c1bb"
+    },
+    "protocol": {
+        "name": "Aave",
+        "slug": "aave",
+        "source": "DefiLlama"
+    },
+    "source": "CoinGecko (powered by GeckoTerminal)",
+    "retrievedAt": "2026-12-09T12:18:59.700Z"
+}
+```
+
+### Financial Metrics
+
+| Field | Description | Source |
+| --- | --- | --- |
+| priceUsd | Token price in USD | CoinGecko |
+| priceChange24h | Selected token's 24-hour price change when attributable | CoinGecko |
+| marketCapUsd | Reported circulating market capitalization | CoinGecko |
+| fdvUsd | Fully diluted valuation | CoinGecko |
+| protocolTvlUsd | Protocol-wide total value locked | DefiLlama |
+| poolLiquidityUsd | Selected liquidity pool reserves in USD | CoinGecko |
+| poolVolume24hUsd | Selected pool's 24-hour trading volume in USD | CoinGecko |
+| marketCapToTvl | Market capitalization divided by protocol TVL | Calculated |
+
+Financial values are normalized into numeric values
+when valid.
+
+Unavailable financial values are represented as `null`
+rather than zero.
+
+### Market Data Context
+
+| Field | Description |
+| --- | --- |
+| token.coinGeckoId | CoinGecko coin identifier used for protocol association |
+| marketData.poolName | Selected liquidity pool name |
+| marketData.poolAddress | Selected liquidity pool address |
+| protocol.name | Associated protocol name |
+| protocol.slug | DefiLlama protocol identifier |
+| protocol.source | Protocol data provider |
+| source | Token and liquidity pool data provider |
+| retrievedAt | Timestamp when the backend assembled the response |
+
+The retrieval timestamp does not guarantee that all
+financial values were updated by their respective
+providers at that exact time.
+
+### Liquidity Pool Selection
+
+The backend identifies returned liquidity pools associated
+with the requested token.
+
+A representative pool is selected using reported liquidity.
+
+Pool liquidity and pool trading volume describe the selected
+pool rather than aggregate activity across all token markets.
+
+The 24-hour price change is returned only when it can be
+correctly attributed to the selected token.
+
+### Protocol Identification
+
+The backend uses CoinGecko coin identifiers to associate
+digital assets with DefiLlama protocols.
+
+Explicit protocol mappings include:
+
+| CoinGecko ID | DefiLlama Slug |
+| --- | --- |
+| aave | aave |
+| uniswap | uniswap |
+| chainlink | chainlink |
+
+Dynamic protocol identification is attempted for other
+CoinGecko identifiers using exact provider identifier
+matches.
+
+Parent protocol identifiers are used where available to
+avoid retrieving TVL for only one protocol version.
+
+Ambiguous or unavailable protocol associations do not
+produce an assumed TVL value.
+
+### Market Cap / TVL Calculation
+
+The Market Cap / TVL ratio is calculated as:
+
+```text
+Market Cap / TVL = Market Capitalization / Protocol TVL
+```
+
+The calculation requires a valid, nonnegative market
+capitalization and a valid, positive protocol TVL.
+
+Unavailable or invalid inputs result in a `null` ratio.
+
+Protocol TVL methodologies vary between protocol categories.
+The ratio should not be treated as a standalone measure of
+investment quality or directly comparable across all
+protocol types.
+
+### Unavailable Protocol Data
+
+When protocol identification or TVL retrieval is unsuccessful,
+available CoinGecko market data can still be returned.
+
+TVL-related fields are represented as:
+
+```json
+{
+    "protocolTvlUsd": null,
+    "marketCapToTvl": null
+}
+```
+
+The top-level `protocol` field is `null` when no successful
+protocol TVL result is available.
+
+DefiLlama failures are handled independently of CoinGecko
+market data retrieval.
+
+## External API Integrations
+
+### CoinGecko On-chain API
+
+Base URL:
+
+https://api.coingecko.com/api/v3/onchain
+
+Authentication:
+
+```http
+x-cg-demo-api-key: <apiKey>
+```
+
+The API key is retrieved from the backend environment
+configuration.
+
+External endpoints:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | /search/pools | Token discovery |
+| GET | /networks/:network/tokens/:address | Token information |
+| GET | /networks/:network/tokens/:address/pools | Liquidity pool information |
+
+The integration uses CoinGecko's authenticated On-chain API,
+powered by GeckoTerminal.
+
+### DefiLlama API
+
+Base URL:
+
+https://api.llama.fi
+
+The endpoints used by the application do not require
+an API key.
+
+External endpoints:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | /protocols | Protocol identification |
+| GET | /tvl/:slug | Protocol-wide total value locked |
+
+### Request Management
+
+| Configuration | CoinGecko | DefiLlama |
+| --- | --- | --- |
+| Cache duration | 60 seconds | 5 minutes |
+| Maximum cache entries | 100 | 100 |
+| Request timeout | 10 seconds | 10 seconds |
+| Maximum pending unique requests | 5 | 5 |
+| Minimum request spacing | 6.5 seconds | Not explicitly throttled |
+
+Both services implement independent in-memory caching,
+concurrent request deduplication, bounded pending requests,
+and request timeouts.
+
+CoinGecko requests are additionally serialized and spaced
+to reduce the frequency of external requests.
+
+Manual frontend refresh requests remain subject to
+backend caching and external provider limits.
 
 ## HTTP Status Codes
 
@@ -309,11 +785,21 @@ Successful response: 204 No Content
 | 401 | Unauthorized | Missing or invalid authentication |
 | 404 | Not Found | Resource does not exist or is inaccessible |
 | 409 | Conflict | Duplicate email address |
+| 429 | Too Many Requests | External market data rate limit |
 | 500 | Internal Server Error | Unexpected server failure |
+| 502 | Bad Gateway | External provider failure or invalid response |
+| 503 | Service Unavailable | Provider configuration or request capacity issue |
+| 504 | Gateway Timeout | External provider request timeout |
+
+DefiLlama failures are handled within the DefiLlama service
+and do not necessarily result in an unsuccessful application
+API response.
 
 ## Error Response Format
 
-Error responses will use a consistent JSON structure.
+Error responses use a consistent JSON structure.
+
+Illustrative response:
 
 ```json
 {
@@ -321,12 +807,27 @@ Error responses will use a consistent JSON structure.
 }
 ```
 
-Internal server errors must not expose sensitive application
-information, database credentials, or stack traces to clients.
+The specific message depends on the failed operation.
+
+Internal server errors and other server-side failures
+are returned using a generic message.
+
+```json
+{
+    "message": "Internal server error"
+}
+```
+
+Detailed internal error information is retained in backend
+logs rather than exposed to clients.
+
+Error responses must not expose sensitive application
+information, database credentials, external API keys,
+or stack traces.
 
 ## Request Validation
 
-The backend will validate:
+The backend validates:
 
 - Required fields
 - Email addresses
@@ -336,57 +837,76 @@ The backend will validate:
 - Permitted update fields
 - Resource relationships
 - Resource ownership
+- Token search query length
+- Network identifier format and length
+- Token address format and length
 
-Client-side validation will improve usability but will not
+Network identifiers are restricted to supported input
+characters and a maximum length of 50 characters.
+
+Token addresses are restricted to supported input
+characters and a maximum length of 128 characters.
+
+Both accept alphanumeric characters, underscores,
+and hyphens.
+
+These checks validate the input format rather than
+establishing that a network or token actually exists.
+
+External provider responses determine whether the requested
+network and token data are available.
+
+Client-side validation improves usability but does not
 replace backend validation.
 
 ## Authorization Strategy
 
 ### Project Authorization
 
-Project queries will be restricted using both the requested
+Project queries are restricted using both the requested
 project identifier and the authenticated user's identifier.
 
-Users must not access, update, or delete projects belonging
+Users cannot access, update, or delete projects belonging
 to other users.
 
 ### Task Authorization
 
-Before performing a task operation, the backend must verify:
+Before performing a task operation, the backend verifies:
 
 1. The requested project exists
 2. The authenticated user owns the project
 3. The requested task belongs to the specified project,
    when applicable
 
-Task ownership will be determined through project ownership.
+Task authorization is determined through project ownership.
 
 Resources that do not exist or are not accessible to the
-authenticated user will return a 404 response.
+authenticated user return a 404 response.
+
+### Token Endpoint Authorization
+
+Token discovery and market intelligence endpoints require
+a valid authenticated user.
+
+These endpoints retrieve external financial information
+and do not require ownership of a particular research
+project.
 
 ## Logout
 
-Logout will be handled by the frontend.
+Logout is handled by the frontend.
 
-The frontend will remove the stored JWT and clear the
-authentication state before redirecting the user to the
-login page.
+The frontend removes the stored JWT and clears the
+authentication state before redirecting the user to
+the login page.
 
 Removing a JWT from the client does not invalidate an
-already-issued token. Tokens will have an expiration time.
+already-issued token.
 
-## Additional Functionality
+Tokens remain valid until expiration unless another
+mechanism invalidates them.
 
-The following endpoints are proposed for future
-GeckoTerminal API integration.
-
-| Method | Endpoint | Protected | Description |
-| --- | --- | --- | --- |
-| GET | /api/tokens/search | Yes | Search for DeFi tokens |
-| GET | /api/tokens/:network/:tokenAddress | Yes | Retrieve token market data |
-
-These endpoints will be finalized after reviewing the
-GeckoTerminal API documentation.
+Server-side token revocation is not currently implemented.
 
 ## API Design Principles
 
@@ -399,14 +919,70 @@ GeckoTerminal API documentation.
 - Server-side request validation
 - Secure error handling
 - Separation of concerns
+- External provider abstraction
+- Independent market data failure handling
 
-## Implementation Notes
+## Testing and Verification
 
-This document represents the proposed API contract.
+The application API was tested throughout development
+using manual endpoint testing, frontend integration
+testing, and production verification.
 
-Endpoint names, response structures, and validation rules
-will be reviewed against the existing TaskMaster API
-before implementation.
+Testing included:
 
-The documentation will be updated to reflect the final
-implemented API.
+- User registration and login
+- Authentication enforcement
+- Project CRUD operations
+- Task CRUD operations
+- Ownership-based authorization
+- Invalid request handling
+- Token discovery
+- Market intelligence retrieval
+- External provider failure handling
+- Protocol TVL retrieval
+- Market Cap / TVL calculation
+- Production deployment
+
+Additional testing details are available in:
+
+- [Backend Testing](backend-testing.md)
+- [Frontend Testing](frontend-testing.md)
+- [Integration Testing](integration-testing.md)
+- [CoinGecko API Migration](coingecko-migration.md)
+- [Expanded Market Intelligence](defillama-integration.md)
+
+## Known Limitations
+
+- External API availability depends on provider services
+- Financial data may be cached or delayed
+- Protocol associations are not available for every token
+- In-memory caches are not shared across backend instances
+- External API usage quotas are not explicitly enforced
+- Server-side JWT revocation is not implemented
+- Project and task deletion is not transactional
+- Testing is primarily manual
+
+## Implementation Status
+
+The documented API supports the implemented DeFi Sentinel
+application, including core MERN functionality and expanded
+market intelligence.
+
+The original public GeckoTerminal integration was replaced
+by authenticated CoinGecko On-chain API access.
+
+DefiLlama integration subsequently expanded the financial
+metrics available within the research workspace.
+
+The expanded application was successfully verified in
+production on December 9, 2026.
+
+## References
+
+- [Express.js Documentation](https://expressjs.com/)
+- [Mongoose Documentation](https://mongoosejs.com/docs/)
+- [JSON Web Token Introduction](https://jwt.io/introduction)
+- [CoinGecko API Documentation](https://docs.coingecko.com/)
+- [DefiLlama API Documentation](https://api-docs.defillama.com/)
+- [Application Architecture](architecture.md)
+- [Database Design](database-design.md)
