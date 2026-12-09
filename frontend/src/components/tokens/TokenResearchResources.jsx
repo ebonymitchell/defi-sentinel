@@ -9,6 +9,9 @@ import {
     ChevronUp
 } from 'lucide-react';
 
+// Import reusable interface components
+import CollapsibleSection from '../ui/CollapsibleSection';
+
 // Import component styling
 import '../../styles/tokens.css';
 
@@ -505,34 +508,23 @@ const TokenResearchResources = ({
         data?.available === true;
 
     return (
-        <section
-            className="card token-research-resources"
-            aria-labelledby="token-research-resources-title"
-        >
-            {/* Display the research resources heading */}
-            <div className="market-header">
-                <div className="market-heading">
-                    <BookOpen
-                        size={20}
-                        aria-hidden="true"
-                    />
-
-                    <h2 id="token-research-resources-title">
-                        Research Resources
-                    </h2>
-                </div>
-
-                {/* Display the number of available resources */}
-                {metadataAvailable && resources.length > 0 && (
+        <CollapsibleSection
+            title="Research Resources"
+            icon={BookOpen}
+            className="token-research-resources"
+            defaultExpanded={false}
+            actions={
+                metadataAvailable && resources.length > 0 && (
+                    // Display the number of available resources
                     <span className="token-resource-count">
                         {resources.length}{' '}
                         {resources.length === 1
                             ? 'resource'
                             : 'resources'}
                     </span>
-                )}
-            </div>
-
+                )
+            }
+        >
             {/* Display guidance when no token is selected */}
             {!hasToken && (
                 <p
@@ -558,8 +550,8 @@ const TokenResearchResources = ({
             {hasToken && !loading && error && (
                 <p className="market-error">
                     Research resources could not be retrieved.
-                    Use the refresh control in Token Overview
-                    to try again.
+                    Expand Token Overview and use its refresh
+                    control to try again.
                 </p>
             )}
 
@@ -657,7 +649,7 @@ const TokenResearchResources = ({
                     </div>
                 </>
             )}
-        </section>
+        </CollapsibleSection>
     );
 };
 

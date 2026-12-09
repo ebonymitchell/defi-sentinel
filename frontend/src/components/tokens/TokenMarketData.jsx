@@ -4,6 +4,9 @@ import { Activity, RefreshCw } from 'lucide-react';
 // Import the market data hook
 import { useTokenMarketData } from '../../hooks/useTokenMarketData';
 
+// Import reusable interface components
+import CollapsibleSection from '../ui/CollapsibleSection';
+
 // Import component styling
 import '../../styles/tokens.css';
 
@@ -110,6 +113,7 @@ const MarketMetric = ({
 
 // Display market intelligence for a research project
 const TokenMarketData = ({ network, tokenAddress }) => {
+    // Retrieve market data independently of section visibility
     const {
         data,
         loading,
@@ -118,28 +122,19 @@ const TokenMarketData = ({ network, tokenAddress }) => {
         refresh
     } = useTokenMarketData(network, tokenAddress);
 
+    // Extract token, market, and protocol information
     const token = data?.token;
     const marketData = data?.marketData;
     const protocol = data?.protocol;
 
     return (
-        <section
-            className="card market-intelligence"
-            aria-labelledby="market-intelligence-title"
-        >
-            <div className="market-header">
-                <div className="market-heading">
-                    <Activity
-                        size={20}
-                        aria-hidden="true"
-                    />
-
-                    <h2 id="market-intelligence-title">
-                        Market Intelligence
-                    </h2>
-                </div>
-
-                {hasToken && (
+        <CollapsibleSection
+            title="Market Intelligence"
+            icon={Activity}
+            className="market-intelligence"
+            defaultExpanded={false}
+            actions={
+                hasToken && (
                     <button
                         type="button"
                         className="btn-secondary"
@@ -153,9 +148,10 @@ const TokenMarketData = ({ network, tokenAddress }) => {
 
                         {loading ? 'Loading...' : 'Refresh'}
                     </button>
-                )}
-            </div>
-
+                )
+            }
+        >
+            {/* Display guidance when no token is associated */}
             {!hasToken && (
                 <p
                     className="market-message"
@@ -166,6 +162,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                 </p>
             )}
 
+            {/* Display market data loading feedback */}
             {loading && (
                 <p
                     className="market-message"
@@ -176,6 +173,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                 </p>
             )}
 
+            {/* Display market data retrieval errors */}
             {error && (
                 <p
                     className="market-error"
@@ -185,8 +183,10 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                 </p>
             )}
 
+            {/* Display available token market intelligence */}
             {data && marketData && (
                 <>
+                    {/* Display the token identity and network */}
                     <div className="market-token">
                         <h3>
                             {token?.name || 'Token'}
@@ -201,6 +201,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                         </p>
                     </div>
 
+                    {/* Display formatted token and protocol metrics */}
                     <div className="market-metrics">
                         <MarketMetric
                             label="Token Price"
@@ -262,6 +263,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                         />
                     </div>
 
+                    {/* Display protocol, pool, and data source information */}
                     <div className="market-metadata">
                         <div className="market-metadata-row">
                             <span>Protocol</span>
@@ -281,6 +283,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                             </strong>
                         </div>
 
+                        {/* Provide access to the market data provider */}
                         <div className="market-metadata-row">
                             <span>Market Data Source</span>
 
@@ -294,6 +297,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                             </a>
                         </div>
 
+                        {/* Provide access to the associated protocol data */}
                         <div className="market-metadata-row">
                             <span>TVL Data Source</span>
 
@@ -310,6 +314,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                             )}
                         </div>
 
+                        {/* Display the market data retrieval timestamp */}
                         <div className="market-metadata-row">
                             <span>Last Retrieved</span>
 
@@ -319,6 +324,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                         </div>
                     </div>
 
+                    {/* Explain market metric definitions and limitations */}
                     <p className="market-disclaimer">
                         FDV represents fully diluted valuation.
                         Protocol TVL represents total value locked
@@ -330,7 +336,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                     </p>
                 </>
             )}
-        </section>
+        </CollapsibleSection>
     );
 };
 

@@ -148,7 +148,146 @@
     flex-direction: column;
     gap: var(--space-3);
     min-width: 0;
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-3);
+}
+
+/* Configure compact collapsible research panels */
+
+.card.collapsible-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+}
+
+/* Configure the full-width collapsible section header */
+
+.collapsible-section-header {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Remove default heading spacing */
+
+.collapsible-section .collapsible-section-heading {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: var(--font-size-base);
+    line-height: 1.5;
+}
+
+/* Override global button styling for section toggles */
+
+.collapsible-section button.collapsible-section-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    margin: 0;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    box-shadow: none;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+/* Provide subtle header interaction feedback */
+
+.collapsible-section button.collapsible-section-toggle:hover:not(:disabled) {
+    background: var(--color-active);
+    color: var(--color-text);
+    box-shadow: none;
+    transform: none;
+}
+
+.collapsible-section button.collapsible-section-toggle:active {
+    transform: none;
+}
+
+/* Provide accessible keyboard navigation feedback */
+
+.collapsible-section button.collapsible-section-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -3px;
+}
+
+/* Align the section icon and title */
+
+.collapsible-section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+/* Preserve the application accent color for section icons */
+
+.collapsible-section-title > svg {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--color-accent);
+}
+
+/* Prevent long section titles from overflowing */
+
+.collapsible-section-title > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Align the expansion indicator to the right */
+
+.collapsible-section-chevron {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    color: var(--color-text-muted);
+}
+
+/* Configure expanded section content */
+
+.collapsible-section-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+/* Hide collapsed content without unmounting its components */
+
+.collapsible-section-content[hidden] {
+    display: none;
+}
+
+/* Align refresh controls and resource counts */
+
+.collapsible-section-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    min-width: 0;
 }
 
 /* Configure shared token panel headers */
@@ -299,7 +438,10 @@
     display: none;
 }
 
-.token-overview-name {
+/* Configure the token identity text container */
+
+.token-overview-identity > div,
+div.token-overview-name {
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
@@ -307,9 +449,13 @@
     overflow-wrap: anywhere;
 }
 
-.token-overview-name h3,
-.token-overview-name p {
+/* Preserve inline token names and symbols */
+
+h3.token-overview-name,
+.token-overview-identity h3,
+.token-overview-identity p {
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 /* Configure descriptive token metadata sections */
@@ -348,7 +494,8 @@
     padding: 0;
 }
 
-.token-category {
+.token-category,
+.token-category-badge {
     max-width: 100%;
     padding: 5px 10px;
     border: 1px solid var(--color-border);
@@ -534,6 +681,21 @@
         flex: 1;
     }
 
+    /* Preserve compact, touch-friendly section headers */
+
+    .collapsible-section button.collapsible-section-toggle {
+        min-height: 48px;
+        padding: 12px;
+    }
+
+    .collapsible-section-content {
+        padding: 12px;
+    }
+
+    .collapsible-section-actions > button {
+        width: 100%;
+    }
+
     .market-header > button {
         width: 100%;
     }
@@ -598,7 +760,8 @@
 /* Respect reduced motion accessibility preferences */
 
 @media (prefers-reduced-motion: reduce) {
-    .token-resource-link {
+    .token-resource-link,
+    .collapsible-section button.collapsible-section-toggle {
         transition: none;
     }
 }
