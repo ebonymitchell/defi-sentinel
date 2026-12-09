@@ -2,9 +2,9 @@
 
 ## Development Strategy
 
-Development will follow an incremental approach, prioritizing core application requirements before introducing additional functionality.
+Development follows an incremental approach, prioritizing core application requirements before introducing additional functionality.
 
-Each development milestone will include implementation, testing, documentation where appropriate, and version control.
+Each development milestone includes implementation, testing, documentation where appropriate, and version control.
 
 ## Phase 1 — Project Initialization
 
@@ -141,66 +141,124 @@ Complete only after core application requirements are satisfied.
 
 ## Phase 7 — Stretch Goals
 
-Complete only if development time permits.
-
 Stretch goals are optional and are not required for core capstone completion.
 
 Required documentation, presentation preparation, demonstration rehearsal, and submission readiness take precedence over stretch goal implementation.
 
 ### SG-01 — Token Information and Research Resources
 
+Status: Implemented. Final documentation and production verification pending.
+
 #### API Research and Planning
 
 - [x] Review CoinGecko coin metadata API documentation
 - [x] Verify CoinGecko Demo API endpoint availability
 - [x] Verify available research resource and community link fields
-- [ ] Document token metadata integration design
+- [x] Document token metadata integration design
 
 #### Backend Integration
 
-- [ ] Implement token metadata retrieval using CoinGecko coin identifiers
-- [ ] Implement research resource and community link normalization
-- [ ] Implement external URL validation and duplicate removal
-- [ ] Implement caching and external API request management
-- [ ] Implement metadata failure isolation
-- [ ] Verify authenticated backend metadata retrieval
+- [x] Implement token metadata retrieval using CoinGecko coin identifiers
+- [x] Implement research resource and community link normalization
+- [x] Implement external URL validation and duplicate removal
+- [x] Implement caching and external API request management
+- [x] Implement metadata failure isolation
+- [x] Verify authenticated backend metadata retrieval
+- [x] Handle missing CoinGecko identifiers
+- [x] Handle unavailable descriptive token metadata
+- [x] Validate token network and contract address parameters
+- [x] Improve backend inline code documentation
 
 #### Frontend Integration
 
-- [ ] Implement token information and research resources component
-- [ ] Display available official project website links
-- [ ] Display available whitepaper links
-- [ ] Display available protocol documentation links
-- [ ] Display available blockchain explorer links
-- [ ] Display available source code repository links
-- [ ] Display available X / Twitter links
-- [ ] Display available Discord links
-- [ ] Display available Telegram links
-- [ ] Display available Reddit links
-- [ ] Display available community forum links
-- [ ] Implement secure external link behavior
-- [ ] Implement metadata source attribution
-- [ ] Implement loading, error, and unavailable states
-- [ ] Integrate token information into the project details page
-- [ ] Verify responsive layouts and light and dark mode support
+- [x] Implement shared token metadata retrieval hook
+- [x] Implement independent Token Overview component
+- [x] Implement independent Research Resources component
+- [x] Display token logos, names, and symbols
+- [x] Display CoinGecko coin identifiers
+- [x] Display descriptive token information
+- [x] Display token categories
+- [x] Implement expandable token category lists
+- [x] Display available project website links
+- [x] Implement conditional whitepaper link display
+- [x] Display available protocol documentation links
+- [x] Display available blog and announcement links
+- [x] Display available blockchain explorer links
+- [x] Display available source code repository links
+- [x] Display available governance links
+- [x] Display available X / Twitter links
+- [x] Display available Discord links
+- [x] Display available Telegram links
+- [x] Display available Reddit links
+- [x] Display available community forum links
+- [x] Support additional community platforms
+- [x] Prioritize blockchain explorers by selected network
+- [x] Normalize resource display labels
+- [x] Implement expandable resource categories
+- [x] Display available research resource counts
+- [x] Implement secure external link behavior
+- [x] Implement metadata source attribution
+- [x] Implement loading, error, and unavailable states
+- [x] Implement manual metadata refresh
+- [x] Integrate token information into the project details page
+- [x] Verify responsive layouts and light and dark mode support
+
+#### Research Workspace Interface Refinement
+
+- [x] Implement reusable collapsible section component
+- [x] Implement accessible expansion controls
+- [x] Preserve mounted content during section collapse
+- [x] Integrate collapsible Token Overview panel
+- [x] Integrate collapsible Market Intelligence panel
+- [x] Integrate collapsible Research Resources panel
+- [x] Align token identity information with refresh controls
+- [x] Preserve token logo identity card styling
+- [x] Display resource counts within section headers
+- [x] Reduce unnecessary vertical spacing
+- [x] Implement responsive toolbar layouts
+- [x] Verify section expansion and collapse behavior
+- [x] Verify refresh control functionality
+- [x] Verify light and dark mode presentation
+- [x] Verify mobile layouts
+- [x] Complete final visual regression checks
 
 #### Testing and Deployment
 
-- [ ] Verify research resource and community link retrieval
-- [ ] Verify external URL validation and security
-- [ ] Verify missing metadata and unsupported token handling
-- [ ] Verify metadata failure isolation
-- [ ] Verify existing authentication and authorization functionality
-- [ ] Verify existing project and task management functionality
-- [ ] Verify existing market intelligence functionality
-- [ ] Run frontend lint and build checks
+- [x] Verify research resource and community link retrieval
+- [x] Verify missing metadata and unsupported token handling
+- [x] Verify authenticated metadata endpoint behavior
+- [x] Verify invalid token address handling
+- [x] Verify nonexistent token handling
+- [x] Verify existing market intelligence functionality
+- [ ] Complete final external URL validation and security verification
+- [ ] Complete final metadata failure isolation verification
+- [ ] Complete final authentication and authorization regression testing
+- [ ] Complete final project and task management regression testing
+- [ ] Verify whitepaper retrieval when provider data is available
+- [ ] Run final frontend lint and build checks
 - [ ] Document token information and research resources integration
 - [ ] Deploy token information and research resources functionality
 - [ ] Verify production functionality
 
-#### Optional Manual Research Resource Management
+#### Resource Availability and Limitations
 
-Complete only after automatic resource retrieval and display have been implemented and verified.
+Research resource availability depends on the metadata supplied by CoinGecko.
+
+Resource categories are displayed only when valid links are available. Whitepapers, documentation, governance resources, and community links may not be supplied for every token.
+
+Whitepaper display is implemented, but successful retrieval remains dependent on provider metadata.
+
+External resource URLs are validated for supported protocols and structure. URL validation does not independently establish the authenticity or safety of a destination.
+
+Users should independently verify websites and contract addresses before connecting a wallet or signing a transaction.
+
+Automatic token metadata retrieval retains the existing three-schema database architecture.
+
+### SG-02 — Manual Research Resource Management
+
+Status: Deferred to future development.
+
+Manual research resource management was evaluated as an optional enhancement but was not included in the capstone implementation.
 
 - [ ] Evaluate optional Project schema resource fields
 - [ ] Implement backend manual resource URL validation
@@ -213,9 +271,11 @@ Complete only after automatic resource retrieval and display have been implement
 - [ ] Update application documentation
 - [ ] Verify production functionality
 
-### SG-02 — Web3 Wallet Authentication
+### SG-03 — Web3 Wallet Authentication
 
-Complete only if sufficient development and security testing time remains.
+Status: Deferred to future development.
+
+Wallet authentication requires additional implementation and security testing and was not included in the capstone implementation.
 
 - [ ] Research Sign-In with Ethereum
 - [ ] Implement wallet connection
@@ -229,26 +289,32 @@ Complete only if sufficient development and security testing time remains.
 2. Optional manual research resource management
 3. Web3 wallet authentication
 
-Automatic token information retrieval should retain the existing three-schema database architecture.
+Automatic token information and research resource discovery were selected for implementation because they directly support the application's research workflow.
 
-Manual resource management may introduce optional fields within the existing Project schema if persistence is implemented.
+Manual resource management may introduce optional fields within the existing Project schema if persistence is implemented in a future release.
 
 Stretch goal implementation must not compromise existing application functionality, security, deployment stability, or submission readiness.
 
 Unsupported resource types may be deferred when the external provider does not supply the necessary metadata.
 
-Incomplete stretch goals may be retained as future development opportunities.
+Incomplete stretch goals are retained as future development opportunities.
 
-## Phase 8 — Documentation and Presentation
+## Phase 8 — Final Documentation and Release
 
-- [x] Finalize project README
+- [x] Finalize initial project README
 - [x] Document local setup instructions
-- [x] Finalize API documentation
-- [x] Finalize technical decisions
+- [x] Finalize core API documentation
+- [x] Finalize core technical decisions
 - [x] Verify wireframes and diagrams are included
 - [x] Finalize development references
 - [x] Include production deployment URLs
 - [x] Verify minimum 30 meaningful commits
+- [ ] Update README with token metadata and research resources
+- [ ] Update API documentation with token metadata endpoint
+- [ ] Finalize token metadata integration documentation
+- [ ] Document final integration testing results
+- [ ] Verify final production deployment
+- [ ] Verify final submission requirements
 
 ### Final Documentation Verification
 
@@ -308,3 +374,5 @@ Required documentation, presentation preparation, and demonstration rehearsal mu
 Sufficient time must be reserved for final verification and project submission.
 
 The roadmap may be adjusted based on development progress, technical constraints, and available time.
+
+The capstone implementation scope is now frozen. Remaining development activities are limited to documentation, final verification, deployment, and submission readiness.
