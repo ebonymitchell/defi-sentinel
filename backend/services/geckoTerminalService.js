@@ -1,6 +1,8 @@
-const BASE_URL = 'https://api.coingecko.com/api/v3/onchain';
-const CACHE_TTL = 60 * 1000;
+const BASE_URL = 'https://api.coingecko.com/api/v3';
+const MARKET_CACHE_TTL = 60 * 1000;
+const METADATA_CACHE_TTL = 24 * 60 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 100;
+const MAX_PENDING_REQUESTS = 5;
 const REQUEST_TIMEOUT = 10000;
 const REQUEST_INTERVAL = 6500;
 
@@ -37,7 +39,7 @@ const getCachedResponse = (key) => {
 };
 
 // Store responses while maintaining a bounded cache
-const setCachedResponse = (key, data) => {
+const setCachedResponse = (key, data, cacheTtl) => {
     for (const [cacheKey, entry] of cache) {
         if (Date.now() >= entry.expiresAt) {
             cache.delete(cacheKey);
@@ -51,7 +53,7 @@ const setCachedResponse = (key, data) => {
 
     cache.set(key, {
         data,
-        expiresAt: Date.now() + CACHE_TTL
+        expiresAt: Date.now() + cacheTtl
     });
 };
 
@@ -77,13 +79,13 @@ const scheduleRequest = (callback) => {
     return request;
 };
 
-// Execute an authenticated CoinGecko on-chain API request
-const fetchGeckoTerminal = async (url) => {
+// Execute an authenticated CoinGecko API request
+const fetchCoinGecko = async (url, validateResponse, dataType) => {
     const apiKey = process.env.COINGECKO_DEMO_API_KEY?.trim();
 
     if (!apiKey) {
         throw createServiceError(
-            'Market data API credentials are not configured.',
+            `${dataType} API credentials are not configured.`,
             503
         );
     }
@@ -94,42 +96,43 @@ const fetchGeckoTerminal = async (url) => {
                 Accept: 'application/json',
                 'x-cg-demo-api-key': apiKey
             },
-            signal: AbortSignal.timeout(REQUEST_TIMEOUT)
+            signal: AbortSignal.timeout(REQUEST_TIMEOUT),
+            redirect: 'error'
         });
 
         if (response.status === 401 || response.status === 403) {
             throw createServiceError(
-                'Market data provider authentication failed.',
+                `${dataType} provider authentication failed.`,
                 502
             );
         }
 
         if (response.status === 429) {
             throw createServiceError(
-                'Market data request limit reached. Please try again shortly.',
+                `${dataType} request limit reached. Please try again shortly.`,
                 429
             );
         }
 
         if (response.status === 404) {
             throw createServiceError(
-                'Token market data was not found.',
+                `${dataType} was not found.`,
                 404
             );
         }
 
         if (!response.ok) {
             throw createServiceError(
-                'Market data provider is currently unavailable.',
+                `${dataType} provider is currently unavailable.`,
                 502
             );
         }
 
         const result = await response.json();
 
-        if (!result || typeof result !== 'object' || !('data' in result)) {
+        if (!validateResponse(result)) {
             throw createServiceError(
-                'Invalid response from market data provider.',
+                `Invalid response from ${dataType.toLowerCase()} provider.`,
                 502
             );
         }
@@ -145,20 +148,26 @@ const fetchGeckoTerminal = async (url) => {
             error.name === 'AbortError'
         ) {
             throw createServiceError(
-                'Market data request timed out.',
+                `${dataType} request timed out.`,
                 504
             );
         }
 
         throw createServiceError(
-            'Unable to retrieve market data.',
+            `Unable to retrieve ${dataType.toLowerCase()}.`,
             502
         );
     }
 };
 
 // Retrieve external data with caching and request deduplication
-const requestGeckoTerminal = async (endpoint, params = {}) => {
+const requestCoinGecko = async (
+    endpoint,
+    params,
+    cacheTtl,
+    validateResponse,
+    dataType
+) => {
     const url = new URL(`${BASE_URL}${endpoint}`);
 
     Object.entries(params).forEach(([key, value]) => {
@@ -177,17 +186,21 @@ const requestGeckoTerminal = async (endpoint, params = {}) => {
     }
 
     // Prevent excessive pending external requests
-    if (pendingRequests.size >= 5) {
+    if (pendingRequests.size >= MAX_PENDING_REQUESTS) {
         throw createServiceError(
-            'Market data service is busy. Please try again shortly.',
+            `${dataType} service is busy. Please try again shortly.`,
             503
         );
     }
 
     const request = scheduleRequest(async () => {
-        const result = await fetchGeckoTerminal(url);
+        const result = await fetchCoinGecko(
+            url,
+            validateResponse,
+            dataType
+        );
 
-        setCachedResponse(cacheKey, result);
+        setCachedResponse(cacheKey, result, cacheTtl);
 
         return result;
     }).finally(() => {
@@ -197,6 +210,26 @@ const requestGeckoTerminal = async (endpoint, params = {}) => {
     pendingRequests.set(cacheKey, request);
 
     return request;
+};
+
+// Validate the structure of on-chain API responses
+const validateOnchainResponse = (result) => {
+    return Boolean(
+        result &&
+        typeof result === 'object' &&
+        'data' in result
+    );
+};
+
+// Retrieve on-chain data using the shared request manager
+const requestGeckoTerminal = async (endpoint, params = {}) => {
+    return requestCoinGecko(
+        `/onchain${endpoint}`,
+        params,
+        MARKET_CACHE_TTL,
+        validateOnchainResponse,
+        'Market data'
+    );
 };
 
 // Search liquidity pools and include associated token resources
@@ -230,8 +263,39 @@ const getTokenPools = async (network, tokenAddress) => {
     );
 };
 
+// Retrieve descriptive metadata using a CoinGecko identifier
+const getCoinMetadata = async (coinId) => {
+    if (
+        typeof coinId !== 'string' ||
+        !/^[a-zA-Z0-9_-]{1,200}$/.test(coinId)
+    ) {
+        throw createServiceError(
+            'Invalid CoinGecko identifier.',
+            400
+        );
+    }
+
+    return requestCoinGecko(
+        `/coins/${encodeURIComponent(coinId)}`,
+        {
+            localization: 'false',
+            tickers: 'false',
+            market_data: 'false',
+            sparkline: 'false'
+        },
+        METADATA_CACHE_TTL,
+        (result) => Boolean(
+            result &&
+            typeof result === 'object' &&
+            result.id === coinId
+        ),
+        'Token metadata'
+    );
+};
+
 module.exports = {
     searchPools,
     getToken,
-    getTokenPools
+    getTokenPools,
+    getCoinMetadata
 };

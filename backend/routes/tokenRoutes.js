@@ -2,7 +2,8 @@ const express = require('express');
 
 const {
     searchTokens,
-    getTokenMarketData
+    getTokenMarketData,
+    getTokenInformation
 } = require('../controllers/tokenController');
 
 const { protect } = require('../middleware/authMiddleware');
@@ -14,6 +15,9 @@ router.use(protect);
 
 // Search for tokens
 router.get('/search', searchTokens);
+
+// Retrieve token information and research resources
+router.get('/:network/:tokenAddress/metadata', getTokenInformation);
 
 // Retrieve market data for a specific token
 router.get('/:network/:tokenAddress', getTokenMarketData);

@@ -8,6 +8,10 @@ const {
     getProtocolTvl
 } = require('../services/defiLlamaService');
 
+const {
+    getTokenMetadata
+} = require('../services/tokenMetadataService');
+
 // Create standardized controller errors
 const createError = (message, statusCode) => {
     const error = new Error(message);
@@ -38,6 +42,61 @@ const normalizeAddress = (address) => {
         : address;
 };
 
+// Identify EVM networks supported by the address validation rules
+const evmNetworks = new Set([
+    'eth',
+    'base',
+    'bsc',
+    'polygon_pos',
+    'arbitrum',
+    'optimism',
+    'avax',
+    'ftm',
+    'cronos',
+    'gnosis',
+    'linea',
+    'scroll',
+    'zksync',
+    'blast',
+    'mantle'
+]);
+
+// Validate identifiers shared by market data and metadata endpoints
+const validateTokenIdentifiers = (network, tokenAddress) => {
+    // Restrict network identifiers to supported characters and lengths
+    if (
+        typeof network !== 'string' ||
+        !/^[a-zA-Z0-9_-]{1,50}$/.test(network)
+    ) {
+        throw createError(
+            'Invalid network identifier.',
+            400
+        );
+    }
+
+    // Validate token address formats before making external requests
+    if (
+        typeof tokenAddress !== 'string' ||
+        !/^[a-zA-Z0-9_-]{1,128}$/.test(tokenAddress)
+    ) {
+        throw createError(
+            'Invalid token address.',
+            400
+        );
+    }
+
+    // Require a 20-byte hexadecimal address on known EVM networks
+    if (
+        evmNetworks.has(network.toLowerCase()) &&
+        !/^0x[0-9a-fA-F]{40}$/.test(tokenAddress)
+    ) {
+        throw createError(
+            'Invalid EVM token address.',
+            400
+        );
+    }
+};
+
 // Extract the network identifier from an on-chain token resource
 const getNetwork = (resourceId) => {
     if (typeof resourceId !== 'string') {
@@ -53,6 +112,7 @@ const getNetwork = (resourceId) => {
 
 // Calculate the market capitalization to TVL ratio
 const calculateMarketCapToTvl = (marketCap, tvl) => {
+    // Prevent calculations using unavailable or invalid financial values
     if (
         marketCap === null ||
         tvl === null ||
@@ -72,6 +132,7 @@ const searchTokens = async (req, res, next) => {
     try {
         const { query } = req.query;
 
+        // Validate the search query before requesting external data
         if (
             typeof query !== 'string' ||
             query.trim().length < 2 ||
@@ -83,9 +144,11 @@ const searchTokens = async (req, res, next) => {
             );
         }
 
+        // Normalize the search term for case-insensitive comparisons
         const searchTerm = query.trim().toLowerCase();
         const result = await searchPools(query.trim());
 
+        // Verify the external provider returned a valid pool collection
         if (!Array.isArray(result.data)) {
             throw createError(
                 'Invalid token search response.',
@@ -97,12 +160,14 @@ const searchTokens = async (req, res, next) => {
             ? result.included
             : [];
 
+        // Index included token resources by their unique identifiers
         const tokenResources = new Map(
             included
                 .filter((resource) => resource.type === 'token')
                 .map((resource) => [resource.id, resource])
         );
 
+        // Store unique tokens across matching liquidity pools
         const tokens = new Map();
 
         // Extract base and quote tokens from returned pools
@@ -121,12 +186,14 @@ const searchTokens = async (req, res, next) => {
                     continue;
                 }
 
+                // Extract token identity and network information
                 const attributes = resource.attributes || {};
                 const network = getNetwork(resource.id);
                 const address = attributes.address;
                 const name = attributes.name || '';
                 const symbol = attributes.symbol || '';
 
+                // Exclude tokens without usable network or address information
                 if (
                     !network ||
                     typeof address !== 'string' ||
@@ -145,6 +212,7 @@ const searchTokens = async (req, res, next) => {
                     continue;
                 }
 
+                // Identify unique tokens by network and normalized address
                 const key = `${network}:${normalizeAddress(address)}`;
 
                 if (!tokens.has(key)) {
@@ -176,6 +244,7 @@ const searchTokens = async (req, res, next) => {
             return 3;
         };
 
+        // Sort matching tokens and limit the number of returned results
         const results = [...tokens.values()]
             .sort(
                 (first, second) =>
@@ -184,10 +253,12 @@ const searchTokens = async (req, res, next) => {
             )
             .slice(0, 20);
 
+        // Return normalized token search results
         res.status(200).json({
             tokens: results
         });
     } catch (error) {
+        // Forward errors to centralized error-handling middleware
         next(error);
     }
 };
@@ -198,20 +269,9 @@ const getTokenMarketData = async (req, res, next) => {
         const { network, tokenAddress } = req.params;
 
         // Validate network and token identifier formats
-        if (!/^[a-zA-Z0-9_-]{1,50}$/.test(network)) {
-            throw createError(
-                'Invalid network identifier.',
-                400
-            );
-        }
+        validateTokenIdentifiers(network, tokenAddress);
 
-        if (!/^[a-zA-Z0-9_-]{1,128}$/.test(tokenAddress)) {
-            throw createError(
-                'Invalid token address.',
-                400
-            );
-        }
-
+        // Normalize EVM addresses while preserving case-sensitive addresses
         const address = normalizeAddress(tokenAddress);
 
         // Retrieve token information and associated pools
@@ -220,6 +280,7 @@ const getTokenMarketData = async (req, res, next) => {
             getTokenPools(network, address)
         ]);
 
+        // Extract token attributes from the provider response
         const token = tokenResult.data?.attributes;
 
         if (!token) {
@@ -229,6 +290,7 @@ const getTokenMarketData = async (req, res, next) => {
             );
         }
 
+        // Verify the provider returned a valid liquidity pool collection
         if (!Array.isArray(poolResult.data)) {
             throw createError(
                 'Invalid liquidity pool response.',
@@ -239,6 +301,7 @@ const getTokenMarketData = async (req, res, next) => {
         // Identify the token resource associated with the pools
         const tokenId = tokenResult.data.id;
 
+        // Exclude pools that do not contain the selected token
         const matchingPools = poolResult.data.filter((pool) => {
             const relationships = pool.relationships || {};
 
@@ -258,6 +321,7 @@ const getTokenMarketData = async (req, res, next) => {
         const primaryPool = sortedPools[0] || null;
         const pool = primaryPool?.attributes || {};
 
+        // Determine whether the selected token is the base token
         const isBaseToken =
             primaryPool?.relationships?.base_token?.data?.id ===
             tokenId;
@@ -282,6 +346,7 @@ const getTokenMarketData = async (req, res, next) => {
         const coinId = token.coingecko_coin_id || null;
         const protocol = await getProtocolTvl(coinId);
 
+        // Preserve unavailable protocol TVL as a null value
         const protocolTvlUsd = protocol?.tvlUsd ?? null;
 
         // Calculate the valuation ratio when both metrics are available
@@ -290,6 +355,7 @@ const getTokenMarketData = async (req, res, next) => {
             protocolTvlUsd
         );
 
+        // Return normalized token information and financial metrics
         res.status(200).json({
             token: {
                 name: token.name || '',
@@ -322,11 +388,39 @@ const getTokenMarketData = async (req, res, next) => {
             retrievedAt: new Date().toISOString()
         });
     } catch (error) {
+        // Forward errors to centralized error-handling middleware
         next(error);
     }
 };
 
+// Retrieve token information and research resources
+const getTokenInformation = async (req, res, next) => {
+    try {
+        const { network, tokenAddress } = req.params;
+
+        // Validate identifiers before requesting external metadata
+        validateTokenIdentifiers(network, tokenAddress);
+
+        // Normalize the address for consistent token lookup and caching
+        const address = normalizeAddress(tokenAddress);
+
+        // Retrieve metadata independently of liquidity pool and TVL retrieval
+        const result = await getTokenMetadata(
+            network,
+            address
+        );
+
+        // Return normalized metadata or an explicit unavailable response
+        res.status(200).json(result);
+    } catch (error) {
+        // Forward metadata errors without affecting market data endpoints
+        next(error);
+    }
+};
+
+// Export controller functions for protected token routes
 module.exports = {
     searchTokens,
-    getTokenMarketData
+    getTokenMarketData,
+    getTokenInformation
 };
