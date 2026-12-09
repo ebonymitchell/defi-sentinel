@@ -127,14 +127,36 @@ const TokenMarketData = ({ network, tokenAddress }) => {
     const marketData = data?.marketData;
     const protocol = data?.protocol;
 
+    // Determine whether market intelligence is available
+    const marketDataAvailable = Boolean(data && marketData);
+
     return (
         <CollapsibleSection
             title="Market Intelligence"
             icon={Activity}
             className="market-intelligence"
             defaultExpanded={false}
+            identity={
+                marketDataAvailable && (
+                    // Display the token identity alongside refresh controls
+                    <div className="market-token">
+                        <h3>
+                            {token?.name || 'Token'}
+
+                            {token?.symbol
+                                ? ` (${token.symbol})`
+                                : ''}
+                        </h3>
+
+                        <p className="text-muted text-small">
+                            Network: {token?.network || network}
+                        </p>
+                    </div>
+                )
+            }
             actions={
                 hasToken && (
+                    // Provide independent market data refresh controls
                     <button
                         type="button"
                         className="btn-secondary"
@@ -184,23 +206,8 @@ const TokenMarketData = ({ network, tokenAddress }) => {
             )}
 
             {/* Display available token market intelligence */}
-            {data && marketData && (
+            {marketDataAvailable && (
                 <>
-                    {/* Display the token identity and network */}
-                    <div className="market-token">
-                        <h3>
-                            {token?.name || 'Token'}
-
-                            {token?.symbol
-                                ? ` (${token.symbol})`
-                                : ''}
-                        </h3>
-
-                        <p className="text-muted text-small">
-                            Network: {token?.network || network}
-                        </p>
-                    </div>
-
                     {/* Display formatted token and protocol metrics */}
                     <div className="market-metrics">
                         <MarketMetric

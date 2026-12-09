@@ -513,9 +513,9 @@ const TokenResearchResources = ({
             icon={BookOpen}
             className="token-research-resources"
             defaultExpanded={false}
-            actions={
+            headerMetadata={
                 metadataAvailable && resources.length > 0 && (
-                    // Display the number of available resources
+                    // Display the resource count in the section header
                     <span className="token-resource-count">
                         {resources.length}{' '}
                         {resources.length === 1

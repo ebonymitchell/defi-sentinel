@@ -15,7 +15,9 @@ const CollapsibleSection = ({
     title,
     icon: Icon,
     children,
+    identity,
     actions,
+    headerMetadata,
     defaultExpanded = false,
     className = ''
 }) => {
@@ -37,7 +39,7 @@ const CollapsibleSection = ({
             className={`card collapsible-section ${className}`.trim()}
             aria-labelledby={headingId}
         >
-            {/* Display the section heading and available controls */}
+            {/* Display the section heading and expansion control */}
             <div className="collapsible-section-header">
                 <h2
                     id={headingId}
@@ -51,6 +53,7 @@ const CollapsibleSection = ({
                         aria-expanded={expanded}
                         aria-controls={contentId}
                     >
+                        {/* Display the section icon and title */}
                         <span className="collapsible-section-title">
                             {Icon && (
                                 <Icon
@@ -62,20 +65,30 @@ const CollapsibleSection = ({
                             <span>{title}</span>
                         </span>
 
-                        {/* Indicate the current expansion state */}
-                        {expanded ? (
-                            <ChevronUp
-                                size={20}
-                                className="collapsible-section-chevron"
-                                aria-hidden="true"
-                            />
-                        ) : (
-                            <ChevronDown
-                                size={20}
-                                className="collapsible-section-chevron"
-                                aria-hidden="true"
-                            />
-                        )}
+                        {/* Group optional metadata and expansion indicators */}
+                        <span className="collapsible-section-header-end">
+                            {/* Display optional section summary information */}
+                            {headerMetadata && (
+                                <span className="collapsible-section-header-metadata">
+                                    {headerMetadata}
+                                </span>
+                            )}
+
+                            {/* Indicate the current expansion state */}
+                            {expanded ? (
+                                <ChevronUp
+                                    size={20}
+                                    className="collapsible-section-chevron"
+                                    aria-hidden="true"
+                                />
+                            ) : (
+                                <ChevronDown
+                                    size={20}
+                                    className="collapsible-section-chevron"
+                                    aria-hidden="true"
+                                />
+                            )}
+                        </span>
                     </button>
                 </h2>
             </div>
@@ -86,10 +99,22 @@ const CollapsibleSection = ({
                 className="collapsible-section-content"
                 hidden={!expanded}
             >
-                {/* Display optional section-specific controls */}
-                {actions && (
-                    <div className="collapsible-section-actions">
-                        {actions}
+                {/* Align section identity and controls within one row */}
+                {(identity || actions) && (
+                    <div className="collapsible-section-toolbar">
+                        {/* Display optional token identity information */}
+                        {identity && (
+                            <div className="collapsible-section-identity">
+                                {identity}
+                            </div>
+                        )}
+
+                        {/* Display optional section-specific controls */}
+                        {actions && (
+                            <div className="collapsible-section-actions">
+                                {actions}
+                            </div>
+                        )}
                     </div>
                 )}
 

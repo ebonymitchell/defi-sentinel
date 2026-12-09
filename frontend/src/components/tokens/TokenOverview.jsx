@@ -48,6 +48,14 @@ const TokenOverview = ({
     const metadata = data?.metadata;
     const description = metadata?.description || '';
 
+    // Determine whether descriptive metadata is available
+    const metadataAvailable =
+        hasToken &&
+        !loading &&
+        !error &&
+        data?.available === true &&
+        Boolean(metadata);
+
     // Ensure token categories are available as an array
     const categories = Array.isArray(metadata?.categories)
         ? metadata.categories
@@ -73,8 +81,50 @@ const TokenOverview = ({
             icon={Info}
             className="token-overview"
             defaultExpanded={false}
+            identity={
+                metadataAvailable && (
+                    // Display the token identity alongside refresh controls
+                    <div className="token-overview-identity">
+                        {/* Display the token logo when available */}
+                        {metadata.imageUrl && (
+                            <img
+                                key={metadata.imageUrl}
+                                src={metadata.imageUrl}
+                                alt=""
+                                className="token-overview-image"
+                                loading="lazy"
+                                referrerPolicy="no-referrer"
+                                onError={(event) => {
+                                    event.currentTarget.hidden = true;
+                                }}
+                            />
+                        )}
+
+                        {/* Display the token name and provider identifier */}
+                        <div>
+                            <h3 className="token-overview-name">
+                                {metadata.name || 'Unknown Token'}
+
+                                {metadata.symbol && (
+                                    <span className="text-muted">
+                                        {' '}
+                                        ({metadata.symbol.toUpperCase()})
+                                    </span>
+                                )}
+                            </h3>
+
+                            {metadata.coinGeckoId && (
+                                <p className="text-muted text-small">
+                                    CoinGecko ID: {metadata.coinGeckoId}
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                )
+            }
             actions={
                 hasToken && (
+                    // Provide independent metadata refresh controls
                     <button
                         type="button"
                         className="btn-secondary"
@@ -131,137 +181,97 @@ const TokenOverview = ({
                 )}
 
             {/* Display available descriptive token metadata */}
-            {hasToken &&
-                !loading &&
-                !error &&
-                data?.available === true &&
-                metadata && (
-                    <>
-                        {/* Display the token identity */}
-                        <div className="token-overview-identity">
-                            {metadata.imageUrl && (
-                                <img
-                                    key={metadata.imageUrl}
-                                    src={metadata.imageUrl}
-                                    alt=""
-                                    className="token-overview-image"
-                                    loading="lazy"
-                                    referrerPolicy="no-referrer"
-                                    onError={(event) => {
-                                        event.currentTarget.hidden = true;
-                                    }}
-                                />
-                            )}
+            {metadataAvailable && (
+                <>
+                    {/* Display the token description */}
+                    <div className="token-overview-section">
+                        <h3>About</h3>
 
-                            <div>
-                                <h3 className="token-overview-name">
-                                    {metadata.name || 'Unknown Token'}
+                        <p className="token-overview-description">
+                            {description ||
+                                'No token description is available.'}
+                        </p>
+                    </div>
 
-                                    {metadata.symbol && (
-                                        <span className="text-muted">
-                                            {' '}
-                                            ({metadata.symbol.toUpperCase()})
-                                        </span>
-                                    )}
-                                </h3>
-
-                                {metadata.coinGeckoId && (
-                                    <p className="text-muted text-small">
-                                        CoinGecko ID: {metadata.coinGeckoId}
-                                    </p>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Display the token description */}
+                    {/* Display available token categories */}
+                    {categories.length > 0 && (
                         <div className="token-overview-section">
-                            <h3>About</h3>
+                            <div className="market-header">
+                                <h3>Categories</h3>
 
-                            <p className="token-overview-description">
-                                {description ||
-                                    'No token description is available.'}
-                            </p>
-                        </div>
-
-                        {/* Display available token categories */}
-                        {categories.length > 0 && (
-                            <div className="token-overview-section">
-                                <div className="market-header">
-                                    <h3>Categories</h3>
-
-                                    <span className="token-resource-count">
-                                        {categories.length}
-                                    </span>
-                                </div>
-
-                                {/* Display the currently visible categories */}
-                                <ul
-                                    id="token-category-list"
-                                    className="token-category-list"
-                                >
-                                    {visibleCategories.map((category) => (
-                                        <li
-                                            key={category}
-                                            className="token-category-badge"
-                                        >
-                                            {category}
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                {/* Allow users to expand or collapse categories */}
-                                {hasAdditionalCategories && (
-                                    <button
-                                        type="button"
-                                        className="btn-secondary"
-                                        onClick={toggleCategories}
-                                        aria-expanded={categoriesExpanded}
-                                        aria-controls="token-category-list"
-                                    >
-                                        {categoriesExpanded ? (
-                                            <>
-                                                <ChevronUp
-                                                    size={16}
-                                                    aria-hidden="true"
-                                                />
-
-                                                Show fewer categories
-                                            </>
-                                        ) : (
-                                            <>
-                                                <ChevronDown
-                                                    size={16}
-                                                    aria-hidden="true"
-                                                />
-
-                                                Show all {categories.length}
-                                                {' '}categories
-                                            </>
-                                        )}
-                                    </button>
-                                )}
+                                <span className="token-resource-count">
+                                    {categories.length}
+                                </span>
                             </div>
-                        )}
 
-                        {/* Display metadata source and retrieval information */}
-                        <footer className="token-overview-section">
-                            <p className="text-muted text-small">
-                                Source: {data.source || 'CoinGecko'}
-                            </p>
+                            {/* Display the currently visible categories */}
+                            <ul
+                                id="token-category-list"
+                                className="token-category-list"
+                            >
+                                {visibleCategories.map((category) => (
+                                    <li
+                                        key={category}
+                                        className="token-category-badge"
+                                    >
+                                        {category}
+                                    </li>
+                                ))}
+                            </ul>
 
-                            <p className="text-muted text-small">
-                                Retrieved: {formatTimestamp(data.retrievedAt)}
-                            </p>
+                            {/* Allow users to expand or collapse categories */}
+                            {hasAdditionalCategories && (
+                                <button
+                                    type="button"
+                                    className="btn-secondary"
+                                    onClick={toggleCategories}
+                                    aria-expanded={categoriesExpanded}
+                                    aria-controls="token-category-list"
+                                >
+                                    {categoriesExpanded ? (
+                                        <>
+                                            <ChevronUp
+                                                size={16}
+                                                aria-hidden="true"
+                                            />
 
-                            {/* Clarify the limitations of third-party metadata */}
-                            <p className="text-muted text-small">
-                                Token information is provided by third-party
-                                sources and should be independently verified
-                                before making research or investment decisions.
-                            </p>
-                        </footer>
-                    </>
-                )}
+                                            Show fewer categories
+                                        </>
+                                    ) : (
+                                        <>
+                                            <ChevronDown
+                                                size={16}
+                                                aria-hidden="true"
+                                            />
+
+                                            Show all {categories.length}
+                                            {' '}categories
+                                        </>
+                                    )}
+                                </button>
+                            )}
+                        </div>
+                    )}
+
+                    {/* Display metadata source and retrieval information */}
+                    <footer className="token-overview-section">
+                        <p className="text-muted text-small">
+                            Source: {data.source || 'CoinGecko'}
+                        </p>
+
+                        <p className="text-muted text-small">
+                            Retrieved: {formatTimestamp(data.retrievedAt)}
+                        </p>
+
+                        {/* Clarify the limitations of third-party metadata */}
+                        <p className="text-muted text-small">
+                            Token information is provided by third-party
+                            sources and should be independently verified
+                            before making research or investment decisions.
+                        </p>
+                    </footer>
+                </>
+            )}
         </CollapsibleSection>
     );
 };
