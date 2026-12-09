@@ -270,6 +270,7 @@ defi-sentinel/
 │   ├── api-design.md
 │   ├── architecture.md
 │   ├── backend-testing.md
+│   ├── coingecko-migration.md
 │   ├── database-design.md
 │   ├── defillama-integration.md
 │   ├── deployment.md
@@ -279,7 +280,8 @@ defi-sentinel/
 │   ├── geckoterminal-integration.md
 │   ├── integration-testing.md
 │   ├── project-scope.md
-│   └── requirements.md
+│   ├── requirements.md
+│   └── token-metadata-integration.md
 ├── .gitignore
 └── README.md
 ```
@@ -548,7 +550,11 @@ When DefiLlama data is unavailable, the application is designed to preserve avai
 
 Both integrations use in-memory response caches.
 
-Additional details are available in the [GeckoTerminal Integration](docs/geckoterminal-integration.md) and [Expanded Market Intelligence](docs/defillama-integration.md) documentation.
+Additional details are available in the following documentation:
+
+- [GeckoTerminal Integration](docs/geckoterminal-integration.md)
+- [CoinGecko Migration](docs/coingecko-migration.md)
+- [Expanded Market Intelligence](docs/defillama-integration.md)
 
 ## Technical Challenges and Solutions
 
@@ -724,8 +730,10 @@ These mockups represent the application design planning stage. The implemented i
 | [Frontend Testing](docs/frontend-testing.md) | Frontend verification |
 | [Deployment](docs/deployment.md) | Production configuration |
 | [GeckoTerminal Integration](docs/geckoterminal-integration.md) | Initial market data integration |
+| [CoinGecko Migration](docs/coingecko-migration.md) | Authenticated market data API migration |
 | [Integration Testing](docs/integration-testing.md) | External API verification |
 | [Expanded Market Intelligence](docs/defillama-integration.md) | Financial metrics and protocol TVL |
+| [Token Metadata Integration](docs/token-metadata-integration.md) | Token metadata research and resource integration planning |
 
 ## Version Control
 
@@ -766,6 +774,9 @@ DeFi Sentinel is a research organization and market intelligence application. It
 
 ## Future Enhancements
 
+- Automatic token metadata retrieval
+- Token information and research resource discovery
+- Project-specific research resource management
 - Sign-In with Ethereum wallet authentication
 - Historical financial data visualization
 - Token and protocol watchlists
@@ -806,5 +817,7 @@ Per Scholas
 ## Project Status
 
 Core application development, production deployment, and expanded market intelligence integration are complete.
+
+Research and integration planning for token information and research resources are complete. Implementation and application-level verification of this stretch goal remain pending.
 
 Developed as a full-stack MERN capstone project, DeFi Sentinel establishes a foundation for future digital asset research and financial intelligence functionality.
