@@ -139,9 +139,83 @@ Complete only after core application requirements are satisfied.
 - [x] Document expanded market intelligence
 - [x] Verify expanded production functionality
 
-## Phase 7 — Stretch Goal
+## Phase 7 — Stretch Goals
 
-Complete only if development time permits. Required documentation, presentation preparation, and submission take precedence over stretch goal implementation.
+Complete only if development time permits.
+
+Stretch goals are optional and are not required for core capstone completion.
+
+Required documentation, presentation preparation, demonstration rehearsal, and submission readiness take precedence over stretch goal implementation.
+
+### SG-01 — Token Information and Research Resources
+
+#### API Research and Planning
+
+- [ ] Review CoinGecko coin metadata API documentation
+- [ ] Verify CoinGecko Demo API endpoint availability
+- [ ] Verify available research resource and community link fields
+- [ ] Document token metadata integration design
+
+#### Backend Integration
+
+- [ ] Implement token metadata retrieval using CoinGecko coin identifiers
+- [ ] Implement research resource and community link normalization
+- [ ] Implement external URL validation and duplicate removal
+- [ ] Implement caching and external API request management
+- [ ] Implement metadata failure isolation
+- [ ] Verify authenticated backend metadata retrieval
+
+#### Frontend Integration
+
+- [ ] Implement token information and research resources component
+- [ ] Display available official project website links
+- [ ] Display available whitepaper links
+- [ ] Display available protocol documentation links
+- [ ] Display available blockchain explorer links
+- [ ] Display available source code repository links
+- [ ] Display available X / Twitter links
+- [ ] Display available Discord links
+- [ ] Display available Telegram links
+- [ ] Display available Reddit links
+- [ ] Display available community forum links
+- [ ] Implement secure external link behavior
+- [ ] Implement metadata source attribution
+- [ ] Implement loading, error, and unavailable states
+- [ ] Integrate token information into the project details page
+- [ ] Verify responsive layouts and light and dark mode support
+
+#### Testing and Deployment
+
+- [ ] Verify research resource and community link retrieval
+- [ ] Verify external URL validation and security
+- [ ] Verify missing metadata and unsupported token handling
+- [ ] Verify metadata failure isolation
+- [ ] Verify existing authentication and authorization functionality
+- [ ] Verify existing project and task management functionality
+- [ ] Verify existing market intelligence functionality
+- [ ] Run frontend lint and build checks
+- [ ] Document token information and research resources integration
+- [ ] Deploy token information and research resources functionality
+- [ ] Verify production functionality
+
+#### Optional Manual Research Resource Management
+
+Complete only after automatic resource retrieval and display have been implemented and verified.
+
+- [ ] Evaluate optional Project schema resource fields
+- [ ] Implement backend manual resource URL validation
+- [ ] Implement manual resource creation and updates
+- [ ] Implement manual resource removal
+- [ ] Implement manual resource overrides
+- [ ] Implement frontend manual resource management
+- [ ] Verify resource persistence and ownership-based authorization
+- [ ] Test manual resource management
+- [ ] Update application documentation
+- [ ] Verify production functionality
+
+### SG-02 — Web3 Wallet Authentication
+
+Complete only if sufficient development and security testing time remains.
 
 - [ ] Research Sign-In with Ethereum
 - [ ] Implement wallet connection
@@ -149,19 +223,65 @@ Complete only if development time permits. Required documentation, presentation 
 - [ ] Integrate wallet authentication
 - [ ] Test wallet authentication and security
 
+### Stretch Goal Priorities
+
+1. Automatic token information, research resources, and community link discovery
+2. Optional manual research resource management
+3. Web3 wallet authentication
+
+Automatic token information retrieval should retain the existing three-schema database architecture.
+
+Manual resource management may introduce optional fields within the existing Project schema if persistence is implemented.
+
+Stretch goal implementation must not compromise existing application functionality, security, deployment stability, or submission readiness.
+
+Unsupported resource types may be deferred when the external provider does not supply the necessary metadata.
+
+Incomplete stretch goals may be retained as future development opportunities.
+
 ## Phase 8 — Documentation and Presentation
 
 - [x] Finalize project README
 - [x] Document local setup instructions
 - [x] Finalize API documentation
-- [ ] Finalize technical decisions
-- [ ] Verify wireframes and diagrams are included
-- [ ] Finalize development references
+- [x] Finalize technical decisions
+- [x] Verify wireframes and diagrams are included
+- [x] Finalize development references
 - [x] Include production deployment URLs
 - [x] Verify minimum 30 meaningful commits
 - [ ] Prepare presentation
 - [ ] Rehearse live application demonstration
 - [ ] Submit capstone project
+
+### Final Documentation Verification
+
+Final documentation verification must ensure consistency between the implemented application, documented requirements, architecture, database design, REST API contracts, testing results, and production deployment.
+
+Supporting documentation includes:
+
+- [Project README](../README.md)
+- [Project Scope](project-scope.md)
+- [Application Requirements](requirements.md)
+- [Application Architecture](architecture.md)
+- [Database Design](database-design.md)
+- [REST API Documentation](api-design.md)
+- [Design System](design-system.md)
+- [Design References](design-references/README.md)
+- [Wireframes](wireframes/README.md)
+- [UI Mockups](mockups/README.md)
+- [Backend Testing](backend-testing.md)
+- [Frontend Testing](frontend-testing.md)
+- [Integration Testing](integration-testing.md)
+- [Deployment](deployment.md)
+- [GeckoTerminal Integration](geckoterminal-integration.md)
+- [CoinGecko API Migration](coingecko-migration.md)
+- [Expanded Market Intelligence](defillama-integration.md)
+
+Documentation must distinguish implemented functionality from proposed functionality.
+
+Previously recorded testing results must retain their original testing context.
+
+Any stretch goal implemented before submission must be tested and documented before being marked complete.
 
 ## Version Control Strategy
 
@@ -186,6 +306,8 @@ Complete only if development time permits. Required documentation, presentation 
 
 Core requirements take precedence over additional functionality and stretch goals.
 
-Required documentation, presentation preparation, and project submission must be completed before pursuing remaining stretch goals.
+Required documentation, presentation preparation, and demonstration rehearsal must be completed before pursuing remaining stretch goals.
+
+Sufficient time must be reserved for final verification and project submission.
 
 The roadmap may be adjusted based on development progress, technical constraints, and available time.
