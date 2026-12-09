@@ -108,7 +108,7 @@ const TokenSearch = ({ onSelect, disabled = false }) => {
                     className="token-search-message"
                     role="status"
                 >
-                    Searching GeckoTerminal...
+                    Searching CoinGecko...
                 </p>
             )}
 
@@ -176,7 +176,15 @@ const TokenSearch = ({ onSelect, disabled = false }) => {
             )}
 
             <p className="token-search-source">
-                Powered by GeckoTerminal
+                Data provided by{' '}
+                <a
+                    href="https://www.coingecko.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    CoinGecko
+                </a>
+                {' '}(powered by GeckoTerminal)
             </p>
         </section>
     );

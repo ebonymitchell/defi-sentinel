@@ -1,4 +1,4 @@
-const BASE_URL = 'https://api.geckoterminal.com/api/v2';
+const BASE_URL = 'https://api.coingecko.com/api/v3/onchain';
 const CACHE_TTL = 60 * 1000;
 const MAX_CACHE_ENTRIES = 100;
 const REQUEST_TIMEOUT = 10000;
@@ -55,7 +55,7 @@ const setCachedResponse = (key, data) => {
     });
 };
 
-// Space external requests to respect public API limits
+// Space external requests to conserve the API allowance
 const scheduleRequest = (callback) => {
     const request = requestQueue.then(async () => {
         const elapsed = Date.now() - lastRequestTime;
@@ -77,15 +77,32 @@ const scheduleRequest = (callback) => {
     return request;
 };
 
-// Execute an external API request
+// Execute an authenticated CoinGecko on-chain API request
 const fetchGeckoTerminal = async (url) => {
+    const apiKey = process.env.COINGECKO_DEMO_API_KEY?.trim();
+
+    if (!apiKey) {
+        throw createServiceError(
+            'Market data API credentials are not configured.',
+            503
+        );
+    }
+
     try {
         const response = await fetch(url, {
             headers: {
-                Accept: 'application/json'
+                Accept: 'application/json',
+                'x-cg-demo-api-key': apiKey
             },
             signal: AbortSignal.timeout(REQUEST_TIMEOUT)
         });
+
+        if (response.status === 401 || response.status === 403) {
+            throw createServiceError(
+                'Market data provider authentication failed.',
+                502
+            );
+        }
 
         if (response.status === 429) {
             throw createServiceError(

@@ -34,7 +34,7 @@ const normalizeAddress = (address) => {
         : address;
 };
 
-// Extract the network identifier from a GeckoTerminal resource
+// Extract the network identifier from an on-chain token resource
 const getNetwork = (resourceId) => {
     if (typeof resourceId !== 'string') {
         return '';
@@ -271,7 +271,7 @@ const getTokenMarketData = async (req, res, next) => {
                 poolName: pool.name || null,
                 poolAddress: pool.address || null
             },
-            source: 'GeckoTerminal',
+            source: 'CoinGecko (powered by GeckoTerminal)',
             retrievedAt: new Date().toISOString()
         });
     } catch (error) {

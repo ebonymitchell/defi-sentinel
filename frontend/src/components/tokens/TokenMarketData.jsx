@@ -157,7 +157,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                     className="market-message"
                     role="status"
                 >
-                    Retrieving market data from GeckoTerminal...
+                    Retrieving market data from CoinGecko...
                 </p>
             )}
 
@@ -233,11 +233,12 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                             <span>Data Source</span>
 
                             <a
-                                href="https://www.geckoterminal.com/"
+                                href="https://www.coingecko.com/"
                                 target="_blank"
                                 rel="noopener noreferrer"
                             >
-                                {data.source || 'GeckoTerminal'}
+                                {data.source ||
+                                    'CoinGecko (powered by GeckoTerminal)'}
                             </a>
                         </div>
 
