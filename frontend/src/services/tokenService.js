@@ -30,3 +30,26 @@ export const getTokenMarketData = async (
 
     return response.data;
 };
+
+// Retrieve token metadata and research resources
+export const getTokenMetadata = async (
+    network,
+    tokenAddress,
+    signal
+) => {
+    // Encode identifiers for safe inclusion in the request URL
+    const encodedNetwork = encodeURIComponent(network);
+    const encodedAddress = encodeURIComponent(tokenAddress);
+
+    // Request metadata independently of token market data
+    const response = await api.get(
+        `/tokens/${encodedNetwork}/${encodedAddress}/metadata`,
+        {
+            timeout: 60000,
+            signal
+        }
+    );
+
+    // Preserve metadata availability and source information
+    return response.data;
+};

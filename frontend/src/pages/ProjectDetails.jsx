@@ -19,6 +19,7 @@ import {
 
 // Import application custom hooks
 import useProjectDetails from '../hooks/useProjectDetails';
+import { useTokenMetadata } from '../hooks/useTokenMetadata';
 
 // Import reusable components
 import ProjectForm from '../components/projects/ProjectForm';
@@ -26,6 +27,8 @@ import ConfirmDialog from '../components/ui/ConfirmDialog';
 import TaskForm from '../components/tasks/TaskForm';
 import TaskBoard from '../components/tasks/TaskBoard';
 import TokenMarketData from '../components/tokens/TokenMarketData';
+import TokenOverview from '../components/tokens/TokenOverview';
+import TokenResearchResources from '../components/tokens/TokenResearchResources';
 
 // Import project services
 import {
@@ -60,6 +63,7 @@ const ProjectDetails = () => {
 const ProjectWorkspace = ({ projectId }) => {
     const navigate = useNavigate();
 
+    // Retrieve project information, tasks, and research progress
     const {
         project,
         tasks,
@@ -68,6 +72,18 @@ const ProjectWorkspace = ({ projectId }) => {
         error,
         refreshProject
     } = useProjectDetails(projectId);
+
+    // Retrieve metadata independently of project and market data
+    const {
+        data: tokenMetadata,
+        loading: metadataLoading,
+        error: metadataError,
+        hasToken,
+        refresh: refreshMetadata
+    } = useTokenMetadata(
+        project?.network,
+        project?.tokenAddress
+    );
 
     // Maintain project and task management state
     const [projectFormOpen, setProjectFormOpen] = useState(false);
@@ -252,6 +268,7 @@ const ProjectWorkspace = ({ projectId }) => {
 
     return (
         <main>
+            {/* Provide navigation back to the research projects page */}
             <Link
                 to="/projects"
                 className="project-back-link"
@@ -261,6 +278,7 @@ const ProjectWorkspace = ({ projectId }) => {
                 Research Projects
             </Link>
 
+            {/* Display project loading and retrieval feedback */}
             {loading ? (
                 <section className="card">
                     <p className="text-muted" role="status">
@@ -325,6 +343,7 @@ const ProjectWorkspace = ({ projectId }) => {
                         </div>
                     </header>
 
+                    {/* Display successful workspace actions */}
                     {success && (
                         <div
                             className="workspace-success"
@@ -334,6 +353,7 @@ const ProjectWorkspace = ({ projectId }) => {
                         </div>
                     )}
 
+                    {/* Display workspace action errors */}
                     {pageError && (
                         <div
                             className="workspace-error"
@@ -418,11 +438,30 @@ const ProjectWorkspace = ({ projectId }) => {
                         </section>
                     </div>
 
-                    {/* Display token market intelligence */}
+                    {/* Display descriptive token metadata */}
+                    <TokenOverview
+                        key={`${project.network}:${project.tokenAddress}:overview`}
+                        data={tokenMetadata}
+                        loading={metadataLoading}
+                        error={metadataError}
+                        hasToken={hasToken}
+                        refresh={refreshMetadata}
+                    />
+
+                    {/* Display independent token market intelligence */}
                     <TokenMarketData
                         key={`${project.network}:${project.tokenAddress}`}
                         network={project.network}
                         tokenAddress={project.tokenAddress}
+                    />
+
+                    {/* Display research resources with network-aware explorer prioritization */}
+                    <TokenResearchResources
+                        data={tokenMetadata}
+                        loading={metadataLoading}
+                        error={metadataError}
+                        hasToken={hasToken}
+                        network={project.network}
                     />
 
                     {/* Display research task management */}

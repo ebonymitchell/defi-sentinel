@@ -139,9 +139,11 @@
     text-align: right;
 }
 
-/* Configure the market intelligence panel */
+/* Configure the token research panels */
 
-.market-intelligence {
+.market-intelligence,
+.token-overview,
+.token-research-resources {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
@@ -149,7 +151,7 @@
     margin-bottom: var(--space-5);
 }
 
-/* Configure the market intelligence header */
+/* Configure shared token panel headers */
 
 .market-header {
     display: flex;
@@ -174,7 +176,7 @@
     margin: 0;
 }
 
-/* Configure token identity */
+/* Configure market intelligence token identity */
 
 .market-token {
     min-width: 0;
@@ -222,7 +224,7 @@
     overflow-wrap: anywhere;
 }
 
-/* Configure market data metadata */
+/* Configure shared provider metadata attribution */
 
 .market-metadata {
     display: flex;
@@ -250,7 +252,7 @@
     overflow-wrap: anywhere;
 }
 
-/* Configure market data feedback */
+/* Configure shared token panel feedback */
 
 .market-message,
 .market-disclaimer {
@@ -272,7 +274,240 @@
     overflow-wrap: anywhere;
 }
 
-/* Configure tablet market intelligence */
+/* Configure token overview identity */
+
+.token-overview-identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-background);
+}
+
+.token-overview-image {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    object-fit: contain;
+}
+
+.token-overview-image[hidden] {
+    display: none;
+}
+
+.token-overview-name {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.token-overview-name h3,
+.token-overview-name p {
+    margin: 0;
+}
+
+/* Configure descriptive token metadata sections */
+
+.token-overview-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.token-overview-section h3 {
+    margin: 0;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Preserve normalized description paragraphs */
+
+.token-overview-description {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Configure token category badges */
+
+.token-category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.token-category {
+    max-width: 100%;
+    padding: 5px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background-color: var(--color-background);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+    overflow-wrap: anywhere;
+}
+
+/* Configure resource and category count badges */
+
+.token-resource-count {
+    padding: 4px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background-color: var(--color-background);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+/* Configure the compact research resource layout */
+
+.token-resource-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+    margin: 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+}
+
+/* Align resource categories and their associated links */
+
+.token-resource-row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+/* Configure resource category labels */
+
+.token-resource-row-label {
+    padding-top: 6px;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Allow resource links to wrap within their assigned row */
+
+.token-resource-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Configure compact external resource links */
+
+.token-resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 5px 9px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+/* Prevent long resource labels from overflowing */
+
+.token-resource-link span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Configure external link indicators */
+
+.token-resource-link svg {
+    flex-shrink: 0;
+    color: var(--color-text-muted);
+}
+
+/* Configure resource link interaction feedback */
+
+.token-resource-link:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-active);
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.token-resource-link:hover svg {
+    color: var(--color-accent);
+}
+
+/* Configure compact resource expansion controls */
+
+.token-resource-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-accent);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.token-resource-toggle:hover {
+    background-color: var(--color-active);
+}
+
+.token-resource-toggle svg {
+    flex-shrink: 0;
+}
+
+/* Provide visible keyboard navigation feedback */
+
+.token-resource-link:focus-visible,
+.token-resource-toggle:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Configure resource attribution and security guidance */
+
+.token-resource-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+}
+
+/* Configure tablet financial metric layouts */
 
 @media (max-width: 1279px) {
     .market-metrics {
@@ -280,7 +515,7 @@
     }
 }
 
-/* Configure mobile token discovery and market intelligence */
+/* Configure mobile token discovery and research panels */
 
 @media (max-width: 480px) {
     .token-search {
@@ -319,10 +554,51 @@
         flex-direction: column;
         gap: var(--space-1);
     }
+
+    .token-overview-identity {
+        padding: 12px;
+    }
+
+    .token-overview-image {
+        width: 40px;
+        height: 40px;
+    }
+
+    .token-category-list {
+        gap: var(--space-1);
+    }
+
+    .token-resource-rows {
+        gap: var(--space-3);
+    }
+
+    .token-resource-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-1);
+    }
+
+    .token-resource-row-label {
+        padding-top: 0;
+    }
+
+    .token-resource-link,
+    .token-resource-toggle {
+        min-height: 32px;
+    }
 }
+
+/* Configure narrow mobile financial metric layouts */
 
 @media (max-width: 360px) {
     .market-metrics {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Respect reduced motion accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .token-resource-link {
+        transition: none;
     }
 }
