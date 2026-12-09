@@ -2,9 +2,9 @@
 
 ## Development Strategy
 
-Development follows an incremental approach, prioritizing core application requirements before introducing additional functionality.
-
-Each development milestone includes implementation, testing, documentation where appropriate, and version control.
+Complete core application requirements before implementing
+stretch goals. Test, document, commit, and push each
+development milestone.
 
 ## Phase 1 — Project Initialization
 
@@ -58,7 +58,7 @@ Each development milestone includes implementation, testing, documentation where
 - [x] Implement theme context
 - [x] Implement light and dark mode
 - [x] Implement theme preference persistence
-- [x] Establish application design system and global styles
+- [x] Establish global styles and reusable UI components
 - [x] Build registration page
 - [x] Build login page
 - [x] Implement protected routes and logout
@@ -70,6 +70,7 @@ Each development milestone includes implementation, testing, documentation where
 - [x] Implement task creation
 - [x] Implement task editing and deletion
 - [x] Implement task status management
+- [x] Implement research progress tracking
 - [x] Implement loading, error, and empty states
 - [x] Implement responsive styling
 - [x] Test frontend functionality
@@ -80,8 +81,9 @@ Each development milestone includes implementation, testing, documentation where
 - [x] Test authentication and authorization
 - [x] Test data validation
 - [x] Test responsive design
-- [x] Test light and dark mode functionality
-- [x] Verify accessibility and color contrast
+- [x] Test light and dark modes
+- [x] Conduct accessibility and color contrast checks
+- [x] Conduct Lighthouse audits
 - [x] Run frontend lint and build checks
 - [x] Review dependency vulnerabilities
 - [x] Deploy backend to Render
@@ -91,269 +93,241 @@ Each development milestone includes implementation, testing, documentation where
 
 ## Phase 6 — Additional Functionality
 
-Complete only after core application requirements are satisfied.
-
-### Initial GeckoTerminal Integration
+### GeckoTerminal Integration
 
 - [x] Review GeckoTerminal API documentation
-- [x] Document GeckoTerminal integration design
+- [x] Document integration design
 - [x] Implement GeckoTerminal API service
 - [x] Implement backend token search endpoint
-- [x] Implement token market data retrieval
+- [x] Implement token market data endpoint
 - [x] Implement frontend token search
+- [x] Associate tokens with research projects
 - [x] Display token market data
 - [x] Handle external API errors
-- [x] Test API integration
-- [x] Verify production functionality
+- [x] Complete local integration testing
+- [x] Test production integration
 
-### Production API Migration
+The GeckoTerminal integration passed local testing but
+encountered persistent rate limiting in production.
 
-- [x] Investigate production API rate-limiting errors
-- [x] Evaluate authenticated CoinGecko API access
+### CoinGecko API Migration
+
+- [x] Investigate production rate-limiting errors
+- [x] Review CoinGecko On-chain API documentation
 - [x] Obtain CoinGecko Demo API key
-- [x] Configure secure API environment variables
+- [x] Configure backend API credentials
 - [x] Migrate GeckoTerminal service to CoinGecko
-- [x] Verify existing backend endpoint compatibility
-- [x] Update frontend data source attribution
-- [x] Deploy authenticated API integration
-- [x] Resolve production API authentication issues
-- [x] Verify production market intelligence functionality
-- [x] Document API migration and production verification
+- [x] Verify existing endpoint compatibility
+- [x] Implement request caching and throttling
+- [x] Update frontend source attribution
+- [x] Deploy CoinGecko integration
+- [x] Resolve production API authentication errors
+- [x] Verify production token search and market data
+- [x] Document API migration
 
 ### Expanded Market Intelligence
 
-- [x] Verify CoinGecko valuation metrics
-- [x] Evaluate DefiLlama API endpoints
-- [x] Verify parent protocol relationships
+- [x] Review additional CoinGecko valuation metrics
+- [x] Review DefiLlama API documentation
 - [x] Implement DefiLlama API service
 - [x] Implement protocol identification
-- [x] Implement independent response caching
-- [x] Implement external provider failure handling
+- [x] Implement response caching
+- [x] Handle DefiLlama request failures
 - [x] Display market capitalization
 - [x] Display fully diluted valuation
 - [x] Display protocol TVL
 - [x] Calculate Market Cap / TVL ratio
-- [x] Update market intelligence attribution
-- [x] Verify responsive metric layouts
+- [x] Update market data source attribution
+- [x] Update responsive metric layouts
 - [x] Complete local integration testing
-- [x] Document expanded market intelligence
-- [x] Verify expanded production functionality
+- [x] Deploy expanded market intelligence
+- [x] Verify production functionality
+- [x] Document DefiLlama integration
 
 ## Phase 7 — Stretch Goals
 
-Stretch goals are optional and are not required for core capstone completion.
-
-Required documentation, presentation preparation, demonstration rehearsal, and submission readiness take precedence over stretch goal implementation.
-
 ### SG-01 — Token Information and Research Resources
 
-Status: Implemented. Final documentation and production verification pending.
+Status: Complete — December 9, 2026
 
-#### API Research and Planning
+#### Backend
 
-- [x] Review CoinGecko coin metadata API documentation
-- [x] Verify CoinGecko Demo API endpoint availability
-- [x] Verify available research resource and community link fields
-- [x] Document token metadata integration design
+- [x] Review CoinGecko coin metadata API
+- [x] Test metadata availability for supported tokens
+- [x] Document metadata integration design
+- [x] Implement token metadata service
+- [x] Implement authenticated metadata endpoint
+- [x] Resolve CoinGecko coin identifiers
+- [x] Normalize token descriptions and research links
+- [x] Validate external URLs
+- [x] Remove duplicate resource links
+- [x] Implement metadata caching
+- [x] Handle missing identifiers and unavailable metadata
+- [x] Validate network and contract address parameters
+- [x] Test authenticated and unauthenticated requests
+- [x] Test invalid and nonexistent token addresses
 
-#### Backend Integration
+#### Frontend
 
-- [x] Implement token metadata retrieval using CoinGecko coin identifiers
-- [x] Implement research resource and community link normalization
-- [x] Implement external URL validation and duplicate removal
-- [x] Implement caching and external API request management
-- [x] Implement metadata failure isolation
-- [x] Verify authenticated backend metadata retrieval
-- [x] Handle missing CoinGecko identifiers
-- [x] Handle unavailable descriptive token metadata
-- [x] Validate token network and contract address parameters
-- [x] Improve backend inline code documentation
-
-#### Frontend Integration
-
-- [x] Implement shared token metadata retrieval hook
-- [x] Implement independent Token Overview component
-- [x] Implement independent Research Resources component
-- [x] Display token logos, names, and symbols
-- [x] Display CoinGecko coin identifiers
-- [x] Display descriptive token information
-- [x] Display token categories
-- [x] Implement expandable token category lists
-- [x] Display available project website links
-- [x] Implement conditional whitepaper link display
-- [x] Display available protocol documentation links
-- [x] Display available blog and announcement links
-- [x] Display available blockchain explorer links
-- [x] Display available source code repository links
-- [x] Display available governance links
-- [x] Display available X / Twitter links
-- [x] Display available Discord links
-- [x] Display available Telegram links
-- [x] Display available Reddit links
-- [x] Display available community forum links
-- [x] Support additional community platforms
-- [x] Prioritize blockchain explorers by selected network
-- [x] Normalize resource display labels
+- [x] Implement shared token metadata hook
+- [x] Build Token Overview component
+- [x] Display token logo, name, symbol, and CoinGecko ID
+- [x] Display token description and categories
+- [x] Implement expandable category lists
+- [x] Build Research Resources component
+- [x] Display available websites and whitepapers
+- [x] Display available documentation and blog links
+- [x] Display available blockchain explorers
+- [x] Display available source code repositories
+- [x] Display available governance resources
+- [x] Display available social media and community links
 - [x] Implement expandable resource categories
-- [x] Display available research resource counts
-- [x] Implement secure external link behavior
-- [x] Implement metadata source attribution
-- [x] Implement loading, error, and unavailable states
+- [x] Display resource counts
+- [x] Implement external link security attributes
+- [x] Display metadata source and retrieval timestamp
 - [x] Implement manual metadata refresh
-- [x] Integrate token information into the project details page
-- [x] Verify responsive layouts and light and dark mode support
+- [x] Handle loading, error, and unavailable states
+- [x] Integrate components into Project Details
 
-#### Research Workspace Interface Refinement
+#### Workspace Refinements
 
-- [x] Implement reusable collapsible section component
+- [x] Build reusable CollapsibleSection component
+- [x] Make Token Overview collapsible
+- [x] Make Market Intelligence collapsible
+- [x] Make Research Resources collapsible
 - [x] Implement accessible expansion controls
-- [x] Preserve mounted content during section collapse
-- [x] Integrate collapsible Token Overview panel
-- [x] Integrate collapsible Market Intelligence panel
-- [x] Integrate collapsible Research Resources panel
-- [x] Align token identity information with refresh controls
-- [x] Preserve token logo identity card styling
-- [x] Display resource counts within section headers
-- [x] Reduce unnecessary vertical spacing
-- [x] Implement responsive toolbar layouts
-- [x] Verify section expansion and collapse behavior
-- [x] Verify refresh control functionality
-- [x] Verify light and dark mode presentation
-- [x] Verify mobile layouts
-- [x] Complete final visual regression checks
+- [x] Preserve component state during collapse
+- [x] Align token identity cards and refresh buttons
+- [x] Display resource count in collapsed section header
+- [x] Refine spacing and responsive layouts
 
 #### Testing and Deployment
 
-- [x] Verify research resource and community link retrieval
-- [x] Verify missing metadata and unsupported token handling
-- [x] Verify authenticated metadata endpoint behavior
-- [x] Verify invalid token address handling
-- [x] Verify nonexistent token handling
-- [x] Verify existing market intelligence functionality
-- [ ] Complete final external URL validation and security verification
-- [ ] Complete final metadata failure isolation verification
-- [ ] Complete final authentication and authorization regression testing
-- [ ] Complete final project and task management regression testing
-- [ ] Verify whitepaper retrieval when provider data is available
-- [ ] Run final frontend lint and build checks
-- [ ] Document token information and research resources integration
-- [ ] Deploy token information and research resources functionality
-- [ ] Verify production functionality
+- [x] Verify token metadata retrieval
+- [x] Verify unavailable metadata handling
+- [x] Verify research resource presentation
+- [x] Verify external resource navigation
+- [x] Verify independent panel expansion and collapse
+- [x] Verify refresh controls
+- [x] Test responsive layouts
+- [x] Test light and dark modes
+- [x] Run frontend lint and build checks
+- [x] Update integration documentation
+- [x] Deploy backend and frontend updates
+- [x] Verify production functionality
 
-#### Resource Availability and Limitations
-
-Research resource availability depends on the metadata supplied by CoinGecko.
-
-Resource categories are displayed only when valid links are available. Whitepapers, documentation, governance resources, and community links may not be supplied for every token.
-
-Whitepaper display is implemented, but successful retrieval remains dependent on provider metadata.
-
-External resource URLs are validated for supported protocols and structure. URL validation does not independently establish the authenticity or safety of a destination.
-
-Users should independently verify websites and contract addresses before connecting a wallet or signing a transaction.
-
-Automatic token metadata retrieval retains the existing three-schema database architecture.
+Research resource availability depends on CoinGecko
+metadata. Whitepaper display is implemented, but dedicated
+end-to-end whitepaper verification remains outstanding.
 
 ### SG-02 — Manual Research Resource Management
 
-Status: Deferred to future development.
-
-Manual research resource management was evaluated as an optional enhancement but was not included in the capstone implementation.
+Status: Deferred
 
 - [ ] Evaluate optional Project schema resource fields
-- [ ] Implement backend manual resource URL validation
-- [ ] Implement manual resource creation and updates
-- [ ] Implement manual resource removal
+- [ ] Implement manual resource creation
+- [ ] Implement resource editing and deletion
+- [ ] Implement resource URL validation
 - [ ] Implement manual resource overrides
-- [ ] Implement frontend manual resource management
-- [ ] Verify resource persistence and ownership-based authorization
-- [ ] Test manual resource management
-- [ ] Update application documentation
-- [ ] Verify production functionality
+- [ ] Verify resource persistence and ownership
+- [ ] Test and document functionality
 
 ### SG-03 — Web3 Wallet Authentication
 
-Status: Deferred to future development.
-
-Wallet authentication requires additional implementation and security testing and was not included in the capstone implementation.
+Status: Deferred
 
 - [ ] Research Sign-In with Ethereum
 - [ ] Implement wallet connection
 - [ ] Implement wallet ownership verification
+- [ ] Implement signature and nonce validation
 - [ ] Integrate wallet authentication
-- [ ] Test wallet authentication and security
-
-### Stretch Goal Priorities
-
-1. Automatic token information, research resources, and community link discovery
-2. Optional manual research resource management
-3. Web3 wallet authentication
-
-Automatic token information and research resource discovery were selected for implementation because they directly support the application's research workflow.
-
-Manual resource management may introduce optional fields within the existing Project schema if persistence is implemented in a future release.
-
-Stretch goal implementation must not compromise existing application functionality, security, deployment stability, or submission readiness.
-
-Unsupported resource types may be deferred when the external provider does not supply the necessary metadata.
-
-Incomplete stretch goals are retained as future development opportunities.
+- [ ] Test and document authentication security
 
 ## Phase 8 — Final Documentation and Release
 
-- [x] Finalize initial project README
-- [x] Document local setup instructions
-- [x] Finalize core API documentation
-- [x] Finalize core technical decisions
-- [x] Verify wireframes and diagrams are included
-- [x] Finalize development references
-- [x] Include production deployment URLs
-- [x] Verify minimum 30 meaningful commits
-- [ ] Update README with token metadata and research resources
-- [ ] Update API documentation with token metadata endpoint
-- [ ] Finalize token metadata integration documentation
-- [ ] Document final integration testing results
-- [ ] Verify final production deployment
-- [ ] Verify final submission requirements
+### Documentation
 
-### Final Documentation Verification
+- [x] Document local installation and configuration
+- [x] Document application architecture and database design
+- [x] Document REST API endpoints
+- [x] Include wireframes and UI mockups
+- [x] Document design system
+- [x] Document backend testing
+- [x] Update frontend testing documentation
+- [x] Update integration testing documentation
+- [x] Update deployment documentation
+- [x] Document external API integrations
+- [x] Document known limitations
+- [x] Include production application URLs
+- [ ] Finalize API documentation
+- [ ] Finalize token metadata documentation
+- [ ] Finalize README
 
-Final documentation verification must ensure consistency between the implemented application, documented requirements, architecture, database design, REST API contracts, testing results, and production deployment.
+### Release Checklist
 
-Supporting documentation includes:
+- [x] Meet minimum 30-commit requirement
+- [x] Run final frontend lint checks
+- [x] Generate production build
+- [x] Verify backend deployment
+- [x] Verify frontend deployment
+- [x] Complete production smoke testing
+- [ ] Commit final documentation updates
+- [ ] Push final updates to GitHub
+- [ ] Verify clean working tree
+- [ ] Verify submission requirements
 
-- [Project README](../README.md)
-- [Project Scope](project-scope.md)
-- [Application Requirements](requirements.md)
-- [Application Architecture](architecture.md)
-- [Database Design](database-design.md)
-- [REST API Documentation](api-design.md)
-- [Design System](design-system.md)
-- [Design References](design-references/README.md)
-- [Wireframes](wireframes/README.md)
-- [UI Mockups](mockups/README.md)
-- [Backend Testing](backend-testing.md)
-- [Frontend Testing](frontend-testing.md)
-- [Integration Testing](integration-testing.md)
-- [Deployment](deployment.md)
-- [GeckoTerminal Integration](geckoterminal-integration.md)
-- [CoinGecko API Migration](coingecko-migration.md)
-- [Expanded Market Intelligence](defillama-integration.md)
+### Release Status
 
-Documentation must distinguish implemented functionality from proposed functionality.
+December 9, 2026
 
-Previously recorded testing results must retain their original testing context.
+| Check | Result |
+| --- | --- |
+| Core application requirements | Complete |
+| Token discovery and market intelligence | Complete |
+| SG-01 | Complete |
+| Backend deployment | Live |
+| Frontend deployment | Live |
+| Production smoke tests | 19/19 passed |
+| Frontend lint errors | 0 |
+| Frontend lint warnings | 2 |
+| Production build | Passed |
+| Git commits before documentation closeout | 62 |
 
-Any stretch goal implemented before submission must be tested and documented before being marked complete.
+## Technical Debt
+
+- [ ] Resolve set-state-in-effect warning in useTokenMetadata
+- [ ] Resolve set-state-in-effect warning in useTokenMarketData
+- [ ] Verify whitepaper retrieval and presentation
+- [ ] Expand metadata normalization and URL validation tests
+- [ ] Test metadata provider failure and recovery
+- [ ] Test cache expiration and concurrent requests
+- [ ] Conduct updated Lighthouse audits
+- [ ] Expand accessibility testing
+- [ ] Implement automated unit and integration tests
+- [ ] Implement authentication endpoint rate limiting
+- [ ] Evaluate server-side JWT revocation
+- [ ] Separate development and production databases
+
+## Future Enhancements
+
+- Manual research resource management
+- Web3 wallet authentication
+- Additional research data providers
+- Research resource authenticity verification
+- Dynamic sidebar project shortcuts
+- Drag-and-drop task status management
+- Route-based code splitting
+- Continuous integration
+- Production monitoring and alerting
 
 ## Version Control Strategy
 
 - Maintain a minimum of 30 meaningful commits
-- Use concise, descriptive commit messages
+- Use descriptive commit messages
 - Test functionality before committing
-- Update the development roadmap as milestones are completed
+- Update documentation as milestones are completed
 - Push completed milestones to GitHub
-- Exclude sensitive credentials and generated files
+- Exclude credentials and generated files
 
 ## Development Workflow
 
@@ -361,18 +335,5 @@ Any stretch goal implemented before submission must be tested and documented bef
 2. Implement
 3. Test
 4. Document
-5. Update development roadmap
-6. Commit
-7. Push
-
-## Priority
-
-Core requirements take precedence over additional functionality and stretch goals.
-
-Required documentation, presentation preparation, and demonstration rehearsal must be completed before pursuing remaining stretch goals.
-
-Sufficient time must be reserved for final verification and project submission.
-
-The roadmap may be adjusted based on development progress, technical constraints, and available time.
-
-The capstone implementation scope is now frozen. Remaining development activities are limited to documentation, final verification, deployment, and submission readiness.
+5. Commit
+6. Push

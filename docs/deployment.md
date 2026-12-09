@@ -6,14 +6,21 @@ DeFi Sentinel was successfully deployed on December 8, 2026,
 using Render and MongoDB Atlas.
 
 Subsequent production deployments on December 9, 2026,
-introduced authenticated CoinGecko market data integration
-and expanded DefiLlama protocol intelligence.
+introduced authenticated CoinGecko market data integration,
+expanded DefiLlama protocol intelligence, automatic token
+metadata retrieval, and research resource discovery.
+
+The final application deployment also introduced reusable,
+independently collapsible token research panels.
 
 The application follows a three-tier architecture consisting
 of a React frontend, an Express REST API, and a MongoDB database.
 
-External financial data providers supplement the application
-through dedicated backend services.
+External financial and descriptive data providers supplement
+the application through dedicated backend services.
+
+Final production smoke testing was successfully completed
+on December 9, 2026.
 
 ## Production URLs
 
@@ -29,7 +36,8 @@ through dedicated backend services.
 | Frontend | Render Static Site | React and Vite |
 | Backend | Render Web Service | Node.js and Express |
 | Database | MongoDB Atlas | MongoDB and Mongoose |
-| Market Data | CoinGecko | Authenticated Onchain API |
+| Market Data | CoinGecko | Authenticated On-chain API |
+| Token Metadata | CoinGecko | Authenticated Coin Metadata API |
 | Protocol Data | DefiLlama | Public API |
 
 ```mermaid
@@ -38,13 +46,15 @@ flowchart TD
     F[Render Static Site - React Frontend]
     B[Render Web Service - Express API]
     D[(MongoDB Atlas)]
-    C[CoinGecko Onchain API]
+    C[CoinGecko On-chain API]
+    M[CoinGecko Coin Metadata API]
     L[DefiLlama API]
 
     U -->|HTTPS| F
     F -->|HTTPS REST API and JWT| B
     B -->|Mongoose| D
     B -->|Authenticated HTTPS Requests| C
+    B -->|Authenticated HTTPS Requests| M
     B -->|HTTPS Requests| L
 ```
 
@@ -52,8 +62,9 @@ The frontend communicates with the backend through HTTPS
 requests.
 
 The backend handles authentication, authorization,
-application logic, database operations, and external
-financial data retrieval.
+application logic, database operations, external financial
+data retrieval, descriptive metadata retrieval, and research
+resource normalization.
 
 External provider credentials are not exposed to the
 frontend application.
@@ -90,6 +101,9 @@ to the application.
 Sensitive environment variables are configured directly
 through the Render dashboard and are excluded from version
 control.
+
+The CoinGecko market data and descriptive metadata
+integrations reuse the same backend-managed API credential.
 
 ### Example Production Environment Configuration
 
@@ -131,7 +145,7 @@ A successful health response confirms that the application
 is responding to HTTP requests.
 
 It does not independently verify every database operation,
-protected endpoint, or external financial data provider.
+protected endpoint, or external data provider.
 
 ## Frontend Deployment Configuration
 
@@ -195,11 +209,15 @@ share the same application database.
 Separate development, testing, and production databases
 remain a recommended future improvement.
 
-External financial market data is not stored in additional
-MongoDB collections.
+External financial market data, descriptive token metadata,
+and automatically discovered research resources are not
+stored in additional MongoDB collections.
 
 The external API services use temporary in-memory caches
 to manage provider requests.
+
+The token metadata integration did not require changes
+to existing database schemas or resource relationships.
 
 ## CORS Configuration
 
@@ -219,12 +237,13 @@ origin used by the browser.
 CORS configuration supplements application security but
 does not replace authentication or resource authorization.
 
-## External Financial Data Configuration
+## External Data Configuration
 
-### CoinGecko Onchain API
+### CoinGecko On-chain API
 
 The application uses the authenticated CoinGecko
-Onchain API for token discovery and market intelligence.
+On-chain API for token discovery, market intelligence,
+and token identifier resolution.
 
 Base URL:
 
@@ -238,12 +257,52 @@ credential using the following request header:
 The API credential is retrieved from the backend
 COINGECKO_DEMO_API_KEY environment variable.
 
-The existing market data service is maintained in:
+The shared CoinGecko service is maintained in:
 
     backend/services/geckoTerminalService.js
 
 The service filename reflects the original GeckoTerminal
 integration and was retained during the provider migration.
+
+### CoinGecko Coin Metadata API
+
+The application uses the CoinGecko coin metadata API
+to retrieve descriptive token information and available
+external research resources.
+
+Base URL:
+
+    https://api.coingecko.com/api/v3
+
+External endpoint:
+
+```http
+GET /coins/:id
+```
+
+The integration reuses the existing CoinGecko Demo API
+credential and shared request management infrastructure.
+
+The dedicated token metadata service is maintained in:
+
+    backend/services/tokenMetadataService.js
+
+The service resolves CoinGecko coin identifiers using
+network-specific token information and retrieves associated
+descriptive metadata.
+
+The service normalizes available token descriptions,
+identifying information, categories, and research resources.
+
+The application exposes the following authenticated
+metadata endpoint:
+
+```http
+GET /api/tokens/:network/:tokenAddress/metadata
+```
+
+No additional production API credentials or frontend
+environment variables are required.
 
 ### DefiLlama API
 
@@ -269,12 +328,20 @@ request deduplication, and graceful failure handling.
 
 | Configuration | CoinGecko | DefiLlama |
 | --- | --- | --- |
-| Cache Duration | 60 seconds | 5 minutes |
+| Market Data Cache Duration | 60 seconds | 5 minutes |
+| Coin Metadata Cache Duration | 24 hours | Not applicable |
 | Request Timeout | 10 seconds | 10 seconds |
 | Maximum Cache Entries | 100 | 100 |
 | Maximum Pending Requests | 5 | 5 |
 | Request Throttling | 6.5-second request interval | Not implemented |
 | Request Deduplication | Implemented | Implemented |
+
+CoinGecko On-chain and coin metadata requests share
+request scheduling infrastructure.
+
+Descriptive metadata uses a longer cache duration because
+descriptive information generally changes less frequently
+than financial market data.
 
 Caches and pending request collections are maintained
 within the backend application process.
@@ -294,6 +361,11 @@ cache or centralized request queue.
 | December 9, 2026 | Authenticated CoinGecko migration |
 | December 9, 2026 | CoinGecko production credential correction |
 | December 9, 2026 | Expanded DefiLlama market intelligence deployment |
+| December 9, 2026 | Automatic token metadata deployment |
+| December 9, 2026 | Research resource discovery deployment |
+| December 9, 2026 | Collapsible research panel deployment |
+| December 9, 2026 | Final frontend lint and production build verification |
+| December 9, 2026 | Final production smoke testing |
 
 ## Deployment Troubleshooting
 
@@ -363,7 +435,7 @@ was not independently established.
 #### Resolution
 
 The application was migrated to the authenticated
-CoinGecko Onchain API.
+CoinGecko On-chain API.
 
 The migration included:
 
@@ -525,6 +597,272 @@ variables.
 The implemented DefiLlama endpoints did not require
 additional production API credentials.
 
+## Token Metadata and Research Resources Deployment
+
+Automatic token metadata retrieval and research resource
+discovery were deployed on December 9, 2026.
+
+The deployment implements stretch goal SG-01:
+Token Information and Research Resources.
+
+The integration extends the research workspace beyond
+financial market intelligence by providing descriptive
+token information and automatically discovered external
+research resources.
+
+### Backend Enhancements
+
+The metadata deployment introduced:
+
+- Dedicated token metadata service
+- Authenticated token metadata endpoint
+- Network and token address validation
+- CoinGecko identifier resolution
+- Descriptive metadata normalization
+- Research resource normalization
+- External resource URL validation
+- Duplicate resource removal
+- Explicit metadata availability handling
+- Shared CoinGecko request management
+- Twenty-four-hour descriptive metadata caching
+
+The metadata integration preserves the existing
+authenticated REST API architecture.
+
+### Frontend Enhancements
+
+The frontend deployment introduced:
+
+- Token Overview component
+- Research Resources component
+- Shared token metadata retrieval hook
+- Metadata refresh functionality
+- Conditional research resource presentation
+- Resource count presentation
+- Reusable collapsible section component
+- Independently collapsible research panels
+- Responsive token identity and action toolbars
+- Light and dark theme compatibility
+
+Token Overview and Research Resources share metadata
+retrieval through a common frontend hook.
+
+Market Intelligence continues to use independent data
+retrieval functionality.
+
+### Deployment Configuration Impact
+
+The metadata integration did not require:
+
+- Additional Render services
+- Additional database collections
+- Database schema migrations
+- Additional frontend environment variables
+- Additional external API credentials
+
+The existing CoinGecko Demo API credential is reused
+for descriptive metadata retrieval.
+
+### Resource Availability
+
+Research resource availability depends on external
+provider metadata.
+
+The application omits resource categories without
+available normalized links.
+
+Whitepaper resources are supported when a suitable
+provider-supplied resource is available.
+
+Dedicated end-to-end verification of whitepaper
+retrieval and presentation remains outstanding.
+
+External resource discovery does not constitute
+independent verification of resource authenticity
+or safety.
+
+## Final Frontend Build Verification
+
+**Verification date:** December 9, 2026
+
+The frontend lint and production build commands were
+executed successfully before final production smoke testing.
+
+```bash
+npm run lint
+npm run build
+```
+
+### Lint Results
+
+| Configuration | Result |
+| --- | --- |
+| Linting tool | Oxlint |
+| Files analyzed | 42 |
+| Rules evaluated | 104 |
+| Errors | 0 |
+| Warnings | 2 |
+| Execution time | 29 milliseconds |
+| Overall result | Passed with warnings |
+
+Both warnings were associated with the React
+set-state-in-effect rule.
+
+| File | Warning |
+| --- | --- |
+| src/hooks/useTokenMetadata.js | Synchronous state update within an effect |
+| src/hooks/useTokenMarketData.js | Synchronous state update within an effect |
+
+The warnings identify opportunities to improve React
+rendering behavior and compiler optimization.
+
+The warnings did not prevent the production build
+from completing successfully.
+
+Both hooks were retained for the verified release.
+
+Refactoring synchronous state updates within the
+affected effects remains a future code quality improvement.
+
+### Production Build Results
+
+| Configuration | Result |
+| --- | --- |
+| Build tool | Vite |
+| Vite version | 8.4.1 |
+| Modules transformed | 2,326 |
+| Build duration | 844 milliseconds |
+| JavaScript bundle | 381.65 kB |
+| Gzip JavaScript bundle | 119.19 kB |
+| CSS bundle | 39.31 kB |
+| Gzip CSS bundle | 6.49 kB |
+| Overall result | Passed |
+
+The production build completed without compilation
+errors.
+
+The generated frontend assets were suitable for
+deployment through the existing Render Static Site
+configuration.
+
+## Final Production Smoke Testing
+
+**Verification date:** December 9, 2026
+
+**Environment:** Production
+
+**Testing method:** Manual browser-based verification
+
+Both the Render backend and frontend services were
+confirmed deployed before final smoke testing.
+
+The final smoke test verified authentication, research
+management, token metadata, financial market intelligence,
+external research resources, and responsive presentation.
+
+### Authentication
+
+| Test | Result |
+| --- | --- |
+| User login | Passed |
+| Authentication persistence after page refresh | Passed |
+
+### Project and Task Management
+
+| Test | Result |
+| --- | --- |
+| Research project creation | Passed |
+| Aave token discovery and association | Passed |
+| Project detail editing | Passed |
+| Research task creation | Passed |
+| Research task status update | Passed |
+| Research task deletion | Passed |
+
+### Token Research Functionality
+
+| Test | Result |
+| --- | --- |
+| Token Overview expansion and metadata presentation | Passed |
+| Market Intelligence expansion and financial metrics | Passed |
+| Research Resources expansion and link presentation | Passed |
+| External research resource navigation | Passed |
+| Resource count visibility while collapsed | Passed |
+| Refresh control functionality | Passed |
+| Independent research panel expansion and collapse | Passed |
+
+### Final Regression Verification
+
+| Test | Result |
+| --- | --- |
+| Light and dark theme presentation | Passed |
+| Mobile responsiveness | Passed |
+| Temporary research project deletion | Passed |
+| User logout | Passed |
+
+### Final Smoke Test Summary
+
+| Category | Tests | Passed | Failed |
+| --- | --- | --- | --- |
+| Authentication | 2 | 2 | 0 |
+| Project and Task Management | 6 | 6 | 0 |
+| Token Research Functionality | 7 | 7 | 0 |
+| Final Regression Verification | 4 | 4 | 0 |
+| Total | 19 | 19 | 0 |
+
+All 19 final production smoke tests passed.
+
+The final verification confirmed that the token metadata
+and research resource enhancements operate alongside
+existing authentication, financial intelligence, project
+management, and task management functionality.
+
+These results represent the completed manual smoke test
+scenarios rather than exhaustive automated test coverage.
+
+### Outstanding Targeted Verification
+
+The following scenarios remain opportunities for
+additional targeted testing:
+
+- Dedicated whitepaper retrieval and presentation
+- Metadata normalization edge cases
+- Malformed external resource URL handling
+- Duplicate resource normalization edge cases
+- Metadata cache expiration
+- Concurrent external request scheduling under load
+- Simulated metadata provider failures
+- Comprehensive automated regression testing
+
+These outstanding scenarios are distinguished from
+the successfully completed production smoke tests.
+
+## Version Control Verification
+
+**Verification date:** December 9, 2026
+
+The application repository was verified following
+successful production deployment and smoke testing.
+
+| Configuration | Result |
+| --- | --- |
+| Branch | main |
+| Remote tracking branch | origin/main |
+| Local and remote synchronization | Confirmed |
+| Working tree | Clean |
+| Commit count at verification | 62 |
+| Verified repository HEAD | fa8a8b7 |
+
+The repository HEAD at verification was associated
+with the following documentation commit:
+
+    docs: finalize token metadata integration and update project documentation
+
+The commit count represents the repository state
+at the time of verification.
+
+Subsequent documentation-only commits may increase
+the final repository commit count.
+
 ## Production Security Considerations
 
 ### Application Security
@@ -558,6 +896,23 @@ additional production API credentials.
 - Bounded pending requests
 - Generic unexpected server error responses
 - No external API credentials exposed to the frontend
+
+### Token Metadata Security
+
+- Network and token address validation
+- External resource URL validation
+- HTTP and HTTPS resource protocol restrictions
+- Plain-text token description presentation
+- External link browser isolation
+- Backend-managed external metadata retrieval
+- Independent metadata and market intelligence error handling
+
+External research resource URLs are not independently
+verified for authenticity or safety.
+
+Researchers should independently verify external
+destinations and contract addresses before connecting
+cryptocurrency wallets or signing transactions.
 
 These measures establish foundational application security
 but do not represent a comprehensive production security audit.
@@ -596,8 +951,10 @@ Following deployment:
 6. Verify authentication.
 7. Verify affected application functionality.
 8. Verify core project and task management.
-9. Check for unexpected browser console errors.
-10. Document significant deployment issues and resolutions.
+9. Verify external data integrations.
+10. Check for unexpected browser console errors.
+11. Document significant deployment issues and resolutions.
+12. Record completed production verification results.
 
 ### Frontend Build Commands
 
@@ -619,30 +976,60 @@ npm start
 The backend requires valid environment configuration
 before application startup.
 
-## Production Demonstration Considerations
+### Version Control Commands
+
+From the repository root:
+
+```bash
+git status
+git add .
+git commit -m "type: describe the verified changes"
+git push -u origin main
+```
+
+Review pending changes before staging files.
+
+The example commit message should be replaced with
+a meaningful description of the actual changes.
+
+### Manual Redeployment
+
+If automatic deployment does not occur, the latest
+applicable commit can be deployed through the
+Render dashboard.
+
+Following manual redeployment, verify the affected
+service and application functionality before treating
+the deployment as complete.
+
+## Production Availability Considerations
 
 The deployed application uses a free Render backend service.
 
 The backend may experience a cold start following
 a period of inactivity.
 
-Before the capstone demonstration:
+Initial application requests may require additional
+time while the backend service becomes available.
+
+When accessing the application after an extended
+period of inactivity:
 
 - Open the deployed backend URL
 - Allow the backend to become available
 - Open the deployed frontend
 - Verify authentication
-- Verify an existing research project
-- Verify token discovery
-- Verify financial market intelligence
-- Confirm the availability of demonstration data
-- Avoid exposing credentials or sensitive environment values
+- Verify access to existing research projects
+- Allow external data requests to complete
 
-External financial data retrieval may experience
-provider-related delays.
+External financial and descriptive data retrieval may
+experience provider-related delays.
+
+CoinGecko requests are subject to shared request
+scheduling, provider rate limits, and backend caching.
 
 The application's core research management functionality
-remains independent of external market data availability.
+remains independent of external data availability.
 
 ## Known Deployment Limitations
 
@@ -664,12 +1051,24 @@ remains independent of external market data availability.
 ### External Providers
 
 - Market data availability depends on external providers
+- Descriptive metadata availability depends on CoinGecko coverage
 - Provider rate limits may introduce retrieval delays
 - Provider credentials may require future rotation
 - External data may be incomplete or unavailable
 - Cached responses may be returned during manual refresh
 - Provider usage limits are not centrally monitored
 - Protocol TVL availability varies by token
+- Some tokens do not have associated CoinGecko identifiers
+- Research resource availability varies by token
+- Whitepaper retrieval depends on provider metadata
+- External resource destinations may become outdated
+- Automatically discovered research resources are not independently verified
+
+### Frontend Code Quality
+
+- Two non-blocking React set-state-in-effect lint warnings remain
+- Additional hook rendering optimization remains deferred
+- Comprehensive automated frontend testing is not implemented
 
 ### Security and Operations
 
@@ -699,13 +1098,19 @@ Potential future infrastructure improvements include:
 - Improved secret rotation procedures
 - Database transaction support
 - Expanded security testing
+- Automated external resource validation testing
+- Frontend rendering optimization
 
 Additional deployment configuration may be required
-if proposed token information, research resource,
-or Web3 wallet authentication features are implemented.
+if manual research resource management or Web3 wallet
+authentication is implemented.
 
-These stretch goals are not part of the currently
-verified production deployment.
+Automatic token metadata retrieval and research
+resource discovery are part of the verified
+production deployment.
+
+Manual research resource management and Web3 wallet
+authentication remain deferred enhancements.
 
 ## Deployment Status
 
@@ -722,10 +1127,20 @@ verified production deployment.
 | CoinGecko market intelligence | Verified |
 | DefiLlama protocol intelligence | Verified |
 | Expanded financial metrics | Verified |
+| Automatic token metadata retrieval | Deployed and verified |
+| Token Overview | Deployed and verified |
+| Research resource discovery | Deployed and verified |
+| Research Resources | Deployed and verified |
+| Collapsible research panels | Deployed and verified |
+| Research resource count | Verified |
 | Responsive layouts | Verified |
 | Light and dark themes | Verified |
-| Token information and research resources | Not implemented |
-| Web3 wallet authentication | Not implemented |
+| Frontend lint | Passed with 2 warnings |
+| Frontend production build | Passed |
+| Final production smoke testing | 19 of 19 passed |
+| Dedicated whitepaper verification | Outstanding |
+| Manual research resource management | Deferred |
+| Web3 wallet authentication | Deferred |
 
 ## Conclusion
 
@@ -743,8 +1158,24 @@ The subsequent DefiLlama integration expanded the application
 to eight financial metrics while preserving the existing
 research management workflow.
 
-The implemented application is ready for the capstone
-presentation and live demonstration.
+Automatic token metadata retrieval and research resource
+discovery further expanded the application into a centralized
+digital asset research workspace.
+
+Reusable collapsible research panels improve workspace
+organization while preserving responsive layouts and
+existing application functionality.
+
+Final production smoke testing was completed successfully
+on December 9, 2026, with all 19 test scenarios passing.
+
+The frontend production build completed successfully
+with zero lint errors and two documented non-blocking
+lint warnings.
+
+The application is operational in production and provides
+a foundation for continued digital asset research,
+blockchain security, and automated research capabilities.
 
 ## Related Documentation
 
@@ -757,6 +1188,7 @@ presentation and live demonstration.
 - [Original GeckoTerminal Integration](geckoterminal-integration.md)
 - [CoinGecko Migration](coingecko-migration.md)
 - [DefiLlama Integration](defillama-integration.md)
+- [Token Metadata Integration](token-metadata-integration.md)
 - [Development Roadmap](development-roadmap.md)
 - [Project README](../README.md)
 
@@ -767,4 +1199,6 @@ presentation and live demonstration.
 - [Vite Documentation](https://vite.dev/guide/)
 - [React Router Documentation](https://reactrouter.com/)
 - [CoinGecko API Documentation](https://docs.coingecko.com/)
+- [CoinGecko Coin Data by ID](https://docs.coingecko.com/reference/coins-id)
 - [DefiLlama API Documentation](https://defillama.com/docs/api)
+- [React set-state-in-effect Lint Rule](https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect)

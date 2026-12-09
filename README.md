@@ -1,16 +1,17 @@
 # DeFi Sentinel
 
-A full-stack decentralized finance research and market intelligence application built with the MERN stack.
+A full-stack decentralized finance research and market intelligence
+application built with the MERN stack.
 
 ## Project Overview
 
-DeFi Sentinel provides a centralized workspace for organizing digital asset research, managing research tasks, discovering token information, accessing research resources, and monitoring decentralized finance market data.
+DeFi Sentinel provides a centralized workspace for researching digital
+assets, evaluating financial metrics, discovering protocol resources,
+and managing research projects and tasks.
 
-The application combines project management functionality with external financial data and token metadata integrations, allowing users to conduct structured research without constantly switching between multiple platforms.
-
-DeFi Sentinel was developed as the final capstone project for the Per Scholas AI-Native Software Development program.
-
-The project is an instructor-approved adaptation of the Pro-Tasker capstone assignment, preserving its core technical requirements while introducing decentralized finance research functionality.
+The application was developed as an instructor-approved adaptation of
+the Pro-Tasker capstone assignment for the Per Scholas AI-Native
+Software Development program.
 
 ## Live Application
 
@@ -18,51 +19,51 @@ The project is an instructor-approved adaptation of the Pro-Tasker capstone assi
 | --- | --- |
 | Frontend | https://defi-sentinel-frontend.onrender.com |
 | Backend | https://defi-sentinel-backend.onrender.com |
-| GitHub Repository | https://github.com/ebonymitchell/defi-sentinel |
+| Repository | https://github.com/ebonymitchell/defi-sentinel |
 
-The application is hosted on Render. Initial requests may experience delays due to free-tier service cold starts.
+The application is hosted on Render. Initial requests may experience
+delays due to free-tier service cold starts.
 
 ## Problem Statement
 
-Digital asset research often requires navigating multiple platforms to retrieve financial metrics, investigate protocols, locate documentation, identify community resources, organize findings, and track research progress.
+Digital asset research often requires navigating multiple platforms
+to retrieve financial metrics, investigate protocols, locate
+documentation, and organize research findings.
 
-DeFi Sentinel addresses this problem by combining research project management, task organization, token information, research resource discovery, and market intelligence within a single application.
+DeFi Sentinel combines these activities within a single research
+workspace, reducing the need to switch between platforms while
+tracking research progress.
 
 ## Features
 
 ### Authentication and Authorization
 
-- User registration
-- Secure password hashing with bcrypt
+- User registration and login
+- Password hashing with bcrypt
 - JWT-based authentication
 - Protected application routes
 - Persistent authenticated sessions
-- Ownership-based resource authorization
+- Ownership-based authorization
 - User logout
 
 ### Research Dashboard
 
 - Research project overview
-- Total project and task counts
+- Project and task counts
 - Task completion statistics
 - Research progress tracking
 - Centralized project navigation
 
 ### Research Project Management
 
-- Create research projects
-- View existing projects
-- Edit project information
-- Delete projects
+- Create, view, edit, and delete research projects
 - Associate projects with digital assets
 - Track project completion progress
 
 ### Research Task Management
 
-- Create research tasks
-- Edit research tasks
-- Delete research tasks
-- Organize tasks by status
+- Create, view, edit, and delete research tasks
+- Organize tasks by completion status
 - Automatically calculate project completion percentages
 
 Supported task statuses:
@@ -73,41 +74,33 @@ Supported task statuses:
 
 ### Token Discovery
 
-- Search digital assets using CoinGecko
-- Discover tokens by name, symbol, or contract address
-- Identify token networks and contract addresses
+- Search digital assets by name, symbol, or contract address
+- Identify blockchain networks and token contract addresses
 - Automatically populate project token information
 - Support manual token information entry
 
 ### Token Overview
 
-DeFi Sentinel retrieves descriptive token metadata through the CoinGecko API using the coin identifier associated with the selected digital asset.
+Descriptive token metadata is retrieved through the CoinGecko API.
 
-Available token information includes:
+Available information includes:
 
-- Token name
-- Token symbol
+- Token name and symbol
 - Token logo
 - CoinGecko identifier
-- Project description
+- Token description
 - Token categories
-- Data source attribution
-- Retrieval timestamp
+- Data source and retrieval timestamp
 
-Additional functionality includes:
+Token Overview supports expandable category lists, manual refresh,
+and explicit loading, error, and unavailable states.
 
-- Expandable token category lists
-- Manual metadata refresh
-- Shared metadata retrieval between research components
-- Loading, error, and unavailable states
-- Graceful handling of unsupported tokens
-- Independent metadata response caching
-
-Token metadata availability depends on the information supplied by CoinGecko.
+Metadata availability depends on CoinGecko coverage.
 
 ### Market Intelligence
 
-DeFi Sentinel integrates CoinGecko and DefiLlama to provide eight financial metrics.
+DeFi Sentinel integrates CoinGecko and DefiLlama to provide eight
+financial metrics.
 
 | Metric | Description | Source |
 | --- | --- | --- |
@@ -120,24 +113,17 @@ DeFi Sentinel integrates CoinGecko and DefiLlama to provide eight financial metr
 | 24h Pool Volume | Trading volume of the selected pool | CoinGecko |
 | Market Cap / TVL | Market capitalization divided by protocol TVL | Calculated |
 
-Additional market intelligence functionality includes:
+Market Intelligence also provides protocol identification, liquidity
+pool information, manual refresh, source attribution, and retrieval
+timestamps.
 
-- Protocol identification
-- Liquidity pool identification
-- Manual data refresh
-- Data source attribution
-- Retrieval timestamps
-- Response caching
-- External provider error handling
-- Explicit unavailable metric states
-
-Protocol TVL and pool liquidity represent different financial measurements. Protocol TVL is not restricted to the selected token network, while liquidity and trading volume represent the selected pool.
+Protocol TVL and pool liquidity represent different financial
+measurements. Protocol TVL is not restricted to the selected token
+network, while pool liquidity and volume represent the selected pool.
 
 ### Research Resources
 
-DeFi Sentinel automatically retrieves available research resources and community links associated with the selected digital asset.
-
-Supported resource categories include:
+Automatically discovered research resources may include:
 
 - Project websites
 - Whitepapers
@@ -146,53 +132,31 @@ Supported resource categories include:
 - Blockchain explorers
 - Source code repositories
 - Governance resources
-- X / Twitter
-- Discord
-- Telegram
-- Reddit
-- Community forums
-- Additional community platforms
+- Social media and community channels
 
-Research resource functionality includes:
+Provider responses are normalized, categorized, validated, and
+deduplicated before being displayed.
 
-- Automatic resource discovery
-- Resource categorization
-- External URL validation
-- Duplicate URL removal
-- Normalized resource labels
-- Network-aware blockchain explorer prioritization
-- Expandable resource categories
-- Available resource counts
-- External link security attributes
-- Data source attribution
+Resource categories appear only when corresponding normalized links
+are available.
 
-Resource categories are displayed conditionally based on available provider metadata.
-
-Whitepapers, documentation, governance resources, and community links may not be available for every token.
-
-External resource links are supplied by third-party metadata providers. Users should independently verify destination websites and contract addresses before connecting wallets or signing transactions.
+External resources are not independently verified.
 
 ### Research Workspace
 
-The project details page integrates research management and digital asset intelligence within a unified workspace.
+The project workspace combines research progress, token information,
+financial metrics, research resources, and task management.
 
-The following research panels can be independently expanded and collapsed:
+Three independently collapsible panels organize token research:
 
 - Token Overview
 - Market Intelligence
 - Research Resources
 
-The collapsible interface reduces unnecessary vertical scrolling while preserving access to detailed research information.
+The panels are initially collapsed to reduce unnecessary scrolling.
 
-Additional workspace functionality includes:
-
-- Reusable collapsible section components
-- Accessible expansion controls
-- Keyboard navigation support
-- Preserved component state during section collapse
-- Integrated refresh controls
-- Responsive token identity layouts
-- Research resource counts visible in collapsed and expanded states
+Component state is preserved during collapse, and available research
+resource counts remain visible in the section header.
 
 ### User Interface
 
@@ -202,8 +166,7 @@ Additional workspace functionality includes:
 - Reusable interface components
 - Loading, error, and empty states
 - Confirmation dialogs
-- Accessible form controls
-- Collapsible research panels
+- Accessible form and expansion controls
 - Consistent application design system
 
 ## Technology Stack
@@ -228,9 +191,12 @@ Additional workspace functionality includes:
 
 ## Application Architecture
 
-DeFi Sentinel follows a three-tier architecture consisting of a React presentation layer, an Express application layer, and a MongoDB data layer.
+DeFi Sentinel follows a three-tier architecture consisting of a
+React presentation layer, an Express application layer, and a
+MongoDB data layer.
 
-External market intelligence and token metadata providers are accessed through dedicated backend services.
+External financial data and token metadata are retrieved through
+dedicated backend services.
 
 ```mermaid
 flowchart TD
@@ -249,29 +215,24 @@ flowchart TD
     I --> K[DefiLlama API]
 ```
 
-The frontend communicates with the application backend rather than directly accessing external financial data and metadata providers.
+The frontend communicates with the application backend rather than
+directly accessing external data providers.
 
-This architecture centralizes authentication, authorization, data normalization, request management, and external API credentials.
+This keeps external API credentials, request management, data
+normalization, authentication, and authorization within the backend.
 
-The token metadata service normalizes descriptive information and research resources before returning application-specific responses to the frontend.
-
-Additional details are available in the [Application Architecture](docs/architecture.md) documentation.
+See [Application Architecture](docs/architecture.md) for additional
+details.
 
 ## Database Design
 
-The application uses three primary MongoDB collections.
+The application uses three primary MongoDB collections:
 
-### User
-
-Stores user account information and securely hashed passwords.
-
-### Project
-
-Stores research project information, ownership references, and associated digital asset information.
-
-### Task
-
-Stores research tasks, project references, descriptions, and completion statuses.
+| Collection | Purpose |
+| --- | --- |
+| User | Account information and hashed passwords |
+| Project | Research projects, ownership, and associated token information |
+| Task | Research tasks, project references, and completion statuses |
 
 ### Entity Relationships
 
@@ -312,15 +273,16 @@ erDiagram
     }
 ```
 
-A user may own multiple research projects, and each research project may contain multiple research tasks.
+A user may own multiple research projects, and each project may
+contain multiple research tasks.
 
-Ownership-based authorization prevents users from accessing or modifying resources belonging to other users.
+Backend authorization enforces resource ownership.
 
-External financial data, descriptive token metadata, and automatically discovered research resources are retrieved through backend services and cached in application memory.
+External market data and token metadata are retrieved on demand
+and cached in application memory rather than stored in additional
+database collections.
 
-The token metadata integration does not introduce additional database collections or modify the existing database relationships.
-
-Additional details are available in the [Database Design](docs/database-design.md) documentation.
+See [Database Design](docs/database-design.md) for additional details.
 
 ## Repository Structure
 
@@ -414,13 +376,13 @@ npm ci
 
 ### 3. Configure Backend Environment Variables
 
-Create a local environment file using the provided template.
+Create a local environment file.
 
 ```bash
 cp .env.example .env
 ```
 
-Configure the following environment variables in `backend/.env`.
+Configure `backend/.env`.
 
 ```env
 PORT=3001
@@ -438,7 +400,8 @@ COINGECKO_DEMO_API_KEY=your_coingecko_demo_api_key
 | FRONTEND_URL | Allowed frontend origin for CORS |
 | COINGECKO_DEMO_API_KEY | Authenticated CoinGecko API access |
 
-Configure the MongoDB connection string to use the `defi-sentinel` database and ensure the database user has the required permissions.
+Configure the MongoDB connection string to use the `defi-sentinel`
+database and ensure the database user has the required permissions.
 
 Generate a secure JWT secret using Node.js.
 
@@ -448,11 +411,11 @@ node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 
 Obtain a CoinGecko Demo API key from the CoinGecko developer platform.
 
-The CoinGecko Demo API key supports both market intelligence and descriptive token metadata retrieval.
+DefiLlama does not require an API key for the endpoints used by
+this application.
 
-DefiLlama does not require an API key for the endpoints used by this application.
-
-Never commit actual environment files, database credentials, JWT secrets, or API keys to version control.
+Never commit actual environment files, database credentials,
+JWT secrets, or API keys to version control.
 
 ### 4. Start the Backend
 
@@ -460,11 +423,11 @@ Never commit actual environment files, database credentials, JWT secrets, or API
 npm run dev
 ```
 
-The backend will be available at:
+Backend URL:
 
 http://localhost:3001
 
-The root endpoint can be used to verify server connectivity.
+Verify server connectivity.
 
 ```bash
 curl http://localhost:3001
@@ -500,48 +463,43 @@ Configure `frontend/.env`.
 VITE_API_URL=http://localhost:3001/api
 ```
 
-| Variable | Purpose |
-| --- | --- |
-| VITE_API_URL | Application backend API base URL |
-
 ### 7. Start the Frontend
 
 ```bash
 npm run dev
 ```
 
-The frontend will be available at:
+Frontend URL:
 
 http://localhost:5173
 
 Keep both development servers running while using the application.
 
-Register a new account to begin creating research projects.
-
 ## Using DeFi Sentinel
 
-1. Register a user account or log in.
-2. Create a research project from the dashboard.
+1. Register an account or log in.
+2. Create a research project.
 3. Search for a digital asset or manually enter token information.
 4. Open the research project.
-5. Expand Token Overview to review descriptive token information.
+5. Expand Token Overview to review descriptive information.
 6. Expand Market Intelligence to review financial metrics.
-7. Expand Research Resources to access available external research materials.
-8. Create research tasks to organize research activities.
+7. Expand Research Resources to access available research materials.
+8. Create research tasks.
 9. Update task statuses as research progresses.
-10. Monitor project completion from the research workspace or dashboard.
+10. Monitor project completion.
 
-Projects without associated digital assets retain core project and task management functionality.
+Projects without associated digital assets retain project and
+task management functionality.
 
 ## REST API Endpoints
 
-The local API base URL is:
+Local API base URL:
 
 ```text
 http://localhost:3001/api
 ```
 
-The production API base URL is:
+Production API base URL:
 
 ```text
 https://defi-sentinel-backend.onrender.com/api
@@ -553,7 +511,7 @@ https://defi-sentinel-backend.onrender.com/api
 | --- | --- | --- | --- |
 | POST | /auth/register | No | Register a user |
 | POST | /auth/login | No | Authenticate a user |
-| GET | /auth/me | Yes | Retrieve the authenticated user |
+| GET | /auth/me | Yes | Retrieve authenticated user |
 
 ### Research Projects
 
@@ -585,13 +543,9 @@ All task endpoints require authentication and project ownership.
 | --- | --- | --- |
 | GET | /tokens/search?query=:query | Search digital assets |
 | GET | /tokens/:network/:tokenAddress | Retrieve market intelligence |
-| GET | /tokens/:network/:tokenAddress/metadata | Retrieve token information and research resources |
+| GET | /tokens/:network/:tokenAddress/metadata | Retrieve token metadata and research resources |
 
 All token endpoints require authentication.
-
-The metadata endpoint retrieves normalized descriptive token information and available research resources using the selected network and token contract address.
-
-Unavailable descriptive metadata is distinguished from invalid requests and external provider failures.
 
 Protected endpoints require an Authorization header.
 
@@ -599,107 +553,80 @@ Protected endpoints require an Authorization header.
 Authorization: Bearer <JWT>
 ```
 
-Additional endpoint details are available in the [REST API Documentation](docs/api-design.md).
+See [REST API Documentation](docs/api-design.md) for request
+parameters, response structures, validation, and error handling.
 
 ## Authentication and Security
 
-DeFi Sentinel implements multiple application-level security controls.
+Application-level security controls include:
 
 - Password hashing with bcrypt
-- JWT-based authentication
 - JWT signature and expiration verification
 - Authentication middleware
 - Ownership-based authorization
 - Protected frontend routes
-- Input validation
-- Token network and contract address validation
+- Request and input validation
+- Network and contract address validation
 - Restricted project and task update fields
 - Environment-based credential management
 - Configured CORS policies
 - Centralized error handling
 - Generic internal server error responses
-- External research resource URL validation
+- External resource URL validation
 - Restricted external resource URL protocols
-- External resource duplicate removal
-- Secure external link attributes
+- External link security attributes
 - Backend-managed external API requests
 
-Authentication verifies user identity, while authorization determines whether the authenticated user may access a requested resource.
+Backend authorization enforces access restrictions independently
+of frontend route protection.
 
-Frontend route protection improves the user experience, but backend authorization remains responsible for enforcing access restrictions.
+External research resources are restricted to supported HTTP
+and HTTPS URLs. URL validation does not establish destination
+authenticity, reputation, or safety.
 
-External resource URLs are restricted to supported HTTP and HTTPS protocols.
+Users should independently verify external resources and contract
+addresses before connecting wallets or signing transactions.
 
-External URL validation does not independently establish the authenticity, reputation, or safety of a destination.
-
-Users should independently verify external research resources before interacting with decentralized applications or connecting cryptocurrency wallets.
-
-The application is a capstone project and has not undergone a comprehensive independent security audit.
+The application has not undergone a comprehensive independent
+security audit.
 
 ## External API Integrations
 
 ### CoinGecko On-chain API
 
-CoinGecko provides token discovery, token valuation, and liquidity pool data through its authenticated On-chain API powered by GeckoTerminal.
+Provides token discovery, token valuation, liquidity pool information,
+and trading activity through authenticated API access.
 
-The integration supports:
-
-- Token search
-- Token identification
-- Token price retrieval
-- Market capitalization
-- Fully diluted valuation
-- Liquidity pool identification
-- Pool liquidity
-- Pool trading volume
-- Price changes
-
-The dedicated backend service manages API authentication, request throttling, caching, timeouts, and concurrent request deduplication.
+The integration uses backend-managed request throttling, caching,
+timeouts, and concurrent request deduplication.
 
 ### CoinGecko Token Metadata
 
-The CoinGecko coin metadata API provides descriptive token information and available external research resources.
+Provides descriptive token information and external research resources.
 
-The token metadata integration resolves the CoinGecko coin identifier associated with a selected token before requesting descriptive metadata.
+The backend resolves the CoinGecko coin identifier associated with
+the selected network and contract address before retrieving metadata.
 
-The integration supports:
+Provider responses are normalized into an application-specific
+structure.
 
-- Token names and symbols
-- Token images
-- Project descriptions
-- Token categories
-- Research resource discovery
-- Community link discovery
-- Blockchain explorer discovery
-- External resource normalization
-- External URL validation
-- Duplicate resource removal
+Token Overview and Research Resources share a frontend metadata
+hook to avoid independent requests for identical information.
 
-The backend returns normalized application-specific metadata rather than exposing the complete external provider response.
-
-Token metadata requests use the existing authenticated CoinGecko service and request management infrastructure.
-
-Descriptive metadata uses a longer cache duration than financial market data because descriptive information generally changes less frequently.
-
-The frontend shares metadata retrieval between Token Overview and Research Resources to avoid unnecessary duplicate requests.
-
-Tokens without an associated CoinGecko identifier may not have descriptive metadata available.
-
-Missing descriptive metadata does not prevent users from managing research projects or viewing independently available market intelligence.
+Missing metadata does not prevent project or task management.
 
 ### DefiLlama
 
-DefiLlama provides protocol-wide total value locked.
+Provides protocol-wide total value locked.
 
-CoinGecko token identifiers are used to associate digital assets with DefiLlama protocols.
+CoinGecko identifiers, parent protocol identification, and explicit
+protocol mappings are used to associate digital assets with
+DefiLlama protocols.
 
-Explicit protocol mappings and dynamic protocol identification support TVL retrieval where reliable associations are available.
+The backend calculates the Market Cap / TVL ratio.
 
-The DefiLlama service maintains independent response caching, request timeouts, concurrent request deduplication, and error handling.
-
-The Market Cap / TVL ratio is calculated by the application backend.
-
-When DefiLlama data is unavailable, the application is designed to preserve available CoinGecko market data and display unavailable TVL-related metrics.
+When DefiLlama data is unavailable, the application is designed
+to preserve available CoinGecko market data.
 
 ### Request Management
 
@@ -714,123 +641,138 @@ When DefiLlama data is unavailable, the application is designed to preserve avai
 
 Both integrations use in-memory response caches.
 
-Manual refresh requests retrieve data through the application backend and remain subject to backend caching and external API request management.
+Manual refresh requests remain subject to backend caching and
+external provider request management.
 
-Additional details are available in the following documentation:
+Additional integration documentation:
 
 - [GeckoTerminal Integration](docs/geckoterminal-integration.md)
 - [CoinGecko Migration](docs/coingecko-migration.md)
-- [Expanded Market Intelligence](docs/defillama-integration.md)
+- [DefiLlama Integration](docs/defillama-integration.md)
 - [Token Metadata Integration](docs/token-metadata-integration.md)
 
 ## Technical Challenges and Solutions
 
 ### Production Database Connectivity
 
-Initial production registration failed because the MongoDB connection string did not explicitly identify the intended application database.
+Initial production registration failed because the MongoDB
+connection string did not explicitly identify the application
+database.
 
-The connection string was corrected to reference the `defi-sentinel` database, resolving the issue without expanding database user permissions.
+Correcting the connection string to reference `defi-sentinel`
+resolved the issue without expanding database user permissions.
 
 ### External API Rate Limiting
 
-The original public GeckoTerminal API integration encountered repeated HTTP 429 responses in production.
+The original public GeckoTerminal integration encountered repeated
+HTTP 429 responses in production.
 
-The application was migrated to authenticated CoinGecko On-chain API access.
-
-Request throttling, response caching, concurrent request deduplication, and bounded pending requests were implemented to reduce unnecessary external API requests.
-
-Production authentication configuration was corrected and the integration was successfully verified.
+The application was migrated to authenticated CoinGecko On-chain
+API access. Request throttling, caching, concurrent request
+deduplication, and bounded pending requests were implemented
+to reduce unnecessary external requests.
 
 ### Protocol Identification
 
-DefiLlama protocol versions do not consistently include CoinGecko identifiers.
+DefiLlama protocol versions do not consistently include CoinGecko
+identifiers.
 
-Retrieving TVL for an individual protocol version could therefore underrepresent protocol-wide TVL.
+Retrieving TVL from an individual protocol version could
+underrepresent protocol-wide TVL.
 
-Parent protocol identification and explicit protocol mappings were introduced to improve TVL retrieval without manually aggregating protocol versions.
+Parent protocol identification and explicit protocol mappings
+were introduced to improve protocol-wide TVL retrieval.
 
-### External Provider Failure Handling
+### External Provider Failures
 
-External market data availability should not prevent users from managing research projects and tasks.
+External market data availability should not prevent users from
+managing research projects and tasks.
 
-Market intelligence functionality was separated from core project management functionality.
-
-Independent provider error handling allows unavailable financial metrics to be represented without unnecessarily disrupting the research workspace.
+Market intelligence and descriptive metadata retrieval operate
+independently of core project management functionality.
 
 ### Token Metadata Identification
 
-Token contract addresses identify digital assets within specific blockchain networks, while descriptive CoinGecko metadata is retrieved using CoinGecko coin identifiers.
+Token contract addresses identify digital assets within specific
+networks, while CoinGecko descriptive metadata requires a
+CoinGecko coin identifier.
 
-The application resolves the associated coin identifier before requesting descriptive metadata.
-
-Tokens without an available coin identifier are handled through explicit metadata availability states.
+The backend resolves the associated identifier before requesting
+metadata. Tokens without an identifier return an explicit
+metadata availability response.
 
 ### Research Resource Normalization
 
-External metadata may contain missing values, duplicate links, inconsistent resource structures, and unsupported URL protocols.
+External metadata may contain duplicate links, missing values,
+inconsistent classifications, and unsupported URL protocols.
 
-A dedicated token metadata service was introduced to normalize descriptive information, categorize research resources, validate URLs, and remove duplicate links.
-
-The frontend displays only resource categories containing available normalized links.
+A dedicated metadata service normalizes descriptive information,
+categorizes resources, validates URLs, and removes duplicates.
 
 ### Shared Metadata Retrieval
 
-Token Overview and Research Resources depend on the same descriptive token metadata.
+Token Overview and Research Resources depend on the same
+descriptive metadata.
 
-A shared frontend metadata hook was implemented to centralize retrieval, loading states, error states, and refresh behavior.
+A shared frontend hook manages retrieval, loading states,
+error states, and refresh behavior for both components.
 
-This approach avoids independent metadata requests from each research component.
+### Workspace Information Density
 
-### Research Workspace Information Density
+Adding descriptive metadata and research resources increased
+the amount of information displayed within the project workspace.
 
-Adding descriptive token information and research resources increased the amount of information displayed within the project workspace.
-
-A reusable collapsible section component was introduced to allow users to independently expand Token Overview, Market Intelligence, and Research Resources.
-
-Component content remains mounted during section collapse to preserve local component state.
-
-Responsive toolbar layouts and compact resource categories reduce unnecessary vertical scrolling while retaining access to detailed information.
+A reusable collapsible section component allows users to expand
+individual research panels while preserving component state.
 
 ## Testing and Verification
 
-Testing was performed throughout development using manual backend endpoint testing, frontend interaction testing, code quality checks, responsive layout testing, and production verification.
+Testing was conducted throughout development using Postman,
+Chrome DevTools, Lighthouse, manual application testing,
+linting, and production builds.
+
+### Functional Testing
 
 Testing covered:
 
-- User registration and authentication
-- Invalid authentication requests
+- Authentication and session restoration
 - Ownership-based authorization
-- Project CRUD operations
-- Task CRUD operations
-- Task status management
-- Project progress calculations
-- Project and task persistence
-- External API integration
-- Missing protocol associations
-- Simulated external provider failures
-- Market intelligence calculations
-- Authenticated token metadata retrieval
-- Invalid token address handling
-- Nonexistent token handling
-- Missing descriptive token metadata
-- Research resource retrieval
-- Token overview presentation
-- Collapsible research panel behavior
-- Research resource count presentation
-- Metadata and market data refresh controls
-- Light and dark themes
+- Project and task CRUD operations
+- Research progress calculations
+- Data persistence
+- Token discovery
+- Market intelligence
+- Token metadata retrieval
+- Research resource discovery
+- Missing data and error states
+- Refresh controls
+- Collapsible research panels
 - Responsive layouts
-- Production deployment of core and market intelligence functionality
+- Light and dark themes
 
 ### Frontend Code Quality
 
-From the frontend directory:
+Run the following commands from the frontend directory.
 
 ```bash
 npm run lint
 
 npm run build
 ```
+
+Final verification date: December 9, 2026
+
+| Check | Result |
+| --- | --- |
+| Lint errors | 0 |
+| Lint warnings | 2 |
+| Production build | Passed |
+
+The remaining lint warnings concern synchronous state updates
+inside React effects in `useTokenMetadata.js` and
+`useTokenMarketData.js`.
+
+These warnings are documented technical debt.
 
 To preview the production build locally:
 
@@ -840,73 +782,112 @@ npm run preview
 
 ### Performance and Accessibility
 
-Lighthouse testing was performed against local production builds during core frontend development.
+Lighthouse audits were conducted against local production builds
+on December 8, 2026.
 
-The login page achieved scores of 100 in performance, accessibility, best practices, and SEO during that testing stage.
+| Category | Login | Project Details |
+| --- | ---: | ---: |
+| Performance | 100 | 100 |
+| Accessibility | 100 | 100 |
+| Best Practices | 100 | 100 |
+| SEO | 100 | 63 |
 
-Authenticated workspace pages were intentionally excluded from search engine crawling.
+The Project Details SEO score reflects intentional crawler
+restrictions for authenticated workspace routes.
 
-These results represent the tested development stage and are not a guarantee of current production Lighthouse scores.
+These results represent the tested development stage and
+are not a guarantee of current production Lighthouse scores.
 
-Collapsible research panels include semantic headings, accessible button controls, expansion state attributes, and visible keyboard focus indicators.
+The application targets WCAG 2.2 AA accessibility guidelines.
+Full compliance has not been established.
+
+### Production Verification
+
+Final production verification was completed on December 9, 2026.
+
+| Verification | Result |
+| --- | --- |
+| Backend deployment | Passed |
+| Frontend deployment | Passed |
+| Authentication | Passed |
+| Project and task management | Passed |
+| Token discovery | Passed |
+| Market intelligence | Passed |
+| Token metadata | Passed |
+| Research resources | Passed |
+| Collapsible research panels | Passed |
+| Responsive layout | Passed |
+| Theme switching | Passed |
+| Production smoke tests | 19/19 passed |
+
+Testing was primarily manual. Comprehensive automated regression
+testing and targeted security testing remain future work.
 
 ### Testing Documentation
 
 - [Backend Testing](docs/backend-testing.md)
 - [Frontend Testing](docs/frontend-testing.md)
-- [API Integration Testing](docs/integration-testing.md)
-- [Expanded Market Intelligence Testing](docs/defillama-integration.md)
+- [Integration Testing](docs/integration-testing.md)
+- [DefiLlama Integration](docs/defillama-integration.md)
 - [Token Metadata Integration](docs/token-metadata-integration.md)
-
-Testing was primarily manual. A comprehensive automated regression testing suite remains a future enhancement.
 
 ## Deployment
 
-The application is deployed using Render and MongoDB Atlas.
+DeFi Sentinel is deployed using Render and MongoDB Atlas.
 
 ### Backend
 
-- Render Web Service
-- Root directory: `backend`
-- Build command: `npm ci`
-- Start command: `npm start`
+| Configuration | Value |
+| --- | --- |
+| Service type | Render Web Service |
+| Root directory | backend |
+| Build command | npm ci |
+| Start command | npm start |
 
-Backend environment variables are configured through the Render service dashboard.
+Backend environment variables are configured through the Render
+service dashboard.
 
-The CoinGecko Demo API key remains exclusively within the backend environment configuration.
+The CoinGecko Demo API key remains exclusively within the
+backend environment configuration.
 
 ### Frontend
 
-- Render Static Site
-- Root directory: `frontend`
-- Build command: `npm ci && npm run build`
-- Publish directory: `dist`
+| Configuration | Value |
+| --- | --- |
+| Service type | Render Static Site |
+| Root directory | frontend |
+| Build command | npm ci && npm run build |
+| Publish directory | dist |
 
-The frontend uses the production backend API URL through the `VITE_API_URL` environment variable.
+The frontend uses the production backend API URL through the
+`VITE_API_URL` environment variable.
 
-A single-page application rewrite directs application routes to `index.html`.
+A single-page application rewrite directs application routes
+to `index.html`.
 
 ### Database
 
 MongoDB Atlas provides persistent application data storage.
 
-Production deployment and expanded market intelligence functionality were successfully verified on December 9, 2026.
+Both Render services were successfully deployed and verified
+on December 9, 2026.
 
-Token metadata and research resource functionality have been implemented and locally tested. Final production verification of these enhancements remains pending.
-
-Additional details are available in the [Deployment Documentation](docs/deployment.md).
+See [Deployment Documentation](docs/deployment.md) for additional
+configuration and troubleshooting details.
 
 ## Design Philosophy
 
-DeFi Sentinel combines institutional financial dashboard design with tactical minimalism.
+DeFi Sentinel combines institutional financial dashboard design
+with tactical minimalism.
 
-The interface prioritizes information hierarchy, readability, consistent spacing, restrained visual styling, and efficient navigation.
+The interface prioritizes information hierarchy, readability,
+consistent spacing, and efficient navigation.
 
-The application uses a neutral color palette with lime-green accents, Inter typography, and IBM Plex Mono for financial values and technical information.
+The design system uses a neutral color palette with lime-green
+accents, Inter typography, and IBM Plex Mono for financial
+values and technical information.
 
 Both light and dark themes follow the same design system.
-
-The research workspace uses progressive disclosure through independently collapsible research panels, allowing users to focus on relevant information without overwhelming the interface.
 
 ### Desktop Interface
 
@@ -920,7 +901,9 @@ The research workspace uses progressive disclosure through independently collaps
 | --- | --- |
 | ![Mobile Dark Mode Mockup](docs/mockups/mobile-dark.svg) | ![Mobile Light Mode Mockup](docs/mockups/mobile-light.svg) |
 
-These mockups represent the application design planning stage. The implemented interface includes subsequent functionality enhancements.
+These mockups represent the original design planning stage.
+The implemented interface includes subsequent functionality
+and layout enhancements.
 
 ### Design Documentation
 
@@ -937,71 +920,65 @@ These mockups represent the application design planning stage. The implemented i
 | --- | --- |
 | [Project Scope](docs/project-scope.md) | Project objectives and boundaries |
 | [Application Requirements](docs/requirements.md) | Functional and nonfunctional requirements |
-| [Development Roadmap](docs/development-roadmap.md) | Development milestones and progress |
-| [Application Architecture](docs/architecture.md) | System architecture and application layers |
+| [Development Roadmap](docs/development-roadmap.md) | Development milestones |
+| [Application Architecture](docs/architecture.md) | System architecture |
 | [Database Design](docs/database-design.md) | Data models and relationships |
-| [REST API Documentation](docs/api-design.md) | Application API endpoints |
-| [Design References](docs/design-references/README.md) | Visual research and inspiration |
-| [Wireframes](docs/wireframes/README.md) | Initial interface planning |
+| [REST API Documentation](docs/api-design.md) | Application endpoints |
+| [Design References](docs/design-references/README.md) | Visual research |
+| [Wireframes](docs/wireframes/README.md) | Interface planning |
 | [Application Mockups](docs/mockups/README.md) | Desktop and mobile design concepts |
 | [Design System](docs/design-system.md) | Interface design standards |
 | [Backend Testing](docs/backend-testing.md) | Backend verification |
 | [Frontend Testing](docs/frontend-testing.md) | Frontend verification |
+| [Integration Testing](docs/integration-testing.md) | Application and API integration testing |
 | [Deployment](docs/deployment.md) | Production configuration |
 | [GeckoTerminal Integration](docs/geckoterminal-integration.md) | Initial market data integration |
-| [CoinGecko Migration](docs/coingecko-migration.md) | Authenticated market data API migration |
-| [Integration Testing](docs/integration-testing.md) | External API verification |
-| [Expanded Market Intelligence](docs/defillama-integration.md) | Financial metrics and protocol TVL |
-| [Token Metadata Integration](docs/token-metadata-integration.md) | Token metadata and research resource integration |
+| [CoinGecko Migration](docs/coingecko-migration.md) | Authenticated API migration |
+| [DefiLlama Integration](docs/defillama-integration.md) | Financial metrics and protocol TVL |
+| [Token Metadata Integration](docs/token-metadata-integration.md) | Token metadata and research resources |
 
 ## Version Control
 
-Development followed an incremental version control strategy.
+Development followed an incremental Git workflow with descriptive
+commits covering implementation, testing, documentation, and
+deployment.
 
-Each milestone included implementation, testing, documentation where appropriate, and a descriptive Git commit.
+The repository exceeded the capstone requirement of 30 meaningful
+commits, with 62 commits recorded during final repository
+verification on December 9, 2026.
 
-The repository exceeds the capstone requirement of 30 meaningful commits.
-
-The development workflow consisted of:
-
-1. Plan
-2. Implement
-3. Test
-4. Document
-5. Update the development roadmap
-6. Commit
-7. Push
-
-Sensitive credentials and generated dependency directories are excluded from version control.
+Sensitive credentials, environment files, and generated
+dependency directories are excluded from version control.
 
 ## Known Limitations
 
-- External financial data depends on provider availability
-- Market data may be cached or delayed
-- Manual refresh does not guarantee uncached provider data
-- Protocol associations are not available for every digital asset
-- TVL methodologies vary between protocol categories
-- Pool liquidity and volume do not represent aggregate token activity
-- Financial metrics may have different provider update times
-- Descriptive metadata is not available for every digital asset
-- Research resource availability depends on provider metadata
-- Whitepaper retrieval depends on available provider data
-- External URL validation does not guarantee destination authenticity or safety
-- Automatically retrieved research resources are not independently verified
-- Manual research resource management is not implemented
-- Free-tier hosting may introduce cold-start delays
-- Response caches are stored in application memory
-- JWT sessions do not include server-side token revocation
-- Testing was primarily manual
-- The application has not undergone a comprehensive independent security audit
+- External data depends on provider availability.
+- Financial metrics may be cached or delayed.
+- Manual refresh does not guarantee uncached provider data.
+- Protocol associations are unavailable for some digital assets.
+- TVL methodologies vary between protocol categories.
+- Pool liquidity and volume do not represent aggregate token activity.
+- Descriptive metadata is unavailable for some digital assets.
+- Research resource availability depends on provider metadata.
+- Dedicated end-to-end whitepaper display verification remains outstanding.
+- External resources are not independently verified.
+- Manual research resource management is not implemented.
+- Free-tier hosting may introduce cold-start delays.
+- In-memory caches are lost during backend restarts.
+- JWT sessions do not include server-side token revocation.
+- Two non-blocking frontend lint warnings remain.
+- Testing is primarily manual.
+- A comprehensive independent security audit has not been performed.
 
-DeFi Sentinel is a research organization and market intelligence application. It does not execute trades, custody digital assets, or provide investment recommendations.
+DeFi Sentinel is a research organization and market intelligence
+application. It does not execute trades, custody digital assets,
+or provide investment recommendations.
 
 ## Future Enhancements
 
 - Project-specific research resource management
 - Manual research resource creation and overrides
-- Expanded research resource provider integrations
+- Additional research resource providers
 - Research resource authenticity and reputation verification
 - Sign-In with Ethereum wallet authentication
 - Historical financial data visualization
@@ -1036,19 +1013,22 @@ DeFi Sentinel is a research organization and market intelligence application. It
 
 **Ebony Mitchell**
 
-AI-Native Software Development
+AI-Native Software Development  
 Per Scholas
 
-- GitHub: https://github.com/ebonymitchell
+GitHub: https://github.com/ebonymitchell
 
 ## Project Status
 
-Core application development, production deployment, and expanded market intelligence integration are complete.
+**Core application complete and deployed.**
 
-Automatic token metadata retrieval, research resource discovery, and collapsible research workspace enhancements have been implemented and locally tested.
+- Core MERN application: Complete
+- Expanded market intelligence: Complete
+- Token metadata and research resources (SG-01): Complete
+- Collapsible research workspace: Complete
+- Frontend production build: Passed
+- Backend and frontend deployment: Verified
+- Production smoke testing: 19/19 passed
 
-Final documentation and production verification of the latest enhancements remain pending.
-
-Manual research resource management and Web3 wallet authentication are deferred to future development.
-
-Developed as a full-stack MERN capstone project, DeFi Sentinel establishes a foundation for future digital asset research, financial intelligence, and blockchain security functionality.
+Manual research resource management and Web3 wallet authentication
+are deferred to future development.
