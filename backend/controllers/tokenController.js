@@ -4,6 +4,10 @@ const {
     getTokenPools
 } = require('../services/geckoTerminalService');
 
+const {
+    getProtocolTvl
+} = require('../services/defiLlamaService');
+
 // Create standardized controller errors
 const createError = (message, statusCode) => {
     const error = new Error(message);
@@ -45,6 +49,22 @@ const getNetwork = (resourceId) => {
     return separator > 0
         ? resourceId.slice(0, separator)
         : '';
+};
+
+// Calculate the market capitalization to TVL ratio
+const calculateMarketCapToTvl = (marketCap, tvl) => {
+    if (
+        marketCap === null ||
+        tvl === null ||
+        marketCap < 0 ||
+        tvl <= 0
+    ) {
+        return null;
+    }
+
+    const ratio = marketCap / tvl;
+
+    return Number.isFinite(ratio) ? ratio : null;
 };
 
 // Search for tokens using associated liquidity pools
@@ -102,7 +122,6 @@ const searchTokens = async (req, res, next) => {
                 }
 
                 const attributes = resource.attributes || {};
-
                 const network = getNetwork(resource.id);
                 const address = attributes.address;
                 const name = attributes.name || '';
@@ -255,22 +274,50 @@ const getTokenMarketData = async (req, res, next) => {
                 : toNumber(pool.quote_token_price_usd)
             : null;
 
+        // Retrieve token valuation metrics
+        const marketCapUsd = toNumber(token.market_cap_usd);
+        const fdvUsd = toNumber(token.fdv_usd);
+
+        // Retrieve protocol TVL using the CoinGecko identifier
+        const coinId = token.coingecko_coin_id || null;
+        const protocol = await getProtocolTvl(coinId);
+
+        const protocolTvlUsd = protocol?.tvlUsd ?? null;
+
+        // Calculate the valuation ratio when both metrics are available
+        const marketCapToTvl = calculateMarketCapToTvl(
+            marketCapUsd,
+            protocolTvlUsd
+        );
+
         res.status(200).json({
             token: {
                 name: token.name || '',
                 symbol: token.symbol || '',
                 address: token.address || address,
                 network,
-                imageUrl: token.image_url || null
+                imageUrl: token.image_url || null,
+                coinGeckoId: coinId
             },
             marketData: {
                 priceUsd: toNumber(token.price_usd) ?? poolPrice,
                 priceChange24h,
+                marketCapUsd,
+                fdvUsd,
+                protocolTvlUsd,
                 poolLiquidityUsd: toNumber(pool.reserve_in_usd),
                 poolVolume24hUsd: toNumber(pool.volume_usd?.h24),
+                marketCapToTvl,
                 poolName: pool.name || null,
                 poolAddress: pool.address || null
             },
+            protocol: protocol
+                ? {
+                    name: protocol.name,
+                    slug: protocol.slug,
+                    source: protocol.source
+                }
+                : null,
             source: 'CoinGecko (powered by GeckoTerminal)',
             retrievedAt: new Date().toISOString()
         });

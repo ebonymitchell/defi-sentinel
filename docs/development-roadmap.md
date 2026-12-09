@@ -2,11 +2,9 @@
 
 ## Development Strategy
 
-Development will follow an incremental approach, prioritizing core
-application requirements before introducing additional functionality.
+Development will follow an incremental approach, prioritizing core application requirements before introducing additional functionality.
 
-Each development milestone will include implementation, testing,
-documentation where appropriate, and version control.
+Each development milestone will include implementation, testing, documentation where appropriate, and version control.
 
 ## Phase 1 — Project Initialization
 
@@ -95,6 +93,8 @@ documentation where appropriate, and version control.
 
 Complete only after core application requirements are satisfied.
 
+### Initial GeckoTerminal Integration
+
 - [x] Review GeckoTerminal API documentation
 - [x] Document GeckoTerminal integration design
 - [x] Implement GeckoTerminal API service
@@ -104,11 +104,44 @@ Complete only after core application requirements are satisfied.
 - [x] Display token market data
 - [x] Handle external API errors
 - [x] Test API integration
-- [ ] Verify production functionality
+- [x] Verify production functionality
+
+### Production API Migration
+
+- [x] Investigate production API rate-limiting errors
+- [x] Evaluate authenticated CoinGecko API access
+- [x] Obtain CoinGecko Demo API key
+- [x] Configure secure API environment variables
+- [x] Migrate GeckoTerminal service to CoinGecko
+- [x] Verify existing backend endpoint compatibility
+- [x] Update frontend data source attribution
+- [x] Deploy authenticated API integration
+- [x] Resolve production API authentication issues
+- [x] Verify production market intelligence functionality
+- [x] Document API migration and production verification
+
+### Expanded Market Intelligence
+
+- [x] Verify CoinGecko valuation metrics
+- [x] Evaluate DefiLlama API endpoints
+- [x] Verify parent protocol relationships
+- [x] Implement DefiLlama API service
+- [x] Implement protocol identification
+- [x] Implement independent response caching
+- [x] Implement external provider failure handling
+- [x] Display market capitalization
+- [x] Display fully diluted valuation
+- [x] Display protocol TVL
+- [x] Calculate Market Cap / TVL ratio
+- [x] Update market intelligence attribution
+- [x] Verify responsive metric layouts
+- [x] Complete local integration testing
+- [x] Document expanded market intelligence
+- [ ] Verify expanded production functionality
 
 ## Phase 7 — Stretch Goal
 
-Complete only if development time permits.
+Complete only if development time permits. Required documentation, presentation preparation, and submission take precedence over stretch goal implementation.
 
 - [ ] Research Sign-In with Ethereum
 - [ ] Implement wallet connection
@@ -152,4 +185,7 @@ Complete only if development time permits.
 ## Priority
 
 Core requirements take precedence over additional functionality and stretch goals.
+
+Required documentation, presentation preparation, and project submission must be completed before pursuing remaining stretch goals.
+
 The roadmap may be adjusted based on development progress, technical constraints, and available time.

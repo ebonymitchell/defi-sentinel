@@ -50,6 +50,19 @@ const formatPercentage = (value) => {
     return `${prefix}${value.toFixed(2)}%`;
 };
 
+// Format valuation ratios without losing small positive values
+const formatRatio = (value) => {
+    if (!Number.isFinite(value) || value < 0) {
+        return 'Unavailable';
+    }
+
+    if (value > 0 && value < 0.001) {
+        return `${value.toExponential(2)}x`;
+    }
+
+    return `${value.toFixed(3)}x`;
+};
+
 // Determine the semantic color for price changes
 const getChangeClass = (value) => {
     if (!Number.isFinite(value) || value === 0) {
@@ -107,6 +120,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
 
     const token = data?.token;
     const marketData = data?.marketData;
+    const protocol = data?.protocol;
 
     return (
         <section
@@ -157,7 +171,8 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                     className="market-message"
                     role="status"
                 >
-                    Retrieving market data from CoinGecko...
+                    Retrieving market data from CoinGecko
+                    and DefiLlama...
                 </p>
             )}
 
@@ -205,6 +220,27 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                         />
 
                         <MarketMetric
+                            label="Market Cap"
+                            value={formatCurrency(
+                                marketData.marketCapUsd
+                            )}
+                        />
+
+                        <MarketMetric
+                            label="FDV"
+                            value={formatCurrency(
+                                marketData.fdvUsd
+                            )}
+                        />
+
+                        <MarketMetric
+                            label="Protocol TVL"
+                            value={formatCurrency(
+                                marketData.protocolTvlUsd
+                            )}
+                        />
+
+                        <MarketMetric
                             label="Pool Liquidity"
                             value={formatCurrency(
                                 marketData.poolLiquidityUsd
@@ -217,9 +253,25 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                                 marketData.poolVolume24hUsd
                             )}
                         />
+
+                        <MarketMetric
+                            label="Market Cap / TVL"
+                            value={formatRatio(
+                                marketData.marketCapToTvl
+                            )}
+                        />
                     </div>
 
                     <div className="market-metadata">
+                        <div className="market-metadata-row">
+                            <span>Protocol</span>
+
+                            <strong>
+                                {protocol?.name ||
+                                    'Unavailable'}
+                            </strong>
+                        </div>
+
                         <div className="market-metadata-row">
                             <span>Liquidity Pool</span>
 
@@ -230,7 +282,7 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                         </div>
 
                         <div className="market-metadata-row">
-                            <span>Data Source</span>
+                            <span>Market Data Source</span>
 
                             <a
                                 href="https://www.coingecko.com/"
@@ -243,6 +295,22 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                         </div>
 
                         <div className="market-metadata-row">
+                            <span>TVL Data Source</span>
+
+                            {protocol?.slug ? (
+                                <a
+                                    href={`https://defillama.com/protocol/${encodeURIComponent(protocol.slug)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    DefiLlama
+                                </a>
+                            ) : (
+                                <span>Unavailable</span>
+                            )}
+                        </div>
+
+                        <div className="market-metadata-row">
                             <span>Last Retrieved</span>
 
                             <span>
@@ -252,8 +320,12 @@ const TokenMarketData = ({ network, tokenAddress }) => {
                     </div>
 
                     <p className="market-disclaimer">
+                        FDV represents fully diluted valuation.
+                        Protocol TVL represents total value locked
+                        across supported protocol networks.
                         Liquidity and volume represent the selected
                         pool rather than aggregate token activity.
+                        TVL methodologies vary between protocols.
                         Market data may be cached or delayed.
                     </p>
                 </>
