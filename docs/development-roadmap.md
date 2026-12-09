@@ -101,8 +101,8 @@ Complete only after core application requirements are satisfied.
 - [x] Implement backend token search endpoint
 - [x] Implement token market data retrieval
 - [x] Implement frontend token search
-- [ ] Display token market data
-- [ ] Handle external API errors
+- [x] Display token market data
+- [x] Handle external API errors
 - [ ] Test API integration
 - [ ] Verify production functionality
 

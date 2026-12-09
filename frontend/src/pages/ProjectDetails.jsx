@@ -25,6 +25,7 @@ import ProjectForm from '../components/projects/ProjectForm';
 import ConfirmDialog from '../components/ui/ConfirmDialog';
 import TaskForm from '../components/tasks/TaskForm';
 import TaskBoard from '../components/tasks/TaskBoard';
+import TokenMarketData from '../components/tokens/TokenMarketData';
 
 // Import project services
 import {
@@ -416,6 +417,13 @@ const ProjectWorkspace = ({ projectId }) => {
                             </div>
                         </section>
                     </div>
+
+                    {/* Display token market intelligence */}
+                    <TokenMarketData
+                        key={`${project.network}:${project.tokenAddress}`}
+                        network={project.network}
+                        tokenAddress={project.tokenAddress}
+                    />
 
                     {/* Display research task management */}
                     <section className="research-tasks">
